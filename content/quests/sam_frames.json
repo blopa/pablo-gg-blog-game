@@ -1,0 +1,16 @@
+{
+  "id": "sam_frames",
+  "title": { "en": "Any%", "pt-br": "Any%" },
+  "description": {
+    "en": "There's a ring of stones by the lake path that lights up. It's a memory thing. I had it once, and then the phone rang.",
+    "pt-br": "Tem umas pedras perto do caminho do lago que acendem. É de memória. Eu quase consegui, mas o telefone tocou."
+  },
+  "giver": "sam",
+  "objectives": [
+    {
+      "text": { "en": "Copy the stones in the speedrunners' clearing", "pt-br": "Repetir as pedras na clareira dos speedrunners" },
+      "done": { "flag": "puzzle.backlog.frames" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 15 }]
+}

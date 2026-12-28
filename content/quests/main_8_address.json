@@ -1,0 +1,11 @@
+{
+  "id": "main_8_address",
+  "story": true,
+  "title": { "en": "The same address", "pt-br": "O mesmo endereço" },
+  "description": {
+    "en": "Three of them, and not one was the one eating. They all deliver to the same address. Gatsby knows which one, and wants 20 pages on the shelf before saying it out loud.",
+    "pt-br": "Três deles, e nenhum era quem tava comendo. Todos entregam no mesmo endereço. Gatsby sabe qual é, e quer 20 páginas na estante antes de falar em voz alta."
+  },
+  "objectives": [{ "text": { "en": "Bring 20 pages home", "pt-br": "Trazer 20 páginas pra casa" }, "done": { "pages": 20 } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 40 }, { "type": "give_item", "item": "coxinha" }]
+}

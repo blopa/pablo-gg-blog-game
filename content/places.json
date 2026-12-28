@@ -1,0 +1,701 @@
+{
+  "ready": [0, 0, 3, 8, 14],
+  "biomes": {
+    "woods": {
+      "name": {"en": "The Backlog", "pt-br": "O Backlog"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 3, "width": 6, "height": 5, "brush": "water"},
+        {"weight": 2, "width": 5, "height": 4, "stamps": [["campfire", 1, 1], ["stump", 0, 0], ["stump_cut", 4, 1], ["log_posts", 1, 3]]},
+        {"weight": 2, "width": 4, "height": 4, "stamps": [["tree", 0, 0], ["shroom_red", 3, 3], ["fern", 0, 3]]},
+        {"weight": 1, "width": 3, "height": 4, "stamps": [["pedestal", 0, 0]]},
+        {"weight": 2, "width": 6, "height": 4, "brush": "dirt", "stamps": [["stump", 1, 1], ["stump_cut", 4, 2]]},
+        {"weight": 2, "width": 7, "height": 5, "cliff": "grass", "stamps": [["tree", 1, 0], ["bush", 4, 1]]}
+      ],
+      "foes": [
+        {"kind": "goblin", "weight": 3},
+        {"kind": "goblin_scout", "weight": 3},
+        {"kind": "spider", "weight": 2},
+        {"kind": "spider_spitter", "weight": 1, "stars": [3, 5]},
+        {"kind": "goblin_brute", "weight": 1, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_scout", "weight": 2}, {"kind": "champion_brute", "weight": 2}, {"kind": "champion_spider", "weight": 1}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "stack": {
+      "name": {"en": "The Stack", "pt-br": "A Pilha"},
+      "frame": "cave",
+      "sky": "none",
+      "ground": "cave",
+      "barrier": "main:287",
+      "breakables": [{"tile": "main:1330", "weight": 2}, {"tile": "main:1061", "weight": 2}],
+      "sign": "main:1068",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "boulder", "weight": 2},
+            {"stamp": "boulder_mid", "weight": 2},
+            {"stamp": "boulder_small", "weight": 3},
+            {"stamp": "coal_mid", "weight": 2},
+            {"stamp": "coal_small", "weight": 2},
+            {"stamp": "gold_mid", "weight": 1},
+            {"stamp": "gold_small", "weight": 1},
+            {"stamp": "diamond_small", "weight": 1},
+            {"stamp": "snowy_small", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.05,
+          "stamps": [
+            {"stamp": "rock_small", "weight": 3},
+            {"stamp": "rock_mid", "weight": 2},
+            {"stamp": "stone", "weight": 2},
+            {"stamp": "coal_gem", "weight": 1},
+            {"stamp": "gold_gem", "weight": 1},
+            {"stamp": "diamond_gem", "weight": 1},
+            {"stamp": "boulder_gem", "weight": 2}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 2, "width": 6, "height": 5, "brush": "water"},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["minecart", 0, 0], ["coal_big", 2, 0], ["coal_gem", 4, 2]]},
+        {"weight": 2, "width": 4, "height": 3, "stamps": [["machine_a", 0, 0], ["machine_b", 2, 0]]},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["gold_big", 0, 0], ["gold_mid", 2, 1], ["gold_gem", 4, 2]]},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["diamond_big", 0, 0], ["diamond_mid", 3, 0]]},
+        {"weight": 1, "width": 3, "height": 4, "stamps": [["statue", 0, 0]]}
+      ],
+      "foes": [
+        {"kind": "skeleton", "weight": 3},
+        {"kind": "spider", "weight": 2},
+        {"kind": "skeleton_archer", "weight": 2, "stars": [2, 5]},
+        {"kind": "spider_spitter", "weight": 1, "stars": [3, 5]},
+        {"kind": "skeleton_knight", "weight": 2, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_warden", "weight": 2}, {"kind": "champion_knight", "weight": 2}, {"kind": "champion_spider", "weight": 2}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "bay": {
+      "name": {"en": "Sealed Bay", "pt-br": "Baía Lacrada"},
+      "frame": "shore",
+      "ground": "sand",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 1}, {"tile": "main:1061", "weight": 2}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.04,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "rock", "weight": 2},
+            {"stamp": "rock_pair", "weight": 2},
+            {"stamp": "boulder_small", "weight": 1},
+            {"stamp": "coral", "weight": 2},
+            {"stamp": "barrel", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.06,
+          "stamps": [
+            {"stamp": "shell", "weight": 3},
+            {"stamp": "starfish", "weight": 2},
+            {"stamp": "stone", "weight": 1},
+            {"stamp": "rock_small", "weight": 2},
+            {"stamp": "crab", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 1, "width": 5, "height": 3, "stamps": [["cart", 0, 0], ["crates", 2, 0], ["barrel", 4, 2]]},
+        {"weight": 1, "width": 4, "height": 3, "stamps": [["campfire", 1, 1], ["post", 0, 0]]},
+        {"weight": 3, "width": 7, "height": 5, "cliff": "grass", "stamps": [["tree", 1, 0], ["bush", 4, 1]]}
+      ],
+      "foes": [
+        {"kind": "slime", "weight": 3},
+        {"kind": "goblin_scout", "weight": 2},
+        {"kind": "bee", "weight": 2},
+        {"kind": "goblin_brute", "weight": 1, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_slime", "weight": 2}, {"kind": "champion_scout", "weight": 1}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "gardens": {
+      "name": {"en": "The Front Page", "pt-br": "A Primeira Página"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 2, "width": 6, "height": 5, "brush": "water"},
+        {"weight": 2, "width": 3, "height": 4, "stamps": [["statue", 0, 0]]},
+        {"weight": 2, "width": 3, "height": 4, "stamps": [["well", 0, 0]]},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["stall_red", 0, 0]]},
+        {
+          "weight": 2,
+          "width": 6,
+          "height": 4,
+          "brush": "dirt",
+          "stamps": [["sunflower", 1, 0], ["sunflower", 3, 0], ["sunflower", 2, 1], ["sunflower", 4, 1]]
+        },
+        {"weight": 2, "width": 7, "height": 5, "cliff": "grass", "stamps": [["tree", 1, 0], ["bush", 4, 1]]}
+      ],
+      "foes": [
+        {"kind": "slime", "weight": 3},
+        {"kind": "goblin", "weight": 3},
+        {"kind": "bee", "weight": 2, "stars": [2, 5]},
+        {"kind": "goblin_scout", "weight": 2, "stars": [3, 5]},
+        {"kind": "goblin_brute", "weight": 1, "stars": [4, 5]}
+      ],
+      "champions": [{"kind": "champion_slime", "weight": 2}, {"kind": "champion_brute", "weight": 2}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "farm": {
+      "name": {"en": "The Shortcut", "pt-br": "O Atalho"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {
+          "weight": 3,
+          "width": 6,
+          "height": 5,
+          "brush": "dirt",
+          "stamps": [
+            ["crop_carrot", 1, 1],
+            ["crop_cauli", 2, 1],
+            ["crop_pumpkin", 3, 1],
+            ["crop_beet", 4, 1],
+            ["crop_potato", 1, 2],
+            ["crop_cabbage", 2, 2],
+            ["crop_turnip", 3, 2],
+            ["crop_kale", 4, 2],
+            ["crop_wheat", 1, 3],
+            ["crop_wheat", 2, 3],
+            ["crop_radish", 3, 3],
+            ["crop_beet", 4, 3]
+          ]
+        },
+        {"weight": 2, "width": 6, "height": 4, "brush": "field"},
+        {"weight": 2, "width": 4, "height": 3, "stamps": [["trough", 0, 0], ["barrel_corn", 3, 1]]},
+        {"weight": 2, "width": 7, "height": 5, "cliff": "grass", "stamps": [["tree", 1, 0], ["bush", 4, 1]]}
+      ],
+      "foes": [
+        {"kind": "mushroom_hopper", "weight": 3},
+        {"kind": "bee", "weight": 2},
+        {"kind": "goblin", "weight": 2},
+        {"kind": "mushroom", "weight": 1},
+        {"kind": "bee_guard", "weight": 1, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_mushroom", "weight": 2}, {"kind": "champion_bee", "weight": 2}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "fair": {
+      "name": {"en": "The Queue", "pt-br": "A Fila"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["stall_red", 0, 0]]},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["stall_white", 0, 0]]},
+        {"weight": 1, "width": 5, "height": 3, "stamps": [["cannon", 1, 0]]},
+        {"weight": 2, "width": 4, "height": 3, "stamps": [["table_long", 0, 0], ["stool", 0, 2], ["stool", 2, 2]]}
+      ],
+      "foes": [
+        {"kind": "goblin", "weight": 3},
+        {"kind": "goblin_scout", "weight": 3},
+        {"kind": "bee", "weight": 1},
+        {"kind": "goblin_brute", "weight": 2, "stars": [3, 5]},
+        {"kind": "bee_guard", "weight": 1, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_brute", "weight": 2}, {"kind": "champion_scout", "weight": 2}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "cemetery": {
+      "name": {"en": "The Joke Cemetery", "pt-br": "O Cemitério de Piadas"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {
+          "weight": 3,
+          "width": 6,
+          "height": 5,
+          "stamps": [["grave_mound_1", 0, 0], ["grave_mound_2", 2, 0], ["grave_mound_3", 4, 0], ["grave_4", 1, 3], ["grave_5", 3, 3]]
+        },
+        {"weight": 1, "width": 3, "height": 4, "stamps": [["statue", 0, 0]]},
+        {"weight": 2, "width": 7, "height": 5, "cliff": "grass", "stamps": [["tree", 1, 0], ["bush", 4, 1]]}
+      ],
+      "foes": [
+        {"kind": "skeleton", "weight": 3},
+        {"kind": "skeleton_archer", "weight": 2},
+        {"kind": "mushroom_hopper", "weight": 1},
+        {"kind": "skeleton_knight", "weight": 1, "stars": [3, 5]}
+      ],
+      "champions": [{"kind": "champion_warden", "weight": 2}, {"kind": "champion_knight", "weight": 1}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    },
+    "drawer": {
+      "name": {"en": "The Drawer", "pt-br": "A Gaveta"},
+      "frame": "grove",
+      "ground": "grass",
+      "road": "path",
+      "grove": "round",
+      "barrier": "main:231",
+      "breakables": [{"tile": "main:1330", "weight": 3}, {"tile": "main:1061", "weight": 1}],
+      "sign": "main:878",
+      "chest": "main:1956",
+      "scatter": [
+        {
+          "where": "edge",
+          "density": 0.05,
+          "margin": 1,
+          "stamps": [
+            {"stamp": "bush", "weight": 3},
+            {"stamp": "bush_small", "weight": 3},
+            {"stamp": "bush_berries", "weight": 1},
+            {"stamp": "stump", "weight": 1},
+            {"stamp": "pine_small", "weight": 2},
+            {"stamp": "rock", "weight": 1}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.1,
+          "stamps": [
+            {"stamp": "tuft_1", "weight": 2},
+            {"stamp": "tuft_2", "weight": 2},
+            {"stamp": "tuft_3", "weight": 2},
+            {"stamp": "tuft_4", "weight": 2},
+            {"stamp": "tuft_5", "weight": 2},
+            {"stamp": "tuft_6", "weight": 2},
+            {"stamp": "tuft_7", "weight": 2},
+            {"stamp": "tuft_8", "weight": 2},
+            {"stamp": "tuft_9", "weight": 2},
+            {"stamp": "tuft_10", "weight": 2},
+            {"stamp": "tuft_11", "weight": 2},
+            {"stamp": "tuft_12", "weight": 2},
+            {"stamp": "tuft_13", "weight": 2},
+            {"stamp": "tuft_14", "weight": 2},
+            {"stamp": "tuft_15", "weight": 2},
+            {"stamp": "tuft_16", "weight": 2},
+            {"stamp": "fern", "weight": 4},
+            {"stamp": "shroom_red", "weight": 3},
+            {"stamp": "shroom_blue", "weight": 2},
+            {"stamp": "berries", "weight": 2}
+          ]
+        },
+        {
+          "where": "floor",
+          "density": 0.03,
+          "stamps": [
+            {"stamp": "flower_blue_1", "weight": 1},
+            {"stamp": "flower_blue_2", "weight": 1},
+            {"stamp": "flower_blue_3", "weight": 1},
+            {"stamp": "flower_blue_4", "weight": 1},
+            {"stamp": "flower_red_1", "weight": 1},
+            {"stamp": "flower_red_2", "weight": 1},
+            {"stamp": "flower_red_3", "weight": 1},
+            {"stamp": "flower_red_4", "weight": 1},
+            {"stamp": "flower_white_1", "weight": 1},
+            {"stamp": "flower_white_2", "weight": 1},
+            {"stamp": "flower_white_3", "weight": 1},
+            {"stamp": "flower_white_4", "weight": 1}
+          ]
+        }
+      ],
+      "features": [
+        {"weight": 2, "width": 4, "height": 3, "stamps": [["machine_a", 0, 0], ["machine_b", 2, 0]]},
+        {"weight": 2, "width": 4, "height": 3, "stamps": [["cannon", 0, 0], ["barrel", 3, 1]]},
+        {"weight": 2, "width": 5, "height": 3, "stamps": [["minecart", 0, 0], ["crates", 2, 0], ["machine_b", 4, 0]]}
+      ],
+      "foes": [
+        {"kind": "slime", "weight": 2},
+        {"kind": "bee", "weight": 2},
+        {"kind": "spider", "weight": 2},
+        {"kind": "bee_guard", "weight": 2, "stars": [2, 5]},
+        {"kind": "spider_spitter", "weight": 1, "stars": [2, 5]}
+      ],
+      "champions": [{"kind": "champion_bee", "weight": 2}, {"kind": "champion_slime", "weight": 1}, {"kind": "champion_spider", "weight": 1}],
+      "block": "main:679",
+      "tablet": "main:1068"
+    }
+  },
+  "categories": {
+    "*": "gardens",
+    "general": "gardens",
+    "games": "woods",
+    "coding": "stack",
+    "tips": "farm",
+    "events": "fair",
+    "funny": "cemetery",
+    "collectibles": "bay",
+    "gadgets": "drawer"
+  },
+  "loot": {"coin": "coin", "heal": "stroopwafel"},
+  "champions": {
+    "en": [
+      "The {tag} Newsletter",
+      "10 Facts About {tag}",
+      "{tag} Expert (Self-Declared)",
+      "{tag} Influencer",
+      "What {tag} Taught Me About Sales",
+      "Unpopular Opinion: {tag}",
+      "{tag}: A Thread (1/47)",
+      "We Need to Talk About {tag}",
+      "{tag} Is Dead",
+      "Sponsored: {tag}",
+      "The Ultimate {tag} Guide",
+      "{tag}, Explained by AI"
+    ],
+    "pt-br": [
+      "A Newsletter de {tag}",
+      "10 Fatos Sobre {tag}",
+      "Especialista em {tag} (Autodeclarado)",
+      "Influencer de {tag}",
+      "O Que {tag} Me Ensinou Sobre Vendas",
+      "Opinião Impopular: {tag}",
+      "{tag}: Segue o Fio (1/47)",
+      "Precisamos Falar Sobre {tag}",
+      "{tag} Morreu",
+      "Publi: {tag}",
+      "O Guia Definitivo de {tag}",
+      "{tag}, Explicado por IA"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "margin": 0,
+ "spacing": 0,
+ "name": "props",
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 21,
+ "columns": 7,
+ "image": "../../assets/tilesets/props.png",
+ "imagewidth": 112,
+ "imageheight": 48,
+ "tiles": [
+  {
+   "id": 7,
+   "properties": [
+    {
+     "name": "window",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    },
+    {
+     "name": "light",
+     "type": "int",
+     "value": 56
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "home_computer",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "story.fed" }, "next": "fed" }, { "if": { "pages": 20 }, "next": "many" }, { "if": { "pages": 1 }, "next": "some" }],
+      "else": "none"
+    },
+    "none": {
+      "type": "say",
+      "text": {
+        "en": "The new site's up. Latest posts: none. Page two: also none.",
+        "pt-br": "O site novo tá no ar. Posts recentes: nenhum. Página dois: também nenhum."
+      },
+      "next": "end"
+    },
+    "some": {
+      "type": "say",
+      "text": {
+        "en": "There's something on the site again. One visitor. It's me, on the phone.",
+        "pt-br": "Tem coisa no site de novo. Um visitante. Sou eu, no celular."
+      },
+      "next": "end"
+    },
+    "many": {
+      "type": "say",
+      "text": { "en": "Traffic went up 300%. Three more people.", "pt-br": "O tráfego subiu 300%. Mais três pessoas." },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "text": {
+        "en": "The editor is open. The title is empty and the cursor is blinking. Something is sitting on my foot and looking at the screen too.",
+        "pt-br": "O editor tá aberto. O título tá vazio e o cursor tá piscando. Tem alguma coisa sentada no meu pé olhando pra tela também."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

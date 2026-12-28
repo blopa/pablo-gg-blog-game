@@ -1,0 +1,23 @@
+{
+  "id": "got_marker",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "alerted",
+      "text": { "en": "A permanent marker. That's what it used on the endings.", "pt-br": "Um marcador permanente. Foi com isso que ele riscou os finais." },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "attack",
+      "text": {
+        "en": "If I hold the attack and let go, everything around me gets crossed out.",
+        "pt-br": "Se eu segurar o ataque e soltar, risca tudo que tiver em volta."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

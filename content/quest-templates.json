@@ -1,0 +1,492 @@
+{
+  "defeatCounter": "defeated.{enemy}",
+  "default": [
+    {
+      "id": "lost_page",
+      "title": { "en": "Lost: {title}", "pt-br": "Perdido: {title}" },
+      "description": {
+        "en": "One page, written in {year}, {minutes} min long. Last seen going over the roofs.",
+        "pt-br": "Uma página, escrita em {year}, {minutes} min de leitura. Vista pela última vez passando por cima dos telhados."
+      },
+      "objectives": [
+        {
+          "type": "page",
+          "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+        }
+      ],
+      "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+    },
+    {
+      "id": "fell_off",
+      "title": { "en": "Fell off the cart: {title}", "pt-br": "Caiu da carroça: {title}" },
+      "description": {
+        "en": "\"{title}\" was near the top of the pile, so it was one of the first to go.",
+        "pt-br": "\"{title}\" tava no alto da pilha, então foi uma das primeiras a voar."
+      },
+      "objectives": [
+        {
+          "type": "page",
+          "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+        }
+      ],
+      "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+    }
+  ],
+  "categories": {
+    "general": [
+      {
+        "id": "over_the_fence",
+        "title": { "en": "Over the fence: {title}", "pt-br": "Por cima da cerca: {title}" },
+        "description": {
+          "en": "A page blew into my garden on Tuesday and out again on Wednesday. It said \"{title}\" and it had your name on it.",
+          "pt-br": "Uma página entrou voando no meu jardim na terça e saiu na quarta. Tava escrito \"{title}\" e tinha o seu nome."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "missing",
+        "title": { "en": "Missing: {title}", "pt-br": "Procura-se: {title}" },
+        "description": {
+          "en": "White, rectangular, {minutes} min long. Last seen in {year}. Answers to \"{title}\".",
+          "pt-br": "Branca, retangular, {minutes} min de leitura. Vista pela última vez em {year}. Atende por \"{title}\"."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "delivered",
+        "title": { "en": "Marked as delivered: {title}", "pt-br": "Consta como entregue: {title}" },
+        "description": {
+          "en": "The movers ticked \"{title}\" off as delivered. I've been at the window all day and nothing was delivered.",
+          "pt-br": "A mudança marcou \"{title}\" como entregue. Eu fiquei na janela o dia inteiro e não entregaram nada."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "something_sweet",
+        "title": { "en": "Something to read: {title}", "pt-br": "Alguma coisa pra ler: {title}" },
+        "description": {
+          "en": "I'd like \"{title}\" with something sweet next to it. You know where to find the one, and the shop sells the other.",
+          "pt-br": "Eu queria \"{title}\" com um docinho do lado. Um você sabe onde achar, e o outro vende na loja."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          },
+          { "type": "bring", "text": { "en": "Bring a stroopwafel", "pt-br": "Trazer um stroopwafel" }, "item": "stroopwafel", "count": 1 }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 20 }]
+      }
+    ],
+    "games": [
+      {
+        "id": "title_screen",
+        "title": { "en": "Title screen: {title}", "pt-br": "Tela de título: {title}" },
+        "description": {
+          "en": "I got as far as the title. \"{title}\", {year}. The rest landed somewhere in the wood and I can't leave, there's no pause.",
+          "pt-br": "Eu só cheguei no título. \"{title}\", {year}. O resto caiu em algum lugar do bosque e eu não posso sair, não tem pause."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "map_marker",
+        "title": { "en": "Side quest: {title}", "pt-br": "Side quest: {title}" },
+        "description": {
+          "en": "There's been a marker on my map for \"{title}\" since {year}. It blinks. Please go and make it stop blinking.",
+          "pt-br": "Tem um marcador no meu mapa pra \"{title}\" desde {year}. Ele pisca. Por favor vai lá e faz ele parar de piscar."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "no_spoilers",
+        "title": { "en": "No spoilers: {title}", "pt-br": "Sem spoiler: {title}" },
+        "description": {
+          "en": "I heard the first half of \"{title}\" and then the wind took it. Get the page, and don't tell me how it ends. I'll get to it.",
+          "pt-br": "Eu ouvi a primeira metade de \"{title}\" e aí o vento levou. Pega a página, e não me conta como termina. Uma hora eu leio."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "ninety_nine",
+        "title": { "en": "99%: {title}", "pt-br": "99%: {title}" },
+        "description": {
+          "en": "I've got all of them but \"{title}\". It takes {minutes} min. I've been looking at that empty spot since {year}.",
+          "pt-br": "Eu tenho todas menos \"{title}\". São {minutes} min. Eu olho pra esse espaço vazio desde {year}."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "before_the_boss",
+        "title": { "en": "Before the boss: {title}", "pt-br": "Antes do chefe: {title}" },
+        "description": {
+          "en": "You always read something before a boss. I want \"{title}\", and a coffee, and then I'm going in. Tonight.",
+          "pt-br": "Antes do chefe a gente sempre lê alguma coisa. Eu quero \"{title}\", e um café, e aí eu entro. Hoje."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          },
+          { "type": "bring", "text": { "en": "Bring a coffee", "pt-br": "Trazer um café" }, "item": "coffee", "count": 1 }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 16 }]
+      }
+    ],
+    "coding": [
+      {
+        "id": "regression",
+        "title": { "en": "Regression: {title}", "pt-br": "Regressão: {title}" },
+        "description": {
+          "en": "\"{title}\" worked in {year}. Then somebody cleaned up. Find the page, and please don't clean up.",
+          "pt-br": "\"{title}\" funcionava em {year}. Aí alguém resolveu arrumar. Acha a página, e por favor não arruma nada."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "undocumented",
+        "title": { "en": "Undocumented: {title}", "pt-br": "Sem documentação: {title}" },
+        "description": {
+          "en": "There was one page that explained how this works, \"{title}\", and it blew away. Everybody else is guessing.",
+          "pt-br": "Tinha uma página que explicava como isso funciona, \"{title}\", e ela voou. O resto do pessoal tá chutando."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "ticket",
+        "title": { "en": "Ticket: {title}", "pt-br": "Ticket: {title}" },
+        "description": {
+          "en": "Priority: high. Opened: {year}. Assigned to: you, as of now. Bring back \"{title}\" and I close it.",
+          "pt-br": "Prioridade: alta. Aberto em: {year}. Responsável: você, a partir de agora. Traz \"{title}\" de volta que eu fecho."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "my_machine",
+        "title": { "en": "Works on my machine: {title}", "pt-br": "Na minha máquina funciona: {title}" },
+        "description": {
+          "en": "It runs here and nowhere else. The page says why, around {minutes} min in, and the page is gone.",
+          "pt-br": "Aqui roda, e em mais nenhum lugar. A página explica o porquê, lá pelos {minutes} min, e a página sumiu."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "on_call",
+        "title": { "en": "On call: {title}", "pt-br": "De plantão: {title}" },
+        "description": {
+          "en": "\"{title}\" went down and I'm the one with the phone. Get me the page and a coffee. I've been up since Tuesday.",
+          "pt-br": "\"{title}\" caiu e quem tá com o telefone sou eu. Me traz a página e um café. Tô de pé desde terça."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          },
+          { "type": "bring", "text": { "en": "Bring a coffee", "pt-br": "Trazer um café" }, "item": "coffee", "count": 1 }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 16 }]
+      }
+    ],
+    "tips": [
+      {
+        "id": "wrote_it_down",
+        "title": { "en": "I wrote it down: {title}", "pt-br": "Eu anotei: {title}" },
+        "description": {
+          "en": "I knew how to do this, so I wrote it down to forget it. Now I've forgotten it and lost the page. \"{title}\", meu filho.",
+          "pt-br": "Eu sabia fazer isso, aí anotei pra poder esquecer. Agora esqueci e perdi a página. \"{title}\", meu filho."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "by_hand",
+        "title": { "en": "By hand since {year}: {title}", "pt-br": "Na mão desde {year}: {title}" },
+        "description": {
+          "en": "Without \"{title}\" I've been doing it the long way. My back would like that page.",
+          "pt-br": "Sem \"{title}\" eu tô fazendo do jeito comprido. As minhas costas agradecem essa página."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "two_ways",
+        "title": { "en": "Two ways: {title}", "pt-br": "Dois jeitos: {title}" },
+        "description": {
+          "en": "There's my way, and there's the way on that page. Bring me the page so I can say mine's better.",
+          "pt-br": "Tem o meu jeito e tem o jeito daquela página. Traz a página pra eu poder falar que o meu é melhor."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      }
+    ],
+    "events": [
+      {
+        "id": "i_was_there",
+        "title": { "en": "I was there: {title}", "pt-br": "Eu tava lá: {title}" },
+        "description": {
+          "en": "{year}, I was there, and they say I wasn't. \"{title}\" proves it. I'm going to have it laminated.",
+          "pt-br": "{year}, eu tava lá, e falam que não. \"{title}\" prova que sim. Vou mandar plastificar."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "goodie_bag",
+        "title": { "en": "The goodie bag: {title}", "pt-br": "A sacola de brindes: {title}" },
+        "description": {
+          "en": "There was a bag, a poster and a page. I still have the bag and the poster. The page was \"{title}\".",
+          "pt-br": "Tinha uma sacola, um pôster e uma página. A sacola e o pôster ainda tão comigo. A página era \"{title}\"."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "catering",
+        "title": { "en": "Catering: {title}", "pt-br": "Lanche na fila: {title}" },
+        "description": {
+          "en": "I can't leave the queue. So: the page called \"{title}\", and a coffee. In that order, or the coffee gets cold.",
+          "pt-br": "Eu não posso sair da fila. Então: a página \"{title}\", e um café. Nessa ordem, senão o café esfria."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          },
+          { "type": "bring", "text": { "en": "Bring a coffee", "pt-br": "Trazer um café" }, "item": "coffee", "count": 1 }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 16 }]
+      }
+    ],
+    "funny": [
+      {
+        "id": "walked_off",
+        "title": { "en": "Walked off: {title}", "pt-br": "Saiu andando: {title}" },
+        "description": {
+          "en": "\"{title}\" got up and left. It's from {year}, and it still thinks it's got something.",
+          "pt-br": "\"{title}\" levantou e foi embora. É de {year}, e ainda acha que tem alguma coisa pra falar."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "time_of_death",
+        "title": { "en": "Time of death: {title}", "pt-br": "Hora do óbito: {title}" },
+        "description": {
+          "en": "I need the page to put a date on the stone. I've got the year, {year}, but the family wants the day.",
+          "pt-br": "Eu preciso da página pra botar a data na lápide. O ano eu tenho, {year}, mas a família quer o dia."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 8 }]
+      },
+      {
+        "id": "half_a_joke",
+        "title": { "en": "Half a joke: {title}", "pt-br": "Meia piada: {title}" },
+        "description": {
+          "en": "I've got the first half here in a box. The other half blew away, and you can't bury half a joke.",
+          "pt-br": "A primeira metade tá aqui numa caixa. A outra metade voou, e não dá pra enterrar meia piada."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "loose",
+        "title": { "en": "Loose: {title}", "pt-br": "Fora da caixa: {title}" },
+        "description": {
+          "en": "\"{title}\", {year}, first edition, LOOSE. Outside. In the weather. Go and get it before somebody folds it.",
+          "pt-br": "\"{title}\", {year}, primeira edição, FORA DA CAIXA. Na rua. Pegando sereno. Vai buscar antes que alguém dobre."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 10 }]
+      },
+      {
+        "id": "the_set",
+        "title": { "en": "The set: {title}", "pt-br": "A coleção: {title}" },
+        "description": {
+          "en": "I have all the others. I don't read them. \"{title}\" is the one that's missing and I can hear it missing.",
+          "pt-br": "Eu tenho todas as outras. Ler eu não leio. \"{title}\" é a que falta, e eu escuto ela faltando."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 10 }]
+      },
+      {
+        "id": "bootleg",
+        "title": { "en": "The real one: {title}", "pt-br": "O original: {title}" },
+        "description": {
+          "en": "There's a bootleg of \"{title}\" going around. I want the real one next to it, so I can look at the other one with disappointment.",
+          "pt-br": "Tem um pirata de \"{title}\" rodando por aí. Eu quero o original do lado, pra poder olhar pro outro com decepção."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 10 }]
+      }
+    ],
+    "gadgets": [
+      {
+        "id": "the_manual",
+        "title": { "en": "The manual: {title}", "pt-br": "O manual: {title}" },
+        "description": {
+          "en": "I had the manual, \"{title}\". It was in the drawer. Then I tidied.",
+          "pt-br": "Eu tinha o manual, \"{title}\". Tava na gaveta. Aí eu arrumei."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "still_turns_on",
+        "title": { "en": "Still turns on: {title}", "pt-br": "Ainda liga: {title}" },
+        "description": {
+          "en": "It's from {year} and it still turns on, and nobody remembers what it's for. The page does.",
+          "pt-br": "É de {year} e ainda liga, e ninguém lembra pra que serve. A página lembra."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      },
+      {
+        "id": "spare_part",
+        "title": { "en": "Spare part: {title}", "pt-br": "Peça de reposição: {title}" },
+        "description": {
+          "en": "One day it's going to break, and then I'll have \"{title}\" and everybody else will have to call somebody.",
+          "pt-br": "Um dia isso vai quebrar, e aí eu vou ter \"{title}\" e o resto vai ter que chamar alguém."
+        },
+        "objectives": [
+          {
+            "type": "page",
+            "text": { "en": "Find its page, at the far end of the place it grew", "pt-br": "Achar a página dela, lá no fundo do lugar que cresceu" }
+          }
+        ],
+        "reward": [{ "type": "give_item", "item": "coin", "count": 9 }]
+      }
+    ]
+  }
+}

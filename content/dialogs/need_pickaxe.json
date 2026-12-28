@@ -1,0 +1,16 @@
+{
+  "id": "need_pickaxe",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "text": {
+        "en": "Rocks. Senior has a pickaxe, for the legacy parts. Up the path, by the notice board.",
+        "pt-br": "Pedra. Senior tem uma picareta, pras partes legadas. Subindo o caminho, perto do quadro."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

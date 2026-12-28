@@ -1,0 +1,23 @@
+{
+  "id": "main_1_cart",
+  "story": true,
+  "title": { "en": "The cart never arrived", "pt-br": "A carroça que não chegou" },
+  "description": {
+    "en": "Everything I've written was on one cart, and the cart isn't here. Gatsby packed it, so I start with Gatsby.",
+    "pt-br": "Tudo que eu escrevi tava numa carroça só, e a carroça não chegou. Quem empacotou foi Gatsby, então começo por lá."
+  },
+  "objectives": [
+    {
+      "text": { "en": "Ask at the Archive, the big house west of the square", "pt-br": "Perguntar no Arquivo, a casa grande a oeste da praça" },
+      "done": { "flag": "story.gatsby" }
+    },
+    {
+      "text": {
+        "en": "Step into the paper whirl on the square and bring one page home",
+        "pt-br": "Entrar no redemoinho de papel da praça e trazer uma página"
+      },
+      "done": { "pages": 1 }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 10 }, { "type": "give_item", "item": "coffee" }]
+}

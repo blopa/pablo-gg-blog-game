@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Sunnyside World",
+    "what": {
+      "en": "Pixel art by Daniel Diggle: the tilesets, the interface, the effects, and the hero, goblins and skeletons everybody else here was drawn to match.",
+      "pt-br": "Pixel art do Daniel Diggle: os tilesets, a interface, os efeitos, e o herói, os goblins e os esqueletos que serviram de base pro resto do pessoal."
+    },
+    "url": "https://danieldiggle.itch.io/sunnyside",
+    "license": {
+      "en": "See the itch.io page",
+      "pt-br": "Veja a página no itch.io"
+    }
+  },
+  {
+    "name": "Phaser",
+    "what": {
+      "en": "The game engine.",
+      "pt-br": "A engine do jogo."
+    },
+    "url": "https://phaser.io",
+    "license": {
+      "en": "MIT",
+      "pt-br": "MIT"
+    }
+  },
+  {
+    "name": "Tiled",
+    "what": {
+      "en": "The map editor the maps are drawn in.",
+      "pt-br": "O editor em que os mapas foram desenhados."
+    },
+    "url": "https://www.mapeditor.org"
+  }
+]

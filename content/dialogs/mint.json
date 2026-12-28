@@ -1,0 +1,72 @@
+{
+  "id": "mint",
+  "speaker": { "en": "Mint", "pt-br": "Mint" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "parcel" }, { "not": { "flag": "trade.mint" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.mint" } }, "next": "hello" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": { "type": "say", "expression": "alerted", "text": { "en": "Hands. Show me your hands.", "pt-br": "Mão. Me mostra a mão." }, "next": "hello_2" },
+    "hello_2": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Ok. You can look. I've got everything twice, one to keep closed and one to keep more closed.",
+        "pt-br": "Ok. Pode olhar. Eu tenho tudo em dobro, um pra deixar fechado e outro pra deixar mais fechado."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.mint" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "Somebody asked me if I ever play with them. I had to sit down.", "pt-br": "Me perguntaram se eu brinco com eles. Eu precisei sentar." },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "The small purple thing read the back of every box out loud. I'd never known what they said.",
+        "pt-br": "O bichinho roxo leu o verso de todas as caixas em voz alta. Eu nunca soube o que tava escrito."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Is that... sealed? Since 2019? With the original tape?", "pt-br": "Isso tá... lacrado? Desde 2019? Com a fita original?" },
+      "options": [
+        { "text": { "en": "Give the parcel", "pt-br": "Dar a encomenda" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "parcel" }, { "type": "give_item", "item": "cartridge" }, { "type": "set_flag", "flag": "trade.mint" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": { "en": "I'm never going to know what's in it. Thank you.", "pt-br": "Eu nunca vou saber o que tem dentro. Valeu de verdade." },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "Take this game away. Somebody played it. There's a save on it and the save has a name.",
+        "pt-br": "Tira esse jogo daqui. Alguém jogou. Tem um save, e o save tem nome."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

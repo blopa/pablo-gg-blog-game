@@ -1,0 +1,26 @@
+{
+  "id": "got_boots",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "My old skate shoes. I've been looking for these since the move before this one.",
+        "pt-br": "Meu tênis de skate velho. Eu tava procurando desde a mudança antes dessa."
+      },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "attack",
+      "text": {
+        "en": "If I attack in the middle of a roll, I go straight through whoever is there.",
+        "pt-br": "Se eu atacar no meio do rolamento, passo reto por cima de quem tiver ali."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

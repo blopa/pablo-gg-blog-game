@@ -1,0 +1,32 @@
+{
+  "id": "cellar_door",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": { "type": "branch", "cases": [{ "if": { "flag": "arena.lair_queue.boss" }, "next": "later" }], "else": "b" },
+    "b": {
+      "type": "say",
+      "text": {
+        "en": "Boxes, stacked against a door and taped to each other. One of them says RSS.",
+        "pt-br": "Caixas empilhadas na frente de uma porta, com fita uma na outra. Numa delas tá escrito RSS."
+      },
+      "next": "b_2"
+    },
+    "b_2": {
+      "type": "say",
+      "expression": "confused",
+      "text": { "en": "Something's breathing back there. Or it's the boiler.", "pt-br": "Tem alguma coisa respirando ali atrás. Ou é a caldeira." },
+      "next": "end"
+    },
+    "later": {
+      "type": "say",
+      "expression": "confused",
+      "text": {
+        "en": "It's a downstairs. I'm not saying anything, but it's a downstairs.",
+        "pt-br": "É um lá embaixo. Não tô falando nada, mas é um lá embaixo."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "url": "/en/blog/games/creating-a-pogo-attack-with-phaser-js-game-devlog-17/",
+  "api": "/en/blog/games/creating-a-pogo-attack-with-phaser-js-game-devlog-17.json",
+  "title": "Creating a pogo-attack with Phaser JS - Game Devlog #17",
+  "subtitle": "Skate platformer's pogo-attack development revealed!",
+  "date": "2021-04-24",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled"
+  ],
+  "readingTime": 1,
+  "excerpt": "Well, this is awkward... It's been four months since my last devlog on the skate platformer game, but you know life is complicated sometimes. Today I want to sh…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/criando-um-pogo-attack-com-o-phaser-js-game-devlog-17/",
+    "api": "/pt-br/blog/games/criando-um-pogo-attack-com-o-phaser-js-game-devlog-17.json"
+  },
+  "content": "Well, this is awkward... It's been four months since my last devlog on the skate platformer game, but you know life is complicated sometimes.\n\nToday I want to show how I created the pogo-attack with Phaser for my game.\n\n![pogo-attack](../../uploads/blog/2021/04/pogo-attack.gif)\n\nFirst we need to check if the hero can perform the attack, and since we're planning in having some stages where you can't use your skate, this is the check for the pogo-attack:\n\n```javascript\n// Handle hero using down attack\nif (\n    !this.isHeroOnGround()\n    && this.isDownJustDown()\n    && this.canUseSkate\n) {\n    this.setHeroState(ATTACKING_DOWN_START);\n    return; // Don't handle any other state\n}\n```\n\nAfter setting the proper attacking state, I need to handle the hero moving sideways while performing the attack:\n\n```javascript\nif (\n    this.isHeroAttackingDown()\n    && !this.isHeroOnGround()\n) {\n    if (this.isRightDown()) {\n        this.setHeroState(ATTACKING_DOWN_RIGHT);\n    } else if (this.isLeftDown()) {\n        this.setHeroState(ATTACKING_DOWN_LEFT);\n    } else {\n        this.setHeroState(ATTACKING_DOWN_START);\n    }\n\n    return;\n}\n```\n\nThen, inside the enemy collider callback function, simply add:\n\n```javascript\nif (player.isHeroAttackingDown() && player.body.touching.down) {\n    player.body.setVelocityY(-200);\n}\n```\n\nAnd there you have it, really simple to do and adds a lot of possibilities to the game. See you in the next one!\n"
+}

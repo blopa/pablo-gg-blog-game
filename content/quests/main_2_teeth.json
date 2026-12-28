@@ -1,0 +1,11 @@
+{
+  "id": "main_2_teeth",
+  "story": true,
+  "title": { "en": "Something chewed on it", "pt-br": "Alguma coisa mastigou" },
+  "description": {
+    "en": "The page I found has a bite out of the corner. Gatsby wants three of them, to compare the teeth.",
+    "pt-br": "A página que eu achei tá mordida no canto. Gatsby quer três, pra comparar os dentes."
+  },
+  "objectives": [{ "text": { "en": "Bring three pages home", "pt-br": "Trazer três páginas pra casa" }, "done": { "pages": 3 } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 15 }]
+}

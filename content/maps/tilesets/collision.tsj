@@ -1,0 +1,27 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "margin": 0,
+ "spacing": 0,
+ "name": "collision",
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 1,
+ "columns": 1,
+ "image": "../../assets/tilesets/collision.png",
+ "imagewidth": 16,
+ "imageheight": 16,
+ "tiles": [
+  {
+   "id": 0,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "digger_shovel",
+  "title": { "en": "One less grave", "pt-br": "Uma cova a menos" },
+  "description": {
+    "en": "Bring me one page of the funny ones, alive, and I'll have a shovel to spare.",
+    "pt-br": "Me traz uma página das engraçadas, viva, e aí me sobra uma pá."
+  },
+  "giver": "digger",
+  "objectives": [
+    {
+      "text": { "en": "Bring home a page from the Joke Cemetery", "pt-br": "Trazer pra casa uma página do Cemitério de Piadas" },
+      "done": { "pages": 1, "in": "funny" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "shovel" }]
+}

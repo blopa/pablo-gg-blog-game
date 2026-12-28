@@ -1,0 +1,32 @@
+{
+  "url": "/pt-br/blog/games/criando-uma-loading-screen-e-traduzindo-o-meu-jogo-no-phaser-js-skate-platformer-game-devlog-13/",
+  "api": "/pt-br/blog/games/criando-uma-loading-screen-e-traduzindo-o-meu-jogo-no-phaser-js-skate-platformer-game-devlog-13.json",
+  "title": "Criando uma loading screen e traduzindo o meu jogo no Phaser JS - Skate Platformer Game Devlog #13",
+  "subtitle": "Devlog: Loading Screen e Tradução no Jogo!",
+  "date": "2020-11-29",
+  "category": "games",
+  "tags": [
+    "programação",
+    "jogos",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled",
+    "i18next",
+    "tradução",
+    "hyrule warriors"
+  ],
+  "readingTime": 1,
+  "excerpt": "Fala pessoal, no game devlog de hoje eu vou adicionar uma loading screen mostrando os assets que estão sendo carregados e também adicionar a opção de usar tradu…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/games/creating-a-loading-screen-and-adding-translation-on-phaser-js-skate-platformer-game-devlog-13/",
+    "api": "/en/blog/games/creating-a-loading-screen-and-adding-translation-on-phaser-js-skate-platformer-game-devlog-13.json"
+  },
+  "content": "Fala pessoal, no game devlog de hoje eu vou adicionar uma loading screen mostrando os assets que estão sendo carregados e também adicionar a opção de usar traduções nos textos do jogo.\n\n`youtube: https://www.youtube.com/watch?v=IlOlv-9hKZc`\n\nPara fazer a loading screen, eu segui o [tutorial feito pelo site Zenva](https://gamedevacademy.org/creating-a-preloading-screen-in-phaser-3/), que basicamente se resume em utilizar 3 eventos que são disparados pelo Phaser durante o processo de load dos assets na função `preload`.\n\n```javascript\nthis.load.on('progress', (value) => {\n    console.log(value);\n});\n            \nthis.load.on('fileprogress', (file) => {\n    console.log(file.key);\n});\n \nthis.load.on('complete', () => {\n    console.log('complete');\n});\n```\n\nE o resultado final ficará tipo o código abaixo. Veja [o post no blog do Zenva](https://gamedevacademy.org/creating-a-preloading-screen-in-phaser-3/) para um tutorial mais detalhado.\n\n```javascript\nconst progressBox = this.add.graphics();\nconst progressBar = this.add.graphics();\nprogressBox.fillStyle(0x222222, 0.8);\nprogressBox.fillRect(240, 270, 320, 50);\n\nthis.load.on('progress', (value) => {\n    progressBar.clear();\n    progressBar.fillStyle(0xffffff, 1);\n    progressBar.fillRect(250, 280, 300 * value, 30);\n});\n```\n\nPara a tradução, tenho que inicializar o plugin `i18next` com os idiomas que desejo que meu jogo suporte. Isso precisa ser inicializado no entry point do jogo, provavelmente o arquivo `index.js` ou `main.js`.\n\n```javascript\nimport i18next from 'i18next';\nimport LanguageDetector from 'i18next-browser-languagedetector';\n\ni18next.use(LanguageDetector)\n  .init({\n    resources: {\n      en: {\n        translation: {\n          \"loading_ellipsis\": \"Loading...\",\n          \"loading_asset_colon\": \"Loading asset:\",\n          \"select_your_stage\": \"Select Your Stage\"\n        },\n      },\n      'pt-BR': {\n        translation: {\n          \"loading_ellipsis\": \"Carregando...\",\n          \"loading_asset_colon\": \"Carregando arquivo: \",\n          \"select_your_stage\": \"Selecione sua fase\"\n        },\n      }\n    },\n  });\n```\n\nDepois disso, você pode usar `i18next.t('translation_key')` em qualquer lugar do jogo para obter a tradução de uma key para o idioma atual. Você também pode alterar o idioma manualmente chamando `i18next.changeLanguage('language_key')`.\n\nE por hoje é isso, eu ainda estou jogando o novo Hyrule Warriors mas pelo menos consegui fazer um pouco de progresso no jogo e no devlog. Vejo vocês semana que vem, até!\n"
+}

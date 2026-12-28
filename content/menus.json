@@ -1,0 +1,21 @@
+{
+  "title": [
+    { "label": "continue", "action": "continue", "enabled": { "hasSave": true } },
+    { "label": "title_new", "action": "new_game" },
+    { "label": "title_reset", "action": "reset_save", "enabled": { "hasSave": true } },
+    { "label": "credits", "action": "show_credits" },
+    { "id": "back", "label": "back", "action": "link:/{lang}/" }
+  ],
+  "pause": [
+    { "label": "resume", "action": "resume" },
+    { "label": "inventory", "action": "open_inventory" },
+    { "label": "journal", "action": "open_journal" },
+    { "label": "map", "action": "open_map" },
+    { "label": "achievements", "action": "open_achievements" },
+    { "label": "sound", "action": "toggle_sound" },
+    { "id": "controls", "label": "controls_title", "action": "show_controls" },
+    { "label": "credits", "action": "show_credits" },
+    { "label": "save_now", "action": "save_now" },
+    { "id": "back", "label": "back", "action": "link:/{lang}/" }
+  ]
+}

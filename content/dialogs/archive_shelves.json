@@ -1,0 +1,45 @@
+{
+  "id": "archive_shelves",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "branch",
+      "cases": [{ "if": { "pages": 24 }, "next": "full" }, { "if": { "pages": 10 }, "next": "half" }, { "if": { "pages": 1 }, "next": "few" }],
+      "else": "none"
+    },
+    "none": {
+      "type": "say",
+      "text": {
+        "en": "Empty shelves, all of them labelled. Someone wrote \"Metroid\" on five.",
+        "pt-br": "Estantes vazias, todas com etiqueta. Alguém escreveu \"Metroid\" em cinco."
+      },
+      "next": "end"
+    },
+    "few": {
+      "type": "say",
+      "text": {
+        "en": "There's something on them again. If I squint it looks like a hobby.",
+        "pt-br": "Tem alguma coisa nelas de novo. Apertando o olho parece até um hobby."
+      },
+      "next": "end"
+    },
+    "half": {
+      "type": "say",
+      "text": {
+        "en": "I remember writing about half of these. The other half is worse, and it's also mine.",
+        "pt-br": "Eu lembro de ter escrito metade. A outra metade é pior, e também é minha."
+      },
+      "next": "end"
+    },
+    "full": {
+      "type": "say",
+      "text": {
+        "en": "The shelves are full. The next ones go in boxes. Gatsby says the boxes are temporary, and I moved to the Netherlands with boxes that were temporary.",
+        "pt-br": "As estantes encheram. As próximas vão pra caixa. Gatsby falou que as caixas são temporárias, e eu me mudei pra Holanda com umas caixas temporárias."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

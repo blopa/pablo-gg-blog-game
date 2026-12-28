@@ -1,0 +1,163 @@
+{
+  "id": "kid",
+  "speaker": { "en": "Kid", "pt-br": "Criança" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "rubber_duck" }, { "not": { "flag": "trade.kid" } }] }, "next": "swap" },
+        {
+          "if": {
+            "and": [{ "flag": "quest.kid_slimes.started" }, { "not": { "flag": "quest.kid_slimes.done" } }, { "counter": "defeated.slime", "atLeast": 8 }]
+          },
+          "next": "paid"
+        },
+        { "if": { "and": [{ "flag": "quest.kid_slimes.started" }, { "not": { "flag": "quest.kid_slimes.done" } }] }, "next": "wait" },
+        { "if": { "and": [{ "flag": "quest.kid_slimes.done" }, { "flag": "sky.rain" }] }, "next": "rain" },
+        { "if": { "and": [{ "flag": "quest.kid_slimes.done" }, { "flag": "sky.night" }] }, "next": "night" },
+        { "if": { "flag": "story.fed" }, "next": "fed" },
+        { "if": { "flag": "trade.kid" }, "next": "duck" },
+        { "if": { "flag": "quest.kid_slimes.done" }, "next": "cellar" }
+      ],
+      "else": "hello"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "Are you the one who lost the cart?", "pt-br": "Foi você que perdeu a carroça?" },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "I didn't lose it. It didn't arrive.", "pt-br": "Eu não perdi. Ela não chegou." },
+      "next": "hello_3"
+    },
+    "hello_3": { "type": "say", "text": { "en": "My mum says lost.", "pt-br": "Minha mãe falou que perdeu." }, "next": "hello_4" },
+    "hello_4": {
+      "type": "say",
+      "text": {
+        "en": "The slimes are on the grass again and I'm not allowed to touch them. Can you do eight?",
+        "pt-br": "Os slimes tão na grama de novo e eu não posso encostar neles. Você faz oito?"
+      },
+      "next": "q"
+    },
+    "q": {
+      "type": "choice",
+      "text": { "en": "Eight. I counted.", "pt-br": "Oito. Eu contei." },
+      "options": [{ "text": { "en": "Ok, eight", "pt-br": "Ok, oito" }, "next": "yes" }, { "text": { "en": "Later", "pt-br": "Depois" }, "next": "end" }]
+    },
+    "yes": { "type": "effect", "effects": [{ "type": "start_quest", "quest": "kid_slimes" }], "next": "go" },
+    "go": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "Hit them when they land. When they squash down, they're about to jump on you.",
+        "pt-br": "Bate neles quando eles caem. Quando eles achatam é porque vão pular em você."
+      },
+      "next": "end"
+    },
+    "wait": { "type": "say", "expression": "confused", "text": { "en": "That's not eight.", "pt-br": "Isso não é oito." }, "next": "end" },
+    "paid": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Eight! That's disgusting. Here, I was saving these for a different thing.",
+        "pt-br": "Oito! Que nojo. Toma, eu tava guardando isso pra outra coisa."
+      },
+      "next": "pay"
+    },
+    "pay": { "type": "effect", "effects": [{ "type": "complete_quest", "quest": "kid_slimes" }], "next": "cellar" },
+    "cellar": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "I put my ear on the floor of the Archive. Something down there said \"refresh\".",
+        "pt-br": "Eu botei o ouvido no chão do Arquivo. Alguma coisa lá embaixo falou \"atualizar\"."
+      },
+      "next": "end"
+    },
+    "duck": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "His name's Duck. He's been in the pond all day and he hasn't sunk.",
+        "pt-br": "O nome dele é Pato. Ele tá no lago o dia todo e não afundou."
+      },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "The thing from the cellar follows me now. I don't even have to write anything.",
+        "pt-br": "O bicho do porão agora me segue. Eu nem preciso escrever nada."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Is that a duck?", "pt-br": "Isso é um pato?" },
+      "options": [
+        { "text": { "en": "Give the rubber duck", "pt-br": "Dar o pato de borracha" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "trade_done" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "rubber_duck" }, { "type": "give_item", "item": "fingerboard" }, { "type": "set_flag", "flag": "trade.kid" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": { "en": "It floats! I put a rock on it and it still floats!", "pt-br": "Ele boia! Botei uma pedra em cima e ele ainda boia!" },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "Here. I found this in the grass outside your house. It's got your name under it, in marker.",
+        "pt-br": "Toma. Achei na grama na frente da sua casa. Tem o seu nome embaixo, de canetinha."
+      },
+      "next": "swapped_3"
+    },
+    "swapped_3": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "expression": "love",
+      "text": {
+        "en": "My fingerboard. I made this one. I've been blaming the movers for months.",
+        "pt-br": "Meu fingerboard. Esse fui eu que fiz. Tô botando a culpa na mudança faz meses."
+      },
+      "next": "trade_done"
+    },
+    "trade_done": { "type": "effect", "effects": [{ "type": "start_quest", "quest": "trade" }, { "type": "complete_quest", "quest": "trade" }], "next": "end" },
+    "rain": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "My mum says rain gives you a cold. I've been out here for ages and I only got wet.",
+        "pt-br": "Minha mãe fala que chuva dá resfriado. Eu tô aqui faz um tempão e só me molhei."
+      },
+      "next": "usual"
+    },
+    "night": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "I have to go in when the lamps come on. I was looking the other way.",
+        "pt-br": "Eu tenho que entrar quando acende o poste. Eu tava olhando pro outro lado."
+      },
+      "next": "usual"
+    },
+    "usual": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "story.fed" }, "next": "fed" }, { "if": { "flag": "trade.kid" }, "next": "duck" }],
+      "else": "cellar"
+    },
+    "end": { "type": "end" }
+  }
+}

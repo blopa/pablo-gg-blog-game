@@ -1,0 +1,14 @@
+{
+  "out": "slime_death_strip8.png",
+  "colors": { "outline": "#181425", "body": "#0099db", "shade": "#124e89", "highlight": "#2ce8f5" },
+  "frames": [
+    { "from": "slime_death_strip3.png", "frame": 0 },
+    { "from": "slime_death_strip3.png", "frame": 1 },
+    { "widths": [8, 14, 18, 20, 20, 18, 12], "eyes": [-4, -3] },
+    { "widths": [8, 16, 20, 22, 20, 14], "eyes": [-3, -2] },
+    { "widths": [10, 18, 22, 24, 16] },
+    { "widths": [12, 22, 24, 16], "drops": [[-8, -6], [7, -8]], "flecks": [[3, -2]] },
+    { "widths": [14, 24, 18], "drops": [[-9, -4], [8, -5]] },
+    { "widths": [10, 24, 16], "flecks": [[-4, -1], [5, -1]] }
+  ]
+}

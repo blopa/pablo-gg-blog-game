@@ -1,0 +1,20 @@
+{
+  "url": "/pt-br/blog/coding/ola-mundo/",
+  "api": "/pt-br/blog/coding/ola-mundo.json",
+  "title": "Olá Mundo",
+  "subtitle": "Um subtítulo",
+  "date": "2024-03-10",
+  "category": "coding",
+  "tags": [
+    "react",
+    "acessórios"
+  ],
+  "readingTime": 1,
+  "excerpt": "Olá mundo. Este é o primeiro post.",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/coding/hello-world/",
+    "api": "/en/blog/coding/hello-world.json"
+  },
+  "content": "\nOlá **mundo**. Este é o primeiro post.\n"
+}

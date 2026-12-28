@@ -1,0 +1,37 @@
+{
+  "id": "popup_out",
+  "speaker": { "en": "The Pop-Up", "pt-br": "O Pop-Up" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "Are you sure you want to close me?", "pt-br": "Tem certeza que quer me fechar?" },
+      "next": "q"
+    },
+    "q": {
+      "type": "choice",
+      "text": { "en": "You'll miss out on 10%.", "pt-br": "Você vai perder 10%." },
+      "options": [
+        { "text": { "en": "Yes, close", "pt-br": "Sim, fechar" }, "next": "z" },
+        { "text": { "en": "No, I hate saving money", "pt-br": "Não, eu odeio economizar" }, "next": "z" }
+      ]
+    },
+    "z": {
+      "type": "say",
+      "text": { "en": "We're sorry to see you go. We'll email you about it.", "pt-br": "Que pena que você vai embora. A gente te manda um email sobre isso." },
+      "next": "z_2"
+    },
+    "z_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "expression": "alerted",
+      "text": {
+        "en": "It was sitting on a pile of envelopes. All the same address, and I know that handwriting.",
+        "pt-br": "Ele tava sentado numa pilha de envelopes. Todos com o mesmo endereço, e eu conheço essa letra."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

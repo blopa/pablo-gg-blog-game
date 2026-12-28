@@ -1,0 +1,225 @@
+[
+  {
+    "id": "coin",
+    "name": { "en": "Coin", "pt-br": "Moeda" },
+    "description": { "en": "No subscription. You find it, you keep it.", "pt-br": "Sem assinatura. Achou, é sua." },
+    "icon": "ui/coin.png",
+    "stackable": true,
+    "quiet": true
+  },
+  {
+    "id": "heart",
+    "name": { "en": "Heart", "pt-br": "Coração" },
+    "description": { "en": "Gives back one heart.", "pt-br": "Devolve um coração." },
+    "icon": "ui/heart.png",
+    "stackable": true,
+    "heal": 2,
+    "instant": true
+  },
+  {
+    "id": "coffee",
+    "name": { "en": "Coffee", "pt-br": "Café" },
+    "description": {
+      "en": "Gives back two hearts. Dutch office machine, button number four.",
+      "pt-br": "Devolve dois corações. Máquina de escritório holandês, botão número quatro."
+    },
+    "icon": "ui/coffee.png",
+    "stackable": true,
+    "heal": 4
+  },
+  {
+    "id": "stroopwafel",
+    "name": { "en": "Stroopwafel", "pt-br": "Stroopwafel" },
+    "description": {
+      "en": "Gives back three hearts. Put it on top of the coffee first, or people here look at you.",
+      "pt-br": "Devolve três corações. Bota em cima do café antes, senão o pessoal daqui fica te olhando."
+    },
+    "icon": "ui/stroopwafel.png",
+    "stackable": true,
+    "heal": 6
+  },
+  {
+    "id": "coxinha",
+    "name": { "en": "Coxinha", "pt-br": "Coxinha" },
+    "description": {
+      "en": "Gives back every heart. €4.50 at the Brazilian shop, and I pay it every time.",
+      "pt-br": "Devolve todos os corações. €4,50 na loja brasileira, e eu pago toda vez."
+    },
+    "icon": "ui/coxinha.png",
+    "stackable": true,
+    "heal": 40
+  },
+  {
+    "id": "dash_boots",
+    "name": { "en": "Old Skate Shoes", "pt-br": "Tênis de Skate Velho" },
+    "description": {
+      "en": "Attack in the middle of a roll to go straight through somebody. The sole on the left one is gone.",
+      "pt-br": "Ataque no meio do rolamento pra passar reto por cima de alguém. A sola do esquerdo já era."
+    },
+    "icon": "ui/dash_boots.png",
+    "stackable": false,
+    "ability": "dash"
+  },
+  {
+    "id": "marker",
+    "name": { "en": "Permanent Marker", "pt-br": "Marcador Permanente" },
+    "description": { "en": "Hold attack, let go, and everything around you gets crossed out.", "pt-br": "Segure o ataque, solte, e risca tudo que tiver em volta." },
+    "icon": "ui/marker.png",
+    "stackable": false,
+    "ability": "spin"
+  },
+  {
+    "id": "paper_plane",
+    "name": { "en": "Paper Plane", "pt-br": "Aviãozinho de Papel" },
+    "description": {
+      "en": "Fly it at somebody from a distance. It comes back on its own, I never asked how.",
+      "pt-br": "Jogue em alguém de longe. Ele volta sozinho, nunca perguntei como."
+    },
+    "icon": "ui/paper_plane.png",
+    "stackable": false,
+    "ability": "throw"
+  },
+  {
+    "id": "axe",
+    "name": { "en": "Axe", "pt-br": "Machado" },
+    "description": { "en": "For stumps. Sam was saving it for a crafting game.", "pt-br": "Pra tocos. Sam tava guardando pra um jogo de craft." },
+    "icon": "ui/axe.png",
+    "stackable": false,
+    "tool": "axe",
+    "useAnim": "axe"
+  },
+  {
+    "id": "pickaxe",
+    "name": { "en": "Pickaxe", "pt-br": "Picareta" },
+    "description": { "en": "For rocks, and for the legacy parts.", "pt-br": "Pra pedra, e pras partes legadas." },
+    "icon": "ui/pickaxe.png",
+    "stackable": false,
+    "tool": "pickaxe",
+    "useAnim": "mining"
+  },
+  {
+    "id": "shovel",
+    "name": { "en": "Shovel", "pt-br": "Pá" },
+    "description": { "en": "Digs where the ground glints. It has only been used for jokes.", "pt-br": "Cava onde o chão brilha. Só foi usada em piada." },
+    "icon": "ui/shovel.png",
+    "stackable": false,
+    "tool": "shovel",
+    "useAnim": "dig"
+  },
+  {
+    "id": "spare_heart",
+    "name": { "en": "Spare Heart", "pt-br": "Coração Reserva" },
+    "description": {
+      "en": "One more heart, for as long as I carry it. It was in the box with the Allen keys.",
+      "pt-br": "Mais um coração, enquanto eu tiver com ele. Tava na caixa das chaves Allen."
+    },
+    "icon": "ui/spare_heart.png",
+    "stackable": true,
+    "hearts": 1
+  },
+  {
+    "id": "parcel",
+    "name": { "en": "Parcel for Number 14", "pt-br": "Encomenda do Número 14" },
+    "description": { "en": "Sealed since 2019. It doesn't rattle. That's all I know.", "pt-br": "Lacrada desde 2019. Não chacoalha. É só o que eu sei." },
+    "icon": "ui/parcel.png",
+    "stackable": false
+  },
+  {
+    "id": "cartridge",
+    "name": { "en": "Somebody's Cartridge", "pt-br": "Cartucho de Alguém" },
+    "description": {
+      "en": "There's a save on it called \"PEDRO 2\". What happened to the first one is not explained.",
+      "pt-br": "Tem um save chamado \"PEDRO 2\". O que aconteceu com o primeiro não é explicado."
+    },
+    "icon": "ui/cartridge.png",
+    "stackable": false
+  },
+  {
+    "id": "controller",
+    "name": { "en": "Guest Controller", "pt-br": "Controle de Visita" },
+    "description": {
+      "en": "Walks to the left on its own. Everybody has given this one to a cousin.",
+      "pt-br": "Anda sozinho pra esquerda. Todo mundo já deu esse pro primo."
+    },
+    "icon": "ui/controller.png",
+    "stackable": false
+  },
+  {
+    "id": "charger",
+    "name": { "en": "Wide Charger", "pt-br": "Carregador Largo" },
+    "description": {
+      "en": "30 pins. For a phone that lasted a whole day because it did nothing.",
+      "pt-br": "30 pinos. Pra um celular que durava o dia todo porque não fazia nada."
+    },
+    "icon": "ui/charger.png",
+    "stackable": false
+  },
+  {
+    "id": "lanyard",
+    "name": { "en": "Expired Lanyard", "pt-br": "Crachá Vencido" },
+    "description": {
+      "en": "It says ALL ACCESS. The event was cancelled for good, so it's still true.",
+      "pt-br": "Tá escrito ACESSO TOTAL. O evento foi cancelado pra sempre, então continua valendo."
+    },
+    "icon": "ui/lanyard.png",
+    "stackable": false
+  },
+  {
+    "id": "rubber_chicken",
+    "name": { "en": "Rubber Chicken", "pt-br": "Galinha de Borracha" },
+    "description": { "en": "Buried with its clown. Smells of new tyre.", "pt-br": "Enterrada junto com o palhaço. Cheiro de pneu novo." },
+    "icon": "ui/rubber_chicken.png",
+    "stackable": false
+  },
+  {
+    "id": "lunch_box",
+    "name": { "en": "Dona Cida's Lunch Box", "pt-br": "Marmita da Dona Cida" },
+    "description": { "en": "Rice and beans. The box has to come back.", "pt-br": "Arroz com feijão. O pote tem que voltar." },
+    "icon": "ui/lunch_box.png",
+    "stackable": false
+  },
+  {
+    "id": "rubber_duck",
+    "name": { "en": "Rubber Duck", "pt-br": "Pato de Borracha" },
+    "description": { "en": "Knows more about the login page than anybody alive.", "pt-br": "Sabe mais da página de login do que qualquer pessoa viva." },
+    "icon": "ui/rubber_duck.png",
+    "stackable": false
+  },
+  {
+    "id": "fingerboard",
+    "name": { "en": "My Fingerboard", "pt-br": "Meu Fingerboard" },
+    "description": {
+      "en": "I made this one, in Rio, in a room with no air conditioning. The movers are innocent.",
+      "pt-br": "Esse fui eu que fiz, no Rio, num quarto sem ar condicionado. O pessoal da mudança é inocente."
+    },
+    "icon": "ui/fingerboard.png",
+    "stackable": false
+  },
+  {
+    "id": "poster",
+    "name": { "en": "Poster", "pt-br": "Pôster" },
+    "description": {
+      "en": "Some trees and a line of text I can't read. It hides the hole from the last poster.",
+      "pt-br": "Umas árvores e uma frase que eu não consigo ler. Tampa o buraco do pôster anterior."
+    },
+    "icon": "ui/poster.png",
+    "stackable": false
+  },
+  {
+    "id": "sealed_figure",
+    "name": { "en": "Sealed Figure", "pt-br": "Boneco Lacrado" },
+    "description": {
+      "en": "60 coins, never to be opened. I checked his arm through the plastic.",
+      "pt-br": "60 moedas, pra nunca abrir. Conferi o braço dele pelo plástico."
+    },
+    "icon": "ui/sealed_figure.png",
+    "stackable": false
+  },
+  {
+    "id": "handheld",
+    "name": { "en": "Old Handheld", "pt-br": "Portátil Antigo" },
+    "description": { "en": "Works if I hold it at an angle and have no expectations.", "pt-br": "Funciona se eu segurar meio torto e não esperar muita coisa." },
+    "icon": "ui/handheld.png",
+    "stackable": false
+  }
+]

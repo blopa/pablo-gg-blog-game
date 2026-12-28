@@ -1,0 +1,38 @@
+{
+  "id": "feed_out",
+  "speaker": { "en": "The Feed", "pt-br": "O Feed" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "I don't even need the ads. I only did the ads because the others had ads.",
+        "pt-br": "Eu nem preciso dos anúncios. Só botei anúncio porque os outros tinham."
+      },
+      "next": "q"
+    },
+    "q": {
+      "type": "choice",
+      "text": { "en": "Is there a new one?", "pt-br": "Tem um novo?" },
+      "options": [
+        { "text": { "en": "I'm working on it", "pt-br": "Tô fazendo" }, "next": "y" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "y" }
+      ]
+    },
+    "y": { "type": "say", "expression": "chat", "text": { "en": "You said that in 2013.", "pt-br": "Você falou isso em 2013." }, "next": "y_2" },
+    "y_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "It's about the size of a cat now. 11 kilobytes.", "pt-br": "Agora ele tá do tamanho de um gato. 11 kilobytes." },
+      "next": "y_3"
+    },
+    "y_3": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "There's one page left where it was sitting.", "pt-br": "Ficou uma página onde ele tava sentado." },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

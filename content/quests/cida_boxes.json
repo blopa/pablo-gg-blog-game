@@ -1,0 +1,16 @@
+{
+  "id": "cida_boxes",
+  "title": { "en": "Pack it properly", "pt-br": "Empacota direito" },
+  "description": {
+    "en": "The boxes go on the plates. I showed three grown men and they pushed them all into the corner. Go and see, and don't push them into the corner.",
+    "pt-br": "As caixas vão nas placas. Mostrei pra três marmanjos e eles empurraram tudo pro canto. Vai lá ver, e não empurra pro canto."
+  },
+  "giver": "cida",
+  "objectives": [
+    {
+      "text": { "en": "Put Dona Cida's boxes on the plates", "pt-br": "Botar as caixas da Dona Cida nas placas" },
+      "done": { "flag": "puzzle.shortcut.packing" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 12 }, { "type": "give_item", "item": "coxinha" }]
+}

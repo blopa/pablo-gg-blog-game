@@ -1,0 +1,16 @@
+{
+  "id": "senior_lifo",
+  "title": { "en": "Last in, first out", "pt-br": "Último a entrar, primeiro a sair" },
+  "description": {
+    "en": "Upstairs there's a pile of frameworks holding a chest shut. You take a pile down from the top. You'd be surprised how many people we interviewed who didn't.",
+    "pt-br": "Lá em cima tem uma pilha de framework segurando um baú. Pilha se desmonta por cima. Você ia se assustar com quanta gente a gente entrevistou que não sabia."
+  },
+  "giver": "senior",
+  "objectives": [
+    {
+      "text": { "en": "Take the pile apart in the gallery at the top", "pt-br": "Desmontar a pilha na galeria lá de cima" },
+      "done": { "flag": "puzzle.stack.lifo" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 15 }]
+}

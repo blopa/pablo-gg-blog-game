@@ -1,0 +1,26 @@
+{
+  "url": "/en/blog/coding/adding-a-copy-button-to-code-snippets-on-gatsby-the-lazy-way/",
+  "api": "/en/blog/coding/adding-a-copy-button-to-code-snippets-on-gatsby-the-lazy-way.json",
+  "title": "Adding a copy button to code snippets on Gatsby: The lazy way",
+  "subtitle": "Don't feel like creating a Gatsby plugin? Then this blog post is for you.",
+  "date": "2022-05-05",
+  "category": "coding",
+  "tags": [
+    "gatsby",
+    "html",
+    "code snippets",
+    "node",
+    "nodejs",
+    "javascript",
+    "dom",
+    "ast"
+  ],
+  "readingTime": 2,
+  "excerpt": "I constantly write about code and share code snippets in my blog posts and copy-pasting code is an essential skill for software engineers, and since selecting a…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/coding/adicionando-botao-para-copiar-code-snippets-no-gatsby-gambiarra/",
+    "api": "/pt-br/blog/coding/adicionando-botao-para-copiar-code-snippets-no-gatsby-gambiarra.json"
+  },
+  "content": "I constantly write about code and share code snippets in my blog posts and copy-pasting code is an essential skill for software engineers, and since selecting a text then pressing `CTRL + C` then `CTRL + V` is a lot of work, I decided to add a copy button to all my code snippets to facilitate the life of all my fellow software engineers.\n\n## Possible solutions\nThe proper way to do this is by creating a plugin to tap into the Gatsby HTML generation process and access the code snippets object in the AST data structure. There is a [very nice tutorial](https://thundermiracle.medium.com/add-copy-button-to-your-gatsbyjs-blogs-code-block-a2711364a229) by [@thundermiracle](https://thundermiracle.medium.com/) on how to do this.\n\nOf course, I decided to do it the shitty way, which is by altering the HTML string on the `createPages` function in the `gatsby-node.js` file.\n\n## The code\nInside the loop that creates the post pages, I added the following code on `gatsby-node.js`:\n\n```javascript\nexports.createPages = async function ({ actions, graphql }) {\n    const { data } = await graphql(` /* some graphQL query */ `);\n    data.allMarkdownRemark.edges.forEach((edge) => {\n        const alternativeHtml = generateAlternativeHtml(edge.node.html);\n        actions.createPage({\n            component: require.resolve(`./src/templates/PostTemplate.jsx`),\n            context: { alternativeHtml },\n        })\n    })\n}\n```\n\nFor the `generateAlternativeHtml` function I will use the [jsdom](https://www.npmjs.com/package/jsdom) package to parse the HTML string and convert it to a DOM object and use the `querySelectorAll` method to find all the code snippets and add the copy button to them.\n\n```javascript\nfunction generateAlternativeHtml(html) {\n    const dom = new JSDOM(html);\n    const { document } = dom.window;\n    const codeSnippets = document.querySelectorAll('.gatsby-highlight');\n\n    codeSnippets.forEach((codeSnippet) => {\n        const wrapper = document.createElement('div');\n        wrapper.classList.add('copy-code-block');\n\n        // add your own css styles here, css classes, etc.\n        const copyButton = document.createElement('button');\n        copyButton.innerHTML = 'Copy';\n        codeSnippet.insertAdjacentHTML(`afterend`, copyButton);\n    });\n\n    return document.body.innerHTML;\n}\n```\n\nNow all the code snippets will have a copy button, but the button doesn't do anything. I will add the `onclick` event handler to the copy button to copy the code snippet to the clipboard. That needs to be done in the `React` part of the code with an `useEffect` in the `PostTemplate.jsx` file.\n\nTo copy the code snippet to the clipboard I will use the [clipboard-copy](https://www.npmjs.com/package/clipboard-copy) package.\n\n```javascript\nimport copy from 'clipboard-copy';\n\nconst BlogPostTemplate = ({ data, pageContext }) => {\n    const { alternativeHtml } = pageContext;\n\n    useEffect(() => {\n        const codeSnippets = document.querySelectorAll('.copy-code-block button');\n        codeSnippets.forEach((elementWrapper) => {\n            codeSnippet.addEventListener('click', () => {\n                const codeSnippet = elementWrapper.parentElement.querySelector('.gatsby-highlight');\n                const code = codeSnippet.innerHTML;\n                copy(code);\n            });\n        });\n    }, []);\n\n    return (\n        <section>\n            <h1>{data.markdownRemark.frontmatter.title}</h1>\n            <div dangerouslySetInnerHTML={{ __html: alternativeHtml }} />\n        </section>\n    );\n};\n```\n\nDone! Hacky and gross, but also beautiful in many ways.\n\n## Conclusion\nThis solution adds a tiny bit of overhead to the Static Site Generator process and some DOM manipulation in the client, but it's a good solution for the time being. If you're looking for a quick and easy solution, this is the way to go.\n\nThat's it for this post. I hope you enjoyed it.\n"
+}

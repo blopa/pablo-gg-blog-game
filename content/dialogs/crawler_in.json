@@ -1,0 +1,26 @@
+{
+  "id": "crawler_in",
+  "speaker": { "en": "The Crawler", "pt-br": "O Crawler" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "seen.crawler" }, "next": "again" }], "else": "a" },
+    "again": { "type": "say", "text": { "en": "GET / (retry 1 of ∞)", "pt-br": "GET / (tentativa 1 de ∞)" }, "code": true, "next": "end" },
+    "a": {
+      "type": "say",
+      "text": { "en": "GET /\nGET /page/2\nGET /page/2?ref=page-2", "pt-br": "GET /\nGET /page/2\nGET /page/2?ref=page-2" },
+      "code": true,
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "attack",
+      "text": {
+        "en": "Your robots.txt says I can come in. It does not say you can go out.",
+        "pt-br": "O seu robots.txt diz que eu posso entrar. Não diz que você pode sair."
+      },
+      "next": "seen"
+    },
+    "seen": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "seen.crawler" }], "next": "end" },
+    "end": { "type": "end" }
+  }
+}

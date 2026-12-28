@@ -1,0 +1,31 @@
+{
+  "id": "intro",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "text": {
+        "en": "Moving day. The blog's got a new house, the walls are up, the wifi works. Everything I've written since 2008 was coming on one cart.",
+        "pt-br": "Dia de mudança. O blog tem casa nova, as paredes tão de pé, o wifi funciona. Tudo que eu escrevi desde 2008 vinha numa carroça só."
+      },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "The cart was supposed to be here at eleven. It's half past four.", "pt-br": "A carroça era pra chegar às onze. São quatro e meia." },
+      "next": "a_3"
+    },
+    "a_3": {
+      "type": "say",
+      "text": {
+        "en": "Gatsby packed it. Gatsby's at the Archive, the big house on the other side of the square, west of here.",
+        "pt-br": "Quem empacotou foi Gatsby, que fica no Arquivo, a casa grande do outro lado da praça, a oeste daqui."
+      },
+      "next": "go"
+    },
+    "go": { "type": "effect", "effects": [{ "type": "start_quest", "quest": "main_1_cart" }], "next": "end" },
+    "end": { "type": "end" }
+  }
+}

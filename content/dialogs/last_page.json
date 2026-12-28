@@ -1,0 +1,22 @@
+{
+  "id": "last_page",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": { "type": "branch", "cases": [{ "if": { "flag": "story.last_page" }, "next": "again" }], "else": "b" },
+    "b": { "type": "say", "expression": "confused", "text": { "en": "The last page. It's empty.", "pt-br": "A última página. Tá vazia." }, "next": "b_2" },
+    "b_2": {
+      "type": "say",
+      "text": { "en": "There's a title field and a date, and the date is today.", "pt-br": "Tem um campo de título e uma data, e a data é hoje." },
+      "next": "b_3"
+    },
+    "b_3": { "type": "say", "expression": "working", "text": { "en": "I'll take it upstairs.", "pt-br": "Vou levar lá pra cima." }, "next": "got" },
+    "got": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "story.last_page" }], "next": "end" },
+    "again": {
+      "type": "say",
+      "text": { "en": "Just the floor now. It's warm where the Feed was.", "pt-br": "Agora é só o chão. Tá quente onde o Feed ficava." },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

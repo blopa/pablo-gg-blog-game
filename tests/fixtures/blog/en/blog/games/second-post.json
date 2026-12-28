@@ -1,0 +1,15 @@
+{
+  "url": "/en/blog/games/second-post/",
+  "api": "/en/blog/games/second-post.json",
+  "title": "Second Post",
+  "subtitle": "",
+  "date": "2024-05-01",
+  "category": "games",
+  "tags": [
+    "react"
+  ],
+  "readingTime": 1,
+  "excerpt": "The second post body. Some text between the snippets.",
+  "translation": null,
+  "content": "\nThe second post body.\n\n```js\nconsole.log(\"first\");\n```\n\nSome text between the snippets.\n\n```\nplain block\n```\n"
+}

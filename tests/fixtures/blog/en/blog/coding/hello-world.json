@@ -1,0 +1,20 @@
+{
+  "url": "/en/blog/coding/hello-world/",
+  "api": "/en/blog/coding/hello-world.json",
+  "title": "Hello World",
+  "subtitle": "A subtitle",
+  "date": "2024-03-10",
+  "category": "coding",
+  "tags": [
+    "react",
+    "Next JS"
+  ],
+  "readingTime": 1,
+  "excerpt": "Hello world. This is the first post and it has a few words in it. Second heading More text here.",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/coding/ola-mundo/",
+    "api": "/pt-br/blog/coding/ola-mundo.json"
+  },
+  "content": "\nHello **world**. This is the first post and it has a few words in it.\n\n## Second heading\n\nMore text here.\n"
+}

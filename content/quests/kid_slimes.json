@@ -1,0 +1,15 @@
+{
+  "id": "kid_slimes",
+  "title": { "en": "Eight slimes", "pt-br": "Oito slimes" },
+  "description": {
+    "en": "The slimes are on the grass by the south road again, and the kid isn't allowed to touch them. I am, apparently.",
+    "pt-br": "Os slimes tão de novo na grama perto da estrada do sul, e a criança não pode encostar neles. Eu posso, pelo visto."
+  },
+  "objectives": [
+    {
+      "text": { "en": "Beat eight slimes, any slimes", "pt-br": "Derrotar oito slimes, quaisquer slimes" },
+      "done": { "counter": "defeated.slime", "atLeast": 8 }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 12 }]
+}

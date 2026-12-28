@@ -1,0 +1,11 @@
+{
+  "id": "drawer_adapter",
+  "title": { "en": "Third try", "pt-br": "Terceira tentativa" },
+  "description": {
+    "en": "There's a box puzzle down by the cables. It fits, you just have to turn it around twice.",
+    "pt-br": "Tem um quebra-cabeça de caixa lá perto dos cabos. Encaixa, só precisa virar duas vezes."
+  },
+  "giver": "drawer",
+  "objectives": [{ "text": { "en": "Fit the boxes in The Drawer", "pt-br": "Encaixar as caixas na Gaveta" }, "done": { "flag": "puzzle.drawer.adapter" } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 18 }, { "type": "give_item", "item": "coffee" }]
+}

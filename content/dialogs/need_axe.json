@@ -1,0 +1,16 @@
+{
+  "id": "need_axe",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "text": {
+        "en": "A stump, and I've got nothing to hit it with. Sam in The Backlog keeps an axe around and never uses it.",
+        "pt-br": "Um toco, e eu não tenho com o que bater. Tem gente no Backlog com um machado que nunca usou."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "defaults": {
+    "frame": { "width": 96, "height": 64 },
+    "feet": { "x": 48, "y": 39 },
+    "body": { "width": 10, "height": 6, "offsetX": 43, "offsetY": 33 }
+  },
+  "animSets": {
+    "human": [
+      { "key": "idle", "frameRate": 6, "repeat": -1 },
+      { "key": "walk", "frameRate": 10, "repeat": -1 },
+      { "key": "run", "frameRate": 12, "repeat": -1 },
+      { "key": "attack", "frameRate": 24, "repeat": 0 },
+      { "key": "roll", "frameRate": 18, "repeat": 0 },
+      { "key": "hurt", "frameRate": 14, "repeat": 0 },
+      { "key": "death", "frameRate": 10, "repeat": 0 },
+      { "key": "axe", "frameRate": 14, "repeat": 0 },
+      { "key": "mining", "frameRate": 12, "repeat": 0 },
+      { "key": "dig", "frameRate": 12, "repeat": 0 }
+    ],
+    "fighter": [
+      { "key": "idle", "frameRate": 6, "repeat": -1 },
+      { "key": "walk", "frameRate": 10, "repeat": -1 },
+      { "key": "run", "frameRate": 12, "repeat": -1 },
+      { "key": "attack", "frameRate": 24, "repeat": 0 },
+      { "key": "roll", "frameRate": 18, "repeat": 0 },
+      { "key": "hurt", "frameRate": 14, "repeat": 0 },
+      { "key": "death", "frameRate": 10, "repeat": 0 }
+    ],
+    "skeleton": [
+      { "key": "idle", "frameRate": 6, "repeat": -1 },
+      { "key": "walk", "frameRate": 8, "repeat": -1 },
+      { "key": "attack", "frameRate": 12, "repeat": 0 },
+      { "key": "hurt", "frameRate": 12, "repeat": 0 },
+      { "key": "death", "frameRate": 10, "repeat": 0 }
+    ]
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "layers": [
+        { "dir": "characters/human/base", "prefix": "base_" },
+        { "dir": "characters/human/shorthair", "prefix": "shorthair_" },
+        { "dir": "characters/human/tools", "prefix": "tools_" }
+      ],
+      "anims": "human",
+      "attack": { "frames": 10, "strikeFrom": 4, "strikeTo": 6 }
+    },
+    {
+      "id": "goblin",
+      "layers": [{ "dir": "characters/goblin", "prefix": "spr_" }],
+      "anims": "human",
+      "frameRates": { "attack": 14 },
+      "attack": { "frames": 9, "strikeFrom": 4, "strikeTo": 6 }
+    },
+    {
+      "id": "skeleton",
+      "layers": [{ "dir": "characters/skeleton", "prefix": "skeleton_" }],
+      "anims": "skeleton",
+      "attack": { "frames": 7, "strikeFrom": 4, "strikeTo": 5 }
+    },
+    {
+      "id": "slime",
+      "layers": [{ "dir": "characters/slime", "prefix": "slime_" }],
+      "anims": "skeleton",
+      "frameRates": { "walk": 9, "hurt": 16, "death": 8 },
+      "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }
+    },
+    {
+      "id": "mushroom",
+      "layers": [{ "dir": "characters/mushroom", "prefix": "mushroom_" }],
+      "anims": "skeleton",
+      "frameRates": { "walk": 9, "hurt": 16, "death": 8 },
+      "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }
+    },
+    {
+      "id": "spider",
+      "layers": [{ "dir": "characters/spider", "prefix": "spider_" }],
+      "anims": "skeleton",
+      "frameRates": { "walk": 12, "hurt": 16, "death": 8 },
+      "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }
+    },
+    {
+      "id": "bee",
+      "layers": [{ "dir": "characters/bee", "prefix": "bee_" }],
+      "anims": "skeleton",
+      "frameRates": { "idle": 8, "walk": 12, "hurt": 16, "death": 6 },
+      "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }
+    },
+    {
+      "id": "villager",
+      "layers": [
+        { "dir": "characters/human/base", "prefix": "base_" },
+        { "dir": "characters/human/shorthair", "prefix": "shorthair_" },
+        { "dir": "characters/human/tools", "prefix": "tools_" }
+      ],
+      "anims": "human"
+    },
+    { "id": "buurvrouw", "layers": [{ "dir": "characters/people", "prefix": "buurvrouw_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "cida", "layers": [{ "dir": "characters/people", "prefix": "cida_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "cron", "layers": [{ "dir": "characters/people", "prefix": "cron_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "digger", "layers": [{ "dir": "characters/people", "prefix": "digger_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "drawer", "layers": [{ "dir": "characters/people", "prefix": "drawer_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "first", "layers": [{ "dir": "characters/people", "prefix": "first_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "gatsby", "layers": [{ "dir": "characters/people", "prefix": "gatsby_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "keeper", "layers": [{ "dir": "characters/people", "prefix": "keeper_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "kid", "layers": [{ "dir": "characters/people", "prefix": "kid_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "mint", "layers": [{ "dir": "characters/people", "prefix": "mint_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "sam", "layers": [{ "dir": "characters/people", "prefix": "sam_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "senior", "layers": [{ "dir": "characters/people", "prefix": "senior_" }], "anims": [{ "key": "idle", "frameRate": 6, "repeat": -1 }] },
+    { "id": "goblin_scout", "layers": [{ "dir": "characters/goblin_scout", "prefix": "goblin_scout_" }], "anims": "fighter", "frameRates": { "attack": 14 }, "attack": { "frames": 9, "strikeFrom": 4, "strikeTo": 6 } },
+    { "id": "goblin_brute", "layers": [{ "dir": "characters/goblin_brute", "prefix": "goblin_brute_" }], "anims": "fighter", "frameRates": { "attack": 14 }, "attack": { "frames": 9, "strikeFrom": 4, "strikeTo": 6 } },
+    { "id": "skeleton_archer", "layers": [{ "dir": "characters/skeleton_archer", "prefix": "skeleton_archer_" }], "anims": "skeleton", "attack": { "frames": 7, "strikeFrom": 4, "strikeTo": 5 } },
+    { "id": "skeleton_knight", "layers": [{ "dir": "characters/skeleton_knight", "prefix": "skeleton_knight_" }], "anims": "skeleton", "attack": { "frames": 7, "strikeFrom": 4, "strikeTo": 5 } },
+    { "id": "spider_spitter", "layers": [{ "dir": "characters/spider_spitter", "prefix": "spider_spitter_" }], "anims": "skeleton", "frameRates": { "walk": 12, "hurt": 16, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 } },
+    { "id": "mushroom_hopper", "layers": [{ "dir": "characters/mushroom_hopper", "prefix": "mushroom_hopper_" }], "anims": "skeleton", "frameRates": { "walk": 9, "hurt": 16, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 } },
+    { "id": "bee_guard", "layers": [{ "dir": "characters/bee_guard", "prefix": "bee_guard_" }], "anims": "skeleton", "frameRates": { "idle": 8, "walk": 12, "hurt": 16, "death": 6 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 } },
+    { "id": "goblin_chief", "layers": [{ "dir": "characters/goblin_chief", "prefix": "goblin_chief_" }], "anims": "skeleton", "frameRates": { "walk": 8, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "goblin_captain", "layers": [{ "dir": "characters/goblin_captain", "prefix": "goblin_captain_" }], "anims": "skeleton", "frameRates": { "walk": 9, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "skeleton_king", "layers": [{ "dir": "characters/skeleton_king", "prefix": "skeleton_king_" }], "anims": "skeleton", "frameRates": { "walk": 8, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "skeleton_warden", "layers": [{ "dir": "characters/skeleton_warden", "prefix": "skeleton_warden_" }], "anims": "skeleton", "frameRates": { "walk": 8, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "slime_king", "layers": [{ "dir": "characters/slime_king", "prefix": "slime_king_" }], "anims": "skeleton", "frameRates": { "walk": 8, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } },
+    { "id": "mushroom_king", "layers": [{ "dir": "characters/mushroom_king", "prefix": "mushroom_king_" }], "anims": "skeleton", "frameRates": { "walk": 8, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "spider_widow", "layers": [{ "dir": "characters/spider_widow", "prefix": "spider_widow_" }], "anims": "skeleton", "frameRates": { "walk": 11, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } },
+    { "id": "bee_queen", "layers": [{ "dir": "characters/bee_queen", "prefix": "bee_queen_" }], "anims": "skeleton", "frameRates": { "walk": 12, "attack": 12, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 12, "height": 6, "offsetX": 42, "offsetY": 50 } },
+    { "id": "crawler", "layers": [{ "dir": "characters/crawler", "prefix": "crawler_" }], "anims": "skeleton", "frameRates": { "walk": 11, "attack": 11, "death": 8 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } },
+    { "id": "paywall", "layers": [{ "dir": "characters/paywall", "prefix": "paywall_" }], "anims": "skeleton", "frameRates": { "walk": 7, "attack": 10, "death": 7 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } },
+    { "id": "popup", "layers": [{ "dir": "characters/popup", "prefix": "popup_" }], "anims": "skeleton", "frameRates": { "walk": 10, "attack": 11, "death": 7 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } },
+    { "id": "feed", "layers": [{ "dir": "characters/feed", "prefix": "feed_" }], "anims": "skeleton", "frameRates": { "idle": 7, "walk": 7, "attack": 9, "death": 6 }, "attack": { "frames": 7, "strikeFrom": 3, "strikeTo": 4 }, "frame": { "width": 96, "height": 72 }, "feet": { "x": 48, "y": 56 }, "body": { "width": 14, "height": 6, "offsetX": 41, "offsetY": 50 } }
+  ]
+}

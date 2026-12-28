@@ -1,0 +1,49 @@
+{
+  "id": "trade",
+  "title": { "en": "Number 14", "pt-br": "Número 14" },
+  "description": {
+    "en": "The Buurvrouw gave me a parcel for a house that doesn't exist. Everybody I know has something they don't want and wants something somebody else has.",
+    "pt-br": "A Buurvrouw me deu uma encomenda de uma casa que não existe. Todo mundo que eu conheço tem uma coisa que não quer, e quer uma coisa que é de outra pessoa."
+  },
+  "objectives": [
+    {
+      "text": { "en": "The parcel: for somebody who likes a box best when it's closed", "pt-br": "A encomenda: pra alguém que gosta mais da caixa fechada" },
+      "done": { "flag": "trade.mint" }
+    },
+    {
+      "text": {
+        "en": "The cartridge: for somebody who needs one more game to not finish",
+        "pt-br": "O cartucho: pra alguém que precisa de mais um jogo pra não terminar"
+      },
+      "done": { "flag": "trade.sam" }
+    },
+    {
+      "text": { "en": "The controller: for somebody who never threw away a cable", "pt-br": "O controle: pra alguém que nunca jogou um cabo fora" },
+      "done": { "flag": "trade.drawer" }
+    },
+    {
+      "text": { "en": "The charger: for somebody whose phone died in a queue", "pt-br": "O carregador: pra alguém que ficou sem bateria na fila" },
+      "done": { "flag": "trade.first" }
+    },
+    {
+      "text": { "en": "The lanyard: for somebody who buries things that are over", "pt-br": "O crachá: pra alguém que enterra coisa que já acabou" },
+      "done": { "flag": "trade.digger" }
+    },
+    {
+      "text": { "en": "The rubber chicken: for somebody with a lonely hen", "pt-br": "A galinha de borracha: pra alguém com uma galinha sozinha" },
+      "done": { "flag": "trade.cida" }
+    },
+    {
+      "text": {
+        "en": "The lunch box: for somebody who hasn't had lunch since the refactor",
+        "pt-br": "A marmita: pra alguém que não almoça desde o refactor"
+      },
+      "done": { "flag": "trade.senior" }
+    },
+    {
+      "text": { "en": "The rubber duck: for somebody with a pond", "pt-br": "O pato de borracha: pra alguém com um lago" },
+      "done": { "flag": "trade.kid" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "spare_heart" }]
+}

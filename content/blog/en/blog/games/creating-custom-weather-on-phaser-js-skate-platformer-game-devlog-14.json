@@ -1,0 +1,32 @@
+{
+  "url": "/en/blog/games/creating-custom-weather-on-phaser-js-skate-platformer-game-devlog-14/",
+  "api": "/en/blog/games/creating-custom-weather-on-phaser-js-skate-platformer-game-devlog-14.json",
+  "title": "Creating custom weather on Phaser JS - Skate Platformer Game Devlog #14",
+  "subtitle": "Rainy weather in games, controlled by Tiled variables.",
+  "date": "2020-12-09",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled",
+    "hyrule warriors",
+    "weather",
+    "rain"
+  ],
+  "readingTime": 1,
+  "excerpt": "Hey, y'all. This week I bring another tiny devlog due to being way too hooked in Hyrule Warriors... yeah yeah I know, but I finally beat the game on difficulty…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/criando-clima-chuvoso-no-phaser-js-skate-platformer-game-devlog-14/",
+    "api": "/pt-br/blog/games/criando-clima-chuvoso-no-phaser-js-skate-platformer-game-devlog-14.json"
+  },
+  "content": "Hey, y'all. This week I bring another tiny devlog due to being way too hooked in Hyrule Warriors... yeah yeah I know, but I finally beat the game on difficulty `Very Hard` so now I'm free. Today I'm going to show you how to create a rainy weather based on variables set on Tiled.\n\n`youtube: https://www.youtube.com/watch?v=z6b3F9SwxN0`\n\nThis is really easy to do, the only part that takes some time is tweaking the particle settings until you find something that you like, you can use [particlebarn.com](https://www.particlebarn.com/) to help you with that. After finding the configuration that you like, just port it into the game, in my case I'm using the configuration below.\n\n```javascript\nthis.rain = this.add.particles('rain_drop');\nthis.rain.createEmitter({\n    x: { min: -50, max: mapWidth + 50 },\n    y: 0,\n    lifespan: 1200,\n    speedY: { min: 200, max: 400 },\n    gravityY: 100,\n    gravityX: PhaserMath.Between(100, 200),\n    scale: { start: 0.5, end: 0.8 },\n    quantity: 30,\n    blendMode: 'ADD',\n});\nthis.rain.setDepth(WEATHER_DEPTH);\n```\n\n![Rainy weather](../../uploads/blog/2020/12/rainy-weather.gif \"The gif compression is not living up to the real effect\")\n\nThen I wrap this code into an `if` statement and run it whenever I have the property `weather` set to `rainy` on Tiled. And that was it for today, short but awesome I hope.\n\nUntil next week!\n"
+}

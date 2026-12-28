@@ -1,0 +1,11 @@
+{
+  "id": "main_6_cookies",
+  "story": true,
+  "title": { "en": "It asked again", "pt-br": "Ele perguntou de novo" },
+  "description": {
+    "en": "The Paywall only keeps 30%. The rest goes downstairs, wherever that is. Gatsby says to get to 14 pages first and wouldn't look at me while saying it.",
+    "pt-br": "O Paywall só fica com 30%. O resto vai lá pra baixo, seja onde for. Gatsby falou pra chegar em 14 páginas antes, e não olhou pra mim quando falou."
+  },
+  "objectives": [{ "text": { "en": "Bring 14 pages home", "pt-br": "Trazer 14 páginas pra casa" }, "done": { "pages": 14 } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 30 }, { "type": "give_item", "item": "stroopwafel" }]
+}

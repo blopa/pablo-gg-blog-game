@@ -1,0 +1,34 @@
+[
+  {
+    "category": "coding",
+    "label": "Coding"
+  },
+  {
+    "category": "collectibles",
+    "label": "Collectibles"
+  },
+  {
+    "category": "events",
+    "label": "Events"
+  },
+  {
+    "category": "funny",
+    "label": "Funny"
+  },
+  {
+    "category": "gadgets",
+    "label": "Gadgets"
+  },
+  {
+    "category": "games",
+    "label": "Games"
+  },
+  {
+    "category": "general",
+    "label": "General"
+  },
+  {
+    "category": "tips",
+    "label": "Tips"
+  }
+]

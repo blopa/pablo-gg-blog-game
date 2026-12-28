@@ -1,0 +1,1459 @@
+{
+  "automappingRulesFile": "",
+  "commands": [],
+  "compatibilityVersion": 1100,
+  "extensionsPath": "extensions",
+  "folders": [
+    "maps"
+  ],
+  "properties": [],
+  "propertyTypes": [
+    {
+      "id": 1,
+      "name": "EnemyKind",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "slime",
+        "goblin",
+        "goblin_scout",
+        "goblin_brute",
+        "skeleton",
+        "skeleton_archer",
+        "skeleton_knight",
+        "spider",
+        "spider_spitter",
+        "mushroom",
+        "mushroom_hopper",
+        "bee",
+        "bee_guard",
+        "champion_brute",
+        "champion_scout",
+        "champion_warden",
+        "champion_knight",
+        "champion_spider",
+        "champion_mushroom",
+        "champion_bee",
+        "champion_slime",
+        "crawler",
+        "paywall",
+        "popup",
+        "feed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Character",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "hero",
+        "goblin",
+        "skeleton",
+        "slime",
+        "mushroom",
+        "spider",
+        "bee",
+        "villager",
+        "buurvrouw",
+        "cida",
+        "cron",
+        "digger",
+        "drawer",
+        "first",
+        "gatsby",
+        "keeper",
+        "kid",
+        "mint",
+        "sam",
+        "senior",
+        "goblin_scout",
+        "goblin_brute",
+        "skeleton_archer",
+        "skeleton_knight",
+        "spider_spitter",
+        "mushroom_hopper",
+        "bee_guard",
+        "goblin_chief",
+        "goblin_captain",
+        "skeleton_king",
+        "skeleton_warden",
+        "slime_king",
+        "mushroom_king",
+        "spider_widow",
+        "bee_queen",
+        "crawler",
+        "paywall",
+        "popup",
+        "feed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Dialog",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "archive_shelves",
+        "buurvrouw",
+        "cellar_door",
+        "cida",
+        "crawler_in",
+        "crawler_out",
+        "cron",
+        "digger",
+        "drawer",
+        "feed_in",
+        "feed_out",
+        "first",
+        "gatsby",
+        "got_boots",
+        "got_marker",
+        "got_plane",
+        "home_bed",
+        "home_computer",
+        "intro",
+        "keeper",
+        "kid",
+        "last_page",
+        "mint",
+        "need_axe",
+        "need_pickaxe",
+        "paywall_in",
+        "paywall_out",
+        "popup_in",
+        "popup_out",
+        "sam",
+        "senior"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Item",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "coin",
+        "heart",
+        "coffee",
+        "stroopwafel",
+        "coxinha",
+        "dash_boots",
+        "marker",
+        "paper_plane",
+        "axe",
+        "pickaxe",
+        "shovel",
+        "spare_heart",
+        "parcel",
+        "cartridge",
+        "controller",
+        "charger",
+        "lanyard",
+        "rubber_chicken",
+        "lunch_box",
+        "rubber_duck",
+        "fingerboard",
+        "poster",
+        "sealed_figure",
+        "handheld"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Map",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "archive",
+        "backlog",
+        "bay",
+        "cemetery",
+        "drawer",
+        "endless_scroll",
+        "front_page",
+        "home",
+        "lair_queue",
+        "lair_shortcut",
+        "lair_stack",
+        "queue",
+        "shop",
+        "shortcut",
+        "stack"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Condition",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "shelf_1",
+        "shelf_2",
+        "shelf_3",
+        "shelf_4",
+        "shelf_5",
+        "shelf_6",
+        "shelf_7",
+        "shelf_8",
+        "shelf_9",
+        "shelf_10",
+        "shelf_11",
+        "shelf_12",
+        "shelf_13",
+        "shelf_14",
+        "shelf_15",
+        "shelf_16",
+        "shelf_17",
+        "shelf_18",
+        "shelf_19",
+        "shelf_20",
+        "shelf_21",
+        "shelf_22",
+        "shelf_23",
+        "shelf_24",
+        "owns_sealed_figure",
+        "owns_handheld",
+        "owns_poster",
+        "owns_fingerboard"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Prompt",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "prompt_talk",
+        "prompt_read",
+        "prompt_rest",
+        "prompt_open",
+        "prompt_board",
+        "prompt_enter"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Category",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "coding",
+        "collectibles",
+        "events",
+        "funny",
+        "gadgets",
+        "games",
+        "general",
+        "tips"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Tool",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "axe",
+        "pickaxe",
+        "shovel"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "SortMode",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "below",
+        "stand",
+        "above",
+        "auto"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "PuzzleKind",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "order",
+        "echo",
+        "lights",
+        "blocks"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "SkyMode",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "open",
+        "roof",
+        "none"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Effect",
+      "type": "enum",
+      "storageType": "string",
+      "valuesAsFlags": false,
+      "values": [
+        "digHint",
+        "passage",
+        "page",
+        "scrap",
+        "stone",
+        "stoneLit",
+        "plate",
+        "plateDown",
+        "enemyShot",
+        "heroShot",
+        "charge",
+        "fire"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Spawn",
+      "type": "class",
+      "color": "#ff3fbf3f",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Marker",
+      "type": "class",
+      "color": "#ffbfbfbf",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "effect",
+          "type": "string",
+          "value": "",
+          "propertyType": "Effect"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "EnemySpawn",
+      "type": "class",
+      "color": "#ffff4040",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "",
+          "propertyType": "EnemyKind"
+        },
+        {
+          "name": "respawn",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "arena",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "boss",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "level",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "name_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "name_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Npc",
+      "type": "class",
+      "color": "#ff40a0ff",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "npc",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "look",
+          "type": "string",
+          "value": "",
+          "propertyType": "Character"
+        },
+        {
+          "name": "dialog",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "tint",
+          "type": "color",
+          "value": ""
+        },
+        {
+          "name": "giver",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "slots",
+          "type": "int",
+          "value": 3
+        },
+        {
+          "name": "crier",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "value": "",
+          "propertyType": "Category"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "value": "prompt_talk",
+          "propertyType": "Prompt"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Sign",
+      "type": "class",
+      "color": "#ffc08040",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "dialog",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "text_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "text_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "code",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "value": "prompt_read",
+          "propertyType": "Prompt"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "QuestBoard",
+      "type": "class",
+      "color": "#ffd0a060",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "board",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "value": "",
+          "propertyType": "Category"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "value": "prompt_board",
+          "propertyType": "Prompt"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Trigger",
+      "type": "class",
+      "color": "#80ffff00",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "once",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Pickup",
+      "type": "class",
+      "color": "#ff40ff40",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "item",
+          "type": "string",
+          "value": "",
+          "propertyType": "Item"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Chest",
+      "type": "class",
+      "color": "#ffffa040",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "item",
+          "type": "string",
+          "value": "",
+          "propertyType": "Item"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "value": "prompt_open",
+          "propertyType": "Prompt"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Gate",
+      "type": "class",
+      "color": "#ffb04020",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "tool",
+          "type": "string",
+          "value": "",
+          "propertyType": "Tool"
+        },
+        {
+          "name": "flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "blocked",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "DigSpot",
+      "type": "class",
+      "color": "#ffa07840",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "tool",
+          "type": "string",
+          "value": "",
+          "propertyType": "Tool"
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "value": "",
+          "propertyType": "Item"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "hint",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Region",
+      "type": "class",
+      "color": "#6040c0c0",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "region",
+          "type": "string",
+          "value": "",
+          "propertyType": "Category"
+        },
+        {
+          "name": "name_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "name_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Door",
+      "type": "class",
+      "color": "#ff8040ff",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "map",
+          "type": "string",
+          "value": "",
+          "propertyType": "Map"
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Passage",
+      "type": "class",
+      "color": "#ffe0e0ff",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "to",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "slot",
+          "type": "int",
+          "value": 0
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "value": "",
+          "propertyType": "Category"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "value": "prompt_enter",
+          "propertyType": "Prompt"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Arena",
+      "type": "class",
+      "color": "#60ff2020",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "script",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "won",
+          "type": "string",
+          "value": "",
+          "propertyType": "Dialog"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Barrier",
+      "type": "class",
+      "color": "#ffa05050",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "arena",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "scraps",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "lock",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Breakable",
+      "type": "class",
+      "color": "#ffc0a020",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "item",
+          "type": "string",
+          "value": "",
+          "propertyType": "Item"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Scrap",
+      "type": "class",
+      "color": "#ffffffff",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "text_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "text_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Puzzle",
+      "type": "class",
+      "color": "#6040ff80",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "kind",
+          "type": "string",
+          "value": "",
+          "propertyType": "PuzzleKind"
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Stone",
+      "type": "class",
+      "color": "#ff80ffc0",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "group",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "order",
+          "type": "int",
+          "value": 1
+        },
+        {
+          "name": "label_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "label_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "lit",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Block",
+      "type": "class",
+      "color": "#ffb08040",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "group",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Plate",
+      "type": "class",
+      "color": "#80b0ff40",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "group",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Page",
+      "type": "class",
+      "color": "#ffffff80",
+      "drawFill": false,
+      "members": [
+        {
+          "name": "post",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "if_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "unless_flag",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "value": "",
+          "propertyType": "Condition"
+        }
+      ],
+      "useAs": [
+        "object"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "MapInfo",
+      "type": "class",
+      "color": "#ffa0a0a4",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "name_en",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "name_pt-br",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "value": "",
+          "propertyType": "Category"
+        },
+        {
+          "name": "post",
+          "type": "string",
+          "value": ""
+        },
+        {
+          "name": "sky",
+          "type": "string",
+          "value": "open",
+          "propertyType": "SkyMode"
+        }
+      ],
+      "useAs": [
+        "map"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "TileLayer",
+      "type": "class",
+      "color": "#ffa0a0a4",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "sort",
+          "type": "string",
+          "value": "below",
+          "propertyType": "SortMode"
+        },
+        {
+          "name": "collision",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "useAs": [
+        "layer"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "SolidTile",
+      "type": "class",
+      "color": "#ffa0a0a4",
+      "drawFill": true,
+      "members": [
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        },
+        {
+          "name": "light",
+          "type": "int",
+          "value": 0
+        },
+        {
+          "name": "window",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "useAs": [
+        "tile"
+      ]
+    }
+  ]
+}

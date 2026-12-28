@@ -1,0 +1,80 @@
+{
+  "id": "drawer",
+  "speaker": { "en": "The Drawer lady", "pt-br": "A moça da Gaveta" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "controller" }, { "not": { "flag": "trade.drawer" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.drawer" } }, "next": "hello" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": { "type": "say", "expression": "alerted", "text": { "en": "Don't throw that away.", "pt-br": "Não joga isso fora." }, "next": "hello_2" },
+    "hello_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "I'm not holding anything.", "pt-br": "Eu não tô segurando nada." },
+      "next": "hello_3"
+    },
+    "hello_3": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Good. Everything in here is going to be useful. I had to wait nine years for a parallel port once, and then I was RIGHT.",
+        "pt-br": "Ótimo. Tudo aqui vai servir. Uma vez eu esperei nove anos por uma porta paralela, e eu tava CERTA."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.drawer" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "I've got 40 cables and I need the 41st.", "pt-br": "Eu tenho 40 cabos e preciso do 41." },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "The purple thing found the garage remote. It was in the drawer. I mean the small drawer, in the drawer.",
+        "pt-br": "O roxinho achou o controle da garagem. Tava na gaveta. Quer dizer, na gaveta pequena, dentro da gaveta."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Look at the plug on that thing. They stopped making that plug.", "pt-br": "Olha o plug dessa coisa. Pararam de fazer esse plug." },
+      "options": [
+        { "text": { "en": "Give the controller", "pt-br": "Dar o controle" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "controller" }, { "type": "give_item", "item": "charger" }, { "type": "set_flag", "flag": "trade.drawer" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "I don't need the controller. I'll keep the controller. It's the cable.",
+        "pt-br": "Eu não preciso do controle. Vou ficar com o controle. É o cabo."
+      },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "Take a charger. I've got nine like it, and this one's my least favourite.",
+        "pt-br": "Leva um carregador. Tenho nove iguais, e desse é o que eu menos gosto."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

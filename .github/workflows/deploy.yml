@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+  # The blog's deploy can send this after it publishes, so a new post gets its place in the game right away.
+  repository_dispatch:
+    types: [blog-updated]
+  # And every morning in any case: the build reads the posts from https://pablo.gg, so a new one is in by the next day.
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install and test 🧪
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+
+      # Fetches the blog's posts first (scripts/fetch-blog.mjs). CI is strict: it fails if the blog cannot be read.
+      - name: Build 🚧
+        run: npm run build
+        env:
+          # The game lives at https://blopa.github.io/pablo-gg-blog-game/ (lib/base-path.ts).
+          NEXT_PUBLIC_BASE_PATH: /pablo-gg-blog-game
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy 🚀
+        id: deployment
+        uses: actions/deploy-pages@v4

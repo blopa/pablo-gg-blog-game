@@ -1,0 +1,11 @@
+{
+  "id": "mint_lights",
+  "title": { "en": "The harbour lights", "pt-br": "As luzes do porto" },
+  "description": {
+    "en": "Somebody opened the lamps to clean them. OPENED. Now each one switches its neighbours too. Get them all lit, I can't look at it.",
+    "pt-br": "Alguém abriu as lâmpadas pra limpar. ABRIU. Agora cada uma mexe nas do lado também. Acende todas, eu não consigo nem olhar."
+  },
+  "giver": "mint",
+  "objectives": [{ "text": { "en": "Light every lamp in the harbour", "pt-br": "Acender todas as luzes do porto" }, "done": { "flag": "puzzle.bay.harbour" } }],
+  "reward": [{ "type": "give_item", "item": "spare_heart" }]
+}

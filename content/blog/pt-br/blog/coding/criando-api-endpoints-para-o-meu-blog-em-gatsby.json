@@ -1,0 +1,22 @@
+{
+  "url": "/pt-br/blog/coding/criando-api-endpoints-para-o-meu-blog-em-gatsby/",
+  "api": "/pt-br/blog/coding/criando-api-endpoints-para-o-meu-blog-em-gatsby.json",
+  "title": "Criando API endpoints  para o meu blog em Gatsby",
+  "subtitle": "Aprenda como adicionar endpoints de API ao Gatsby v3 usando o método onPostBuild e criar arquivos JSON com uma variável global",
+  "date": "2023-01-22",
+  "category": "coding",
+  "tags": [
+    "gatsby",
+    "react",
+    "rest api",
+    "api"
+  ],
+  "readingTime": 3,
+  "excerpt": "Gatsby é um gerador de sites estáticos popular que é construído com React, e é o que eu uso para criar este blog. Ele tem um sistema de plugins que deixa bem fá…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/coding/creating-rest-api-endpoints-to-my-gatsby-blog/",
+    "api": "/en/blog/coding/creating-rest-api-endpoints-to-my-gatsby-blog.json"
+  },
+  "content": "Gatsby é um gerador de sites estáticos popular que é construído com React, e é o que eu uso para criar este blog. Ele tem um sistema de plugins que deixa bem fácil adicionar recursos no seu site.\n\nUma característica que pode ser adicionada são os endpoints da API, que podem ser usados para servir dados JSON ao cliente.\n\nEu adicionei endpoints de API no meu blog em Gatsby v3 modificando o arquivo `gatsby-node.js`, e é assim que eu fiz.\n\nPrimeiro post de 2023, vamos lá!!\n\n## O problema\nEm um site feito com Gatsby, os dados usados para construir as páginas geralmente são provenientes de uma variedade de fontes, como arquivos `Markdown` ou um headless CMS.\n\nNo meu caso, todos os meus posts vêm de arquivos `Markdown`, e eu tenho alguns scripts personalizados para corresponder a posts relacionados, obter comentários do post do blog, etc.\n\nComo todos os meus dados estão armazenados \"offline\", se eu quiser acessá-los em outra aplicação, eu teria que praticamente raspar o meu próprio site e isso não é bom.\n\n## A solução\nSe eu criar um endpoint de API para o meu blog, então posso expor todos os dados que atualmente já são públicos e exibidos como `HTML`, mas fornecer como dados \"brutos\" JSON.\n\nPara adicionar endpoints da API a um site feito com Gatsby, precisamos aproveitar o método de ciclo de vida `onPostBuild` no arquivo `gatsby-node.js`. Este método é chamado depois que o site foi construído e nos permite realizar ações adicionais, como criar arquivos JSON.\n\nComo eu faço muitos scripts personalizados em todas as minhas páginas, estamos usando uma variável global chamada `jsonFiles` que será preenchida dinamicamente com dados da função `onCreatePage`.\n\nIsso será usado para armazenar os dados que queremos usar para criar os arquivos JSON e, em seguida, percorrer cada caminho no objeto `jsonFiles` e usar a ação createPage para criar uma nova página para cada caminho.\n\nAqui está um exemplo de como estou fazendo isso:\n\n```javascript\nconst { writeFileSync } = require('fs');\nconst jsonFiles = {};\n\nexports.onCreatePage = ({ page }) => {\n    jsonFiles[page.path] = page.context.data;\n}\n\nexports.onPostBuild = () => {\n    Object.entries(jsonFiles).map(([filePath, content]) => {\n        const fileFullPath = path.resolve(\n            __dirname,\n            'public',\n            ...filePath.split('/').filter((part) => part)\n        );\n\n        writeFileSync(fileFullPath, JSON.stringify(content));\n    });\n}\n```\n\n## Consumindo os dados dos endpoints da API\nAgora que os endpoints da API foram criados, o próximo passo é consumir os dados do lado do cliente. Isso pode ser feito usando a função `fetch()`.\n\nAqui está um exemplo de como usar `fetch()` para obter os dados do endpoint deste post do blog:\n\n```javascript\nfetch('https://pablo.gg/pt-br/blog/coding/criando-api-endpoints -para-o-meu-blog-em-gatsby.json')\n    .then((response) => response.json())\n    .then((data) => {\n      console.log(data);\n      // { comments: [], html: '<p>..</p>', language: 'pt-br', path: 'blog-path', postHashId: 'hash', relatedPosts: [], title: 'Titulo' }\n    })\n    .catch((error) => console.log(error))\n```\n\n## Conclusão\nAdicionar endpoints de API a um site Gatsby é uma tarefa simples, mas abre um monte de possibilidades pro seu site.\n\nEm breve (espero) compartilharei o que planejo fazer com minha própria API 👀\n\nIsso é tudo que tenho para vocês hoje, até a próxima!\n"
+}

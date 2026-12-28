@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Flat design: no depth shadows, no noise, thin borders, small radii. */
+@plugin "daisyui/theme" {
+  name: "pablo-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  /* Material Design color palette (the blog's). */
+  --color-base-100: #fafafa; /* grey 50 */
+  --color-base-200: #f5f5f5; /* grey 100 */
+  --color-base-300: #e0e0e0; /* grey 300 */
+  --color-base-content: #212121; /* grey 900 */
+  --color-primary: #3f51b5; /* indigo 500 */
+  --color-primary-content: #ffffff;
+  --color-secondary: #c2185b; /* pink 700 (pink A400 failed AA with white text) */
+  --color-secondary-content: #ffffff;
+  --color-accent: #eeff41; /* lime A200 */
+  --color-accent-content: #212121; /* grey 900 */
+  --color-neutral: #3f51b5; /* indigo 500 */
+  --color-neutral-content: #ffffff;
+  --color-info: #1976d2; /* blue 700 */
+  --color-info-content: #ffffff;
+  --color-success: #2e7d32; /* green 800 */
+  --color-success-content: #ffffff;
+  --color-warning: #ef6c00; /* orange 800 */
+  --color-warning-content: #212121; /* grey 900 */
+  --color-error: #d32f2f; /* red 700 */
+  --color-error-content: #ffffff;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "pablo-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  /* Material Design color palette, dark theme: lighter tints (200-400) on grey surfaces. */
+  --color-base-100: #303030; /* grey 850 (Material dark background) */
+  --color-base-200: #212121; /* grey 900 */
+  --color-base-300: #424242; /* grey 800 (Material dark card) */
+  --color-base-content: #f5f5f5; /* grey 100 */
+  --color-primary: #8c9eff; /* indigo A100 */
+  --color-primary-content: #212121; /* grey 900 */
+  --color-secondary: #f48fb1; /* pink 200 */
+  --color-secondary-content: #212121; /* grey 900 */
+  --color-accent: #00838f; /* cyan 800 */
+  --color-accent-content: #ffffff;
+  --color-neutral: #212121; /* grey 900 */
+  --color-neutral-content: #f5f5f5; /* grey 100 */
+  --color-info: #64b5f6; /* blue 300 */
+  --color-info-content: #212121; /* grey 900 */
+  --color-success: #66bb6a; /* green 400 */
+  --color-success-content: #212121; /* grey 900 */
+  --color-warning: #ffa726; /* orange 400 */
+  --color-warning-content: #212121; /* grey 900 */
+  --color-error: #ef5350; /* red 400 */
+  --color-error-content: #212121; /* grey 900 */
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-press-start), var(--font-roboto), monospace;
+}
+
+body {
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
+}
+
+a.link-primary,
+.post-content a {
+  color: var(--color-primary);
+}
+
+/* ---- A post, in the book ---- */
+.post-content {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.post-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.post-content :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.post-content h1 { font-size: 1.75rem; }
+.post-content h2 { font-size: 1.5rem; }
+.post-content h3 { font-size: 1.25rem; }
+.post-content h4 { font-size: 1.1rem; }
+
+.post-content :is(ul, ol) { padding-left: 1.5rem; }
+.post-content ul { list-style: disc; }
+.post-content ol { list-style: decimal; }
+.post-content li + li { margin-top: 0.5rem; }
+.post-content a { text-decoration: underline; }
+
+.post-content blockquote {
+  border-left: 4px solid var(--color-base-300);
+  background: var(--color-base-200);
+  padding: 0.75rem 1.25rem;
+}
+
+.post-content :not(pre) > code {
+  border-radius: var(--radius-field);
+  background: var(--color-base-200);
+  color: var(--color-secondary);
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-roboto-mono), monospace;
+  font-size: 0.9em;
+}
+
+.post-content hr { border-color: var(--color-base-300); }
+
+.post-content img,
+.post-content video {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: var(--radius-box);
+}
+
+.post-content video { width: 100%; }
+
+
+.post-content .post-caption {
+  display: block;
+  margin-top: 0.4rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.post-content .post-carousel { min-width: 0; }
+
+.post-content .post-gallery {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+}
+
+/* Every photo shares the row height and keeps its own width (from the width/height attributes),
+   so a portrait shot is narrow instead of letterboxed in a landscape box. */
+.post-content .post-gallery-item {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  max-width: min(85%, 40rem);
+  /* Auto margins share out the free space when the photos fit, and drop to 0 once they overflow. */
+  margin: 0 auto;
+}
+
+.post-content .post-gallery img {
+  width: auto;
+  max-width: 100%;
+  height: 20rem;
+  object-fit: cover;
+}
+
+/* The caption wraps at the photo's width instead of widening the item. */
+.post-content .post-gallery-item .post-caption {
+  width: 0;
+  min-width: 100%;
+}
+
+.post-content .post-gallery:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Highlighter pen: translucent, slightly slanted stroke with uneven, rounded ends.
+   box-decoration-break keeps the stroke on each line when the text wraps. */
+.post-content mark.highlighted-text {
+  --hl-strong: color-mix(in oklab, var(--color-accent) 75%, transparent);
+  --hl-soft: color-mix(in oklab, var(--color-accent) 50%, transparent);
+  --hl-none: color-mix(in oklab, var(--color-accent) 0%, transparent);
+  color: inherit;
+  /* Asymmetric on purpose: the start is a near-straight edge that bleeds a bit to the
+     left (like the pen landing on the page), the end is the ragged, fading one. */
+  padding: 0.1em 0.4em 0.1em 0.5em;
+  margin-inline: -0.35em -0.15em;
+  border-radius: 0.1em 0.15em 0.5em 0.2em / 0.1em 0.5em 0.15em 0.1em;
+  /* Three overlapping passes of the pen: each one has its own height, offset, angle
+     and end, so the top, bottom and right end come out ragged instead of straight. */
+  background:
+    linear-gradient(97deg, var(--hl-strong) 0 96%, var(--hl-none) 98%) 0 15% / 100% 72% no-repeat,
+    linear-gradient(82deg, var(--hl-soft) 0 93%, var(--hl-none) 95%) 0 90% / 100% 62% no-repeat,
+    linear-gradient(106deg, var(--hl-soft) 0 98.5%, var(--hl-none) 100%) 0 0 / 100% 48% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---- Code blocks ---- */
+.code-block {
+  overflow: hidden;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+}
+
+.code-block pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem;
+  font-family: var(--font-roboto-mono), monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* ---- Mermaid diagrams ---- */
+.mermaid-diagram {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Shown until Mermaid has drawn the diagram (or when it cannot). */
+.mermaid-diagram-pending {
+  justify-content: flex-start;
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  padding: 1rem;
+  font-family: var(--font-roboto-mono), monospace;
+  font-size: 0.875rem;
+}
+
+/*
+ * The in-game overlays (components/) are drawn with the Sunnyside art, whose colors do not follow
+ * the light or dark theme, so their text colors are game tokens and not daisyUI ones. The boxes are the pack's
+ * nine-slice art put back together as one image by scripts/build-assets.mjs (3px pieces).
+ *
+ * --px is how many CSS pixels one pixel of the game takes on this screen (lib/screen.ts, set by GameCanvas).
+ * Every piece of art here is drawn with it, so the HUD's pixels are as big as the world's, and the type and the
+ * space round it grow with them (with a floor: a phone's text stays readable).
+ */
+.game-ui {
+  font-family: var(--font-pixel);
+  --spacing: max(4px, calc(1.3334px * var(--px, 3)));
+  --text-xs: max(10px, calc(4px * var(--px, 3)));
+  --text-sm: max(11px, calc(4.667px * var(--px, 3)));
+  --text-base: max(12px, calc(5.334px * var(--px, 3)));
+  --text-lg: max(13px, calc(6px * var(--px, 3)));
+  --text-2xl: max(15px, calc(8px * var(--px, 3)));
+  --container-sm: max(24rem, calc(128px * var(--px, 3)));
+  --container-md: max(28rem, calc(149px * var(--px, 3)));
+  --container-lg: max(32rem, calc(171px * var(--px, 3)));
+  --container-xl: max(36rem, calc(192px * var(--px, 3)));
+  --container-2xl: max(42rem, calc(224px * var(--px, 3)));
+  --game-text: #fff6dc;
+  --game-text-dim: #dcc7a0;
+  --game-ink: #3b2416;
+  --game-ink-dim: #6b4a30;
+  --game-focus: #ffd166;
+  --game-hover: rgb(0 0 0 / 0.3);
+  /* The selected row on the light box: lighter, so the dim ink text stays readable. */
+  --game-select: rgb(255 255 255 / 0.4);
+}
+
+/*
+ * The GNAF splash the game boots behind (components/GnafSplash.tsx). The logo is drawn for a dark ground and its colors
+ * come from the dark theme, so the ground and the text are fixed here, like the game tokens above, and do not follow the
+ * light or dark theme: a white G on the light theme's grey would be gone.
+ */
+.gnaf-splash {
+  --splash-bg: #212121; /* grey 900 */
+  --splash-ink: #f5f5f5; /* grey 100 */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  background: var(--splash-bg);
+  color: var(--splash-ink);
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+.gnaf-splash img {
+  width: min(80vw, 36rem);
+  height: auto;
+}
+.gnaf-splash[data-hidden] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gnaf-splash {
+    transition: none;
+  }
+}
+
+.pixel-box {
+  border: max(12px, calc(3px * var(--px, 3))) solid transparent;
+  border-image-slice: 3 fill;
+  border-image-width: calc(3px * var(--px, 3));
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+}
+.pixel-box-dark {
+  border-image-source: var(--img-ui-box_dark);
+  color: var(--game-text);
+}
+.pixel-box-light {
+  border-image-source: var(--img-ui-box_light);
+  color: var(--game-ink);
+}
+/* The same box, with a thinner frame, for the HUD's small chips. */
+.pixel-box-compact {
+  border-width: max(8px, calc(3px * var(--px, 3)));
+}
+/* The light box's frame around a daisyUI panel (the book): only the border is the art, the inside is the light or dark theme. */
+.pixel-frame {
+  border: calc(3px * var(--px, 3)) solid transparent;
+  border-image: var(--img-ui-box_light) 3 / calc(3px * var(--px, 3)) stretch;
+  image-rendering: pixelated;
+  background-clip: padding-box;
+}
+.pixel-frame > * {
+  image-rendering: auto;
+}
+.pixel-box-white {
+  border-image-source: var(--img-ui-box_white);
+  color: var(--game-ink);
+}
+
+/* Inventory, after the Sunnyside example menu: a dark tile per item, corner brackets on the focused one. */
+.inv-slot {
+  position: relative;
+  border: calc(3px * var(--px, 3)) solid transparent;
+  border-image: var(--img-ui-box_dark) 3 fill / calc(3px * var(--px, 3)) stretch;
+  image-rendering: pixelated;
+}
+.inv-slot[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-3px * var(--px, 3));
+  pointer-events: none;
+  image-rendering: pixelated;
+  background-image: var(--img-ui-selectbox_tl), var(--img-ui-selectbox_tr), var(--img-ui-selectbox_bl), var(--img-ui-selectbox_br);
+  background-repeat: no-repeat;
+  background-size: calc(8px * var(--px, 3)) calc(9px * var(--px, 3));
+  background-position: left top, right top, left bottom, right bottom;
+}
+.inv-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 1;
+  display: flex;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--game-ink);
+  image-rendering: pixelated;
+  background: var(--img-ui-itemdisc_01) center / 100% 100% no-repeat;
+}
+.pixel-art {
+  image-rendering: pixelated;
+}
+/* A picture of the game at its own size, in the game's pixels. */
+.pixel-icon {
+  zoom: var(--px, 3);
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+/* ---- Game HUD animations ---- */
+@keyframes scrap-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.scrap-pop {
+  animation: scrap-pop 280ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrap-pop {
+    animation: none;
+  }
+}
+
+/* The name of the place the hero walks into. */
+@keyframes map-title {
+  0% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  12%,
+  78% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.map-title {
+  animation: map-title 2800ms ease-out both;
+}
+
+.map-title-text {
+  text-shadow:
+    0 2px 0 var(--game-ink),
+    2px 0 0 var(--game-ink),
+    -2px 0 0 var(--game-ink),
+    0 -2px 0 var(--game-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-title {
+    animation: none;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "url": "/pt-br/blog/games/primeiro-game-devlog-do-meu-jogo/",
+  "api": "/pt-br/blog/games/primeiro-game-devlog-do-meu-jogo.json",
+  "title": "Testando o Arcade Physics do Phaser JS - Skate Platformer Game Devlog #01",
+  "subtitle": "Criando jogos com Javascript e Phaser.io.",
+  "date": "2020-09-02",
+  "category": "games",
+  "tags": [
+    "programação",
+    "jogos",
+    "programação",
+    "jogos",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp"
+  ],
+  "readingTime": 1,
+  "excerpt": "Fala galera, algum tempo já que eu não posto nada né... tipo 4 anos. Bom estou de volta para trazer notícias boas, ou pelo menos assim espero. Esse ano eu resol…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/games/first-game-devlog-of-my-game/",
+    "api": "/en/blog/games/first-game-devlog-of-my-game.json"
+  },
+  "content": "Fala galera, algum tempo já que eu não posto nada né... tipo 4 anos.\n\nBom estou de volta para trazer notícias boas, ou pelo menos assim espero. Esse ano eu resolvi dedicar umas boas horas do meu tempo livre para aprender a fazer jogos. Eu já tinha feito uns anos atrás e tentei usar o Unity, mas eu me senti sobrecarregado com tanta coisa para aprender na IDE.\n\nAno passado eu descobri o framework Phaser.io que me permite criar jogos usando o que eu já sei e uso todos os dias: JavaScript. Resolvi relatar toda a minha tragetória do jogo em forma de vídeos game devlogs, e hoje trago para vocês o primeiro da série.\n\n`youtube: https://www.youtube.com/watch?v=p4rJoxzLMwA`\n\nEspero que gostem e não esqueça de compartilhar com seus amigos e familiares.\n"
+}

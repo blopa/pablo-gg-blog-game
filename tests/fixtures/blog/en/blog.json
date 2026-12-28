@@ -1,0 +1,47 @@
+[
+  {
+    "url": "/en/blog/games/second-post/",
+    "api": "/en/blog/games/second-post.json",
+    "title": "Second Post",
+    "subtitle": "",
+    "date": "2024-05-01",
+    "category": "games",
+    "tags": [
+      "react"
+    ],
+    "readingTime": 1,
+    "excerpt": "The second post body. Some text between the snippets.",
+    "translation": null
+  },
+  {
+    "url": "/en/blog/coding/hello-world/",
+    "api": "/en/blog/coding/hello-world.json",
+    "title": "Hello World",
+    "subtitle": "A subtitle",
+    "date": "2024-03-10",
+    "category": "coding",
+    "tags": [
+      "react",
+      "Next JS"
+    ],
+    "readingTime": 1,
+    "excerpt": "Hello world. This is the first post and it has a few words in it. Second heading More text here.",
+    "translation": {
+      "locale": "pt-br",
+      "url": "/pt-br/blog/coding/ola-mundo/",
+      "api": "/pt-br/blog/coding/ola-mundo.json"
+    }
+  },
+  {
+    "url": "/en/blog/coding/weird-date/",
+    "api": "/en/blog/coding/weird-date.json",
+    "title": "Weird Date",
+    "subtitle": "x",
+    "date": "2023-09-14",
+    "category": "coding",
+    "tags": [],
+    "readingTime": 1,
+    "excerpt": "Filename date is YYYY-DD-MM, frontmatter is the source of truth.",
+    "translation": null
+  }
+]

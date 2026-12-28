@@ -1,0 +1,32 @@
+{
+  "id": "home_bed",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "choice",
+      "text": { "en": "I could lie down for five minutes.", "pt-br": "Dava pra deitar uns cinco minutos." },
+      "options": [
+        { "text": { "en": "Five minutes", "pt-br": "Cinco minutos" }, "next": "rest" },
+        { "text": { "en": "Sleep until the morning", "pt-br": "Dormir até de manhã" }, "next": "sleep" },
+        { "text": { "en": "Sleep until it's dark", "pt-br": "Dormir até escurecer" }, "next": "siesta" },
+        { "text": { "en": "Not now", "pt-br": "Agora não" }, "next": "end" }
+      ]
+    },
+    "rest": { "type": "effect", "effects": [{ "type": "pass_time", "hours": 2 }, { "type": "heal", "amount": "full" }], "next": "up" },
+    "up": { "type": "say", "text": { "en": "Two hours. It's always two hours.", "pt-br": "Duas horas. São sempre duas horas." }, "next": "end" },
+    "sleep": { "type": "effect", "effects": [{ "type": "pass_time", "until": 7 }, { "type": "heal", "amount": "full" }], "next": "morning" },
+    "morning": {
+      "type": "say",
+      "text": { "en": "Seven o'clock and no alarm. My body doesn't know it's a side project.", "pt-br": "Sete horas e sem despertador. Meu corpo não sabe que isso é só um side project." },
+      "next": "end"
+    },
+    "siesta": { "type": "effect", "effects": [{ "type": "pass_time", "until": 21 }, { "type": "heal", "amount": "full" }], "next": "evening" },
+    "evening": {
+      "type": "say",
+      "text": { "en": "Nine in the evening. Tonight I'm not going to sleep at all.", "pt-br": "Nove da noite. Hoje eu não durmo nunca mais." },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

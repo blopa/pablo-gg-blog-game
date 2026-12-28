@@ -1,0 +1,81 @@
+{
+  "id": "sam",
+  "speaker": { "en": "Sam", "pt-br": "Sam" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "cartridge" }, { "not": { "flag": "trade.sam" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.sam" } }, "next": "hello" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "Shh. I'm on the last boss. I've been on the last boss since March.",
+        "pt-br": "Shh. Tô no último chefe. Tô no último chefe desde março."
+      },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "Every tree in here is a game I bought on sale. It's a good wood. I don't go in.",
+        "pt-br": "Cada árvore aqui é um jogo que eu comprei em promoção. É um bom bosque. Eu não entro."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.sam" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "If I finish it, it's over, and then I'd have to pick the next one. There are 400.",
+        "pt-br": "Se eu terminar, acabou, e aí eu tenho que escolher o próximo. São 400."
+      },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "confused",
+      "text": { "en": "I finished one. It was fine. I've been sitting here since.", "pt-br": "Terminei um. Foi legal. Não saí daqui desde então." },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Is that a game? Is it long?", "pt-br": "Isso é um jogo? É longo?" },
+      "options": [
+        { "text": { "en": "Give the cartridge", "pt-br": "Dar o cartucho" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "cartridge" }, { "type": "give_item", "item": "controller" }, { "type": "set_flag", "flag": "trade.sam" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "I'm going to start it tonight and stop at the first shop. Perfect.",
+        "pt-br": "Vou começar hoje e parar na primeira lojinha. Perfeito."
+      },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "Take the guest controller. The one with the stick that walks left. Nobody visits.",
+        "pt-br": "Leva o controle de visita. Aquele que anda sozinho pra esquerda. Ninguém vem visitar."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

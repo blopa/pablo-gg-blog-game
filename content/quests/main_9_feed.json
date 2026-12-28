@@ -1,0 +1,17 @@
+{
+  "id": "main_9_feed",
+  "story": true,
+  "title": { "en": "Three subscribers", "pt-br": "Três assinantes" },
+  "description": {
+    "en": "It's the old RSS feed, in the cellar of the Archive. Nobody has fed it since 2013. It had three subscribers and two of them were me.",
+    "pt-br": "É o feed RSS antigo, no porão do Arquivo. Ninguém alimenta desde 2013. Tinha três assinantes, e dois eram eu."
+  },
+  "objectives": [
+    {
+      "text": { "en": "Go down to the cellar and find the Feed", "pt-br": "Descer no porão e achar o Feed" },
+      "done": { "flag": "arena.endless_scroll.boss" }
+    },
+    { "text": { "en": "Pick up the last page", "pt-br": "Pegar a última página" }, "done": { "flag": "story.last_page" } }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 100 }, { "type": "give_item", "item": "spare_heart" }]
+}

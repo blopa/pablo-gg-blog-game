@@ -1,0 +1,29 @@
+{
+  "url": "/en/blog/games/skate-platformer-game-devlog-4/",
+  "api": "/en/blog/games/skate-platformer-game-devlog-4.json",
+  "title": "Holding button to jump higher with Phaser JS - Skate Platformer Game Devlog #04",
+  "subtitle": "Making your hero jump higher: A simple tutorial.",
+  "date": "2020-09-21",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled"
+  ],
+  "readingTime": 1,
+  "excerpt": "Hey, I'm back with another Game Devlog. In today's devlog we are going to see a simple way to make the hero jump higher if you hold the button longer. youtube:…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/game-devlog-4-do-skate-platformer/",
+    "api": "/pt-br/blog/games/game-devlog-4-do-skate-platformer.json"
+  },
+  "content": "Hey, I'm back with another Game Devlog. In today's devlog we are going to see a simple way to make the hero jump higher if you hold the button longer.\n\n`youtube: https://www.youtube.com/watch?v=Ok55tLNjgeA`\n\n```javascript\n// Only allow the hero to jump if they are on the ground\nlet willJump = false;\nif (\n    onGround\n    && (\n        Input.Keyboard.JustDown(this.controlKeys.up)\n        || Input.Keyboard.JustDown(this.controlKeys.w)\n    )) {\n    // hero is on the ground, so he is allowed to start a jump\n    this.jumptimer = 1;\n    this.body.setVelocityY(-200);\n    this.setAnimation('jump');\n    willJump = true;\n} else if (\n    this.jumptimer !== 0\n    && (\n        this.controlKeys.up.isDown\n        || this.controlKeys.w.isDown\n    )) {\n    // hero is no longer on the ground, but is still holding the jump key\n    this.jumptimer += 1;\n    if (this.jumptimer > 8) {\n        // hero has been holding jump for over 100 millliseconds, it's time to stop him\n        this.jumptimer = 0;\n    } else if (this.jumptimer > 7) {\n        // hero is allowed to jump higher, not yet 600 milliseconds of jumping\n        this.body.setVelocityY(-200);\n    }\n} else if (this.jumptimer !== 0) {\n    // reset this.jumptimer since the hero is no longer holding the jump key\n    this.jumptimer = 0;\n}\n```\n\nThis code is originally from [this forum post](https://www.html5gamedevs.com/topic/3050-how-to-make-the-player-do-small-medium-long-jumps/?do=findComment&comment=19860).\n"
+}

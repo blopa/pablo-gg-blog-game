@@ -1,0 +1,11 @@
+{
+  "id": "senior_pickaxe",
+  "title": { "en": "Two tickets", "pt-br": "Dois tickets" },
+  "description": {
+    "en": "You want the pickaxe, I want two pages about code. The old ones had comments in them, and I'd like to know what I was thinking.",
+    "pt-br": "Você quer a picareta, eu quero duas páginas de código. As antigas tinham comentário, e eu queria saber o que eu tava pensando."
+  },
+  "giver": "senior",
+  "objectives": [{ "text": { "en": "Bring home two pages about code", "pt-br": "Trazer pra casa duas páginas de código" }, "done": { "pages": 2, "in": "coding" } }],
+  "reward": [{ "type": "give_item", "item": "pickaxe" }]
+}

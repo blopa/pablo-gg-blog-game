@@ -1,0 +1,19 @@
+{
+  "id": "main_5_paywall",
+  "story": true,
+  "title": { "en": "Members only", "pt-br": "Só pra assinantes" },
+  "description": {
+    "en": "Somebody's keeping the endings behind a wall and asking for money. It stands in The Queue, behind the members' door.",
+    "pt-br": "Tem alguém guardando os finais atrás de um muro e cobrando por eles. Fica na Fila, atrás da porta dos sócios."
+  },
+  "objectives": [
+    {
+      "text": {
+        "en": "Go through the members' door in The Queue and take down the Paywall",
+        "pt-br": "Passar pela porta dos sócios na Fila e derrubar o Paywall"
+      },
+      "done": { "flag": "arena.lair_queue.boss" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 35 }]
+}

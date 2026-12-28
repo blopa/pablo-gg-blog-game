@@ -1,0 +1,277 @@
+{
+  "title": "title",
+  "startMap": "front_page",
+  "hero": {
+    "character": "hero",
+    "walkSpeed": 62,
+    "rollSpeed": 135,
+    "rollMs": 540,
+    "rollCooldownMs": 180,
+    "maxHp": 6,
+    "hurtbox": {
+      "width": 10,
+      "height": 20
+    },
+    "attack": {
+      "damage": 1,
+      "reach": {
+        "forward": 40,
+        "back": 4,
+        "up": 22,
+        "down": 8
+      },
+      "moveFactor": 0.3,
+      "cooldownMs": 40,
+      "knockback": 110
+    },
+    "hurtMs": 320,
+    "invulnMs": 1100,
+    "knockbackDecay": 9,
+    "deathMs": 1700,
+    "combo": [
+      {
+        "damage": 1,
+        "speed": 1.45,
+        "lunge": 48,
+        "knockback": 70,
+        "hitStopMs": 42
+      },
+      {
+        "damage": 1,
+        "speed": 1.5,
+        "lunge": 48,
+        "knockback": 70,
+        "hitStopMs": 42
+      },
+      {
+        "damage": 2,
+        "speed": 1.15,
+        "lunge": 78,
+        "knockback": 180,
+        "hitStopMs": 95
+      }
+    ],
+    "comboMs": 380,
+    "bufferMs": 170,
+    "dash": {
+      "ms": 230,
+      "speed": 235,
+      "damage": 2,
+      "knockback": 150,
+      "hitStopMs": 70
+    },
+    "spin": {
+      "chargeMs": 620,
+      "ms": 380,
+      "damage": 2,
+      "radius": 40,
+      "knockback": 180,
+      "hitStopMs": 80
+    },
+    "throw": {
+      "cooldownMs": 480,
+      "speed": 195,
+      "lifeMs": 720,
+      "damage": 1,
+      "knockback": 60
+    }
+  },
+  "quests": {
+    "giverShare": 0.4,
+    "boardPageSize": 5
+  },
+  "interaction": {
+    "talkRange": 30,
+    "pickupRange": 12,
+    "resumeLockMs": 150
+  },
+  "feedback": {
+    "flashMs": 110,
+    "heroHitShake": {
+      "ms": 160,
+      "intensity": 0.006
+    },
+    "enemyKillShake": {
+      "ms": 110,
+      "intensity": 0.003
+    },
+    "respawnFadeMs": 500,
+    "warpFadeMs": 250
+  },
+  "tools": {
+    "order": [
+      "axe",
+      "pickaxe",
+      "shovel"
+    ]
+  },
+  "effects": {
+    "gateOpen": {
+      "image": "vfx/chimneysmoke_01_strip30.png",
+      "frameRate": 30
+    },
+    "dig": {
+      "image": "vfx/spr_deco_glint_01_strip6.png",
+      "frameRate": 14
+    },
+    "digHint": {
+      "image": "vfx/spr_deco_glint_02_strip4.png",
+      "frameRate": 5
+    },
+    "passage": {
+      "image": "pages/passage_strip8.png",
+      "frameRate": 10,
+      "light": 34
+    },
+    "page": {
+      "image": "pages/page_strip6.png",
+      "frameRate": 8,
+      "light": 30
+    },
+    "scrap": {
+      "image": "pages/scrap_strip4.png",
+      "frameRate": 6,
+      "light": 16
+    },
+    "stone": {
+      "image": "pages/stone_strip1.png",
+      "frameRate": 1
+    },
+    "stoneLit": {
+      "image": "pages/stone_lit_strip2.png",
+      "frameRate": 4,
+      "light": 18
+    },
+    "plate": {
+      "image": "pages/plate_strip1.png",
+      "frameRate": 1
+    },
+    "plateDown": {
+      "image": "pages/plate_down_strip1.png",
+      "frameRate": 1
+    },
+    "enemyShot": {
+      "image": "pages/shot_strip2.png",
+      "frameRate": 10,
+      "light": 14
+    },
+    "heroShot": {
+      "image": "pages/plane_strip1.png",
+      "frameRate": 1,
+      "light": 12
+    },
+    "hit": {
+      "image": "pages/hit_strip4.png",
+      "frameRate": 28
+    },
+    "poof": {
+      "image": "pages/poof_strip6.png",
+      "frameRate": 18
+    },
+    "spin": {
+      "image": "pages/spin_strip5.png",
+      "frameRate": 18
+    },
+    "charge": {
+      "image": "pages/charge_strip4.png",
+      "frameRate": 12,
+      "light": 30
+    },
+    "fire": {
+      "image": "weather/fire_strip4.png",
+      "frameRate": 8,
+      "light": 58
+    },
+    "drop": {
+      "image": "weather/drop_strip1.png",
+      "frameRate": 1
+    },
+    "splash": {
+      "image": "weather/splash_strip3.png",
+      "frameRate": 18
+    }
+  },
+  "fight": {
+    "attackers": 2,
+    "appearMs": 420
+  },
+  "growth": {
+    "pages": 5,
+    "maxHp": 20
+  },
+  "breakables": {
+    "drops": [
+      {
+        "item": "coin",
+        "chance": 0.35
+      },
+      {
+        "item": "heart",
+        "chance": 0.12
+      }
+    ]
+  },
+  "sky": {
+    "dayMinutes": 24,
+    "startHour": 9,
+    "seed": 8,
+    "night": {
+      "from": 20,
+      "to": 6
+    },
+    "light": [
+      {
+        "hour": 0,
+        "color": "#6f80c2"
+      },
+      {
+        "hour": 4.5,
+        "color": "#6f80c2"
+      },
+      {
+        "hour": 6,
+        "color": "#c993a8"
+      },
+      {
+        "hour": 7,
+        "color": "#ffd9b8"
+      },
+      {
+        "hour": 8.5,
+        "color": "#ffffff"
+      },
+      {
+        "hour": 17,
+        "color": "#ffffff"
+      },
+      {
+        "hour": 18.5,
+        "color": "#ffd2a1"
+      },
+      {
+        "hour": 19.5,
+        "color": "#d998a0"
+      },
+      {
+        "hour": 21,
+        "color": "#6f80c2"
+      }
+    ],
+    "lamp": "#ffe9c0",
+    "lantern": 44,
+    "window": {
+      "glass": "#262b44",
+      "lit": "#fee761"
+    },
+    "weatherHours": 3,
+    "weather": {
+      "rain": {
+        "chance": 0.3,
+        "shade": "#b4c1dc",
+        "drops": 150,
+        "speed": 330,
+        "slant": 0.22
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "main_4_gap",
+  "story": true,
+  "title": { "en": "Continue reading", "pt-br": "Continuar lendo" },
+  "description": {
+    "en": "The beginnings of the pages are fine. The endings aren't there. Gatsby needs eight of them to read what's missing.",
+    "pt-br": "O começo das páginas tá inteiro. O final não tá lá. Gatsby precisa de oito pra ler o que falta."
+  },
+  "objectives": [{ "text": { "en": "Bring eight pages home", "pt-br": "Trazer oito páginas pra casa" }, "done": { "pages": 8 } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 20 }]
+}

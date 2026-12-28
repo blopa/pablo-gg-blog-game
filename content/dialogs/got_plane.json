@@ -1,0 +1,26 @@
+{
+  "id": "got_plane",
+  "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Its newsletter, folded into a paper plane. First one I ever opened.",
+        "pt-br": "A newsletter dele, dobrada num aviãozinho. A primeira que eu abri na vida."
+      },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "attack",
+      "text": {
+        "en": "I can throw it at things that are far away. It has its own button, the controls in the pause menu say which.",
+        "pt-br": "Dá pra jogar em coisa que tá longe. Tem um botão só pra ele, os controles no menu de pausa dizem qual."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

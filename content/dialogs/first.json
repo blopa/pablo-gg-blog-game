@@ -1,0 +1,102 @@
+{
+  "id": "first",
+  "speaker": { "en": "First in line", "pt-br": "Primeira pessoa da fila" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "charger" }, { "not": { "flag": "trade.first" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.first" } }, "next": "hello" },
+        { "if": { "flag": "sky.rain" }, "next": "rain" },
+        { "if": { "flag": "sky.night" }, "next": "night" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": { "type": "say", "expression": "attack", "text": { "en": "Behind me.", "pt-br": "Atrás de mim." }, "next": "hello_2" },
+    "hello_2": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "I've been first since 2012. I don't remember what it's for, and at this point I'm afraid to ask.",
+        "pt-br": "Eu tô em primeiro desde 2012. Não lembro mais pra que é, e a essa altura tenho medo de perguntar."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.first" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "My phone died in the second hour. I've read this badge 4,000 times.",
+        "pt-br": "Meu celular morreu na segunda hora. Já li esse crachá umas 4.000 vezes."
+      },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "confused",
+      "text": {
+        "en": "They opened the door this morning. I let somebody else go in first. I wasn't ready.",
+        "pt-br": "Abriram a porta hoje de manhã. Deixei outra pessoa entrar primeiro. Eu não tava esperando por essa."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Is that the wide one? The old one, with all the little pins?", "pt-br": "Esse é o largo? O antigo, cheio de pininho?" },
+      "options": [
+        { "text": { "en": "Give the charger", "pt-br": "Dar o carregador" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "charger" }, { "type": "give_item", "item": "lanyard" }, { "type": "set_flag", "flag": "trade.first" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "One percent. I've got 212 messages, and all of them are asking where I am.",
+        "pt-br": "Um por cento. Tenho 212 mensagens, e todas perguntando onde eu tô."
+      },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "Take the lanyard. The event doesn't exist any more, so it can't be from a better one.",
+        "pt-br": "Leva o crachá. O evento nem existe mais, então não tem como ter um melhor."
+      },
+      "next": "end"
+    },
+    "rain": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "I had an umbrella. I lent it to number two in 2014.",
+        "pt-br": "Eu tinha guarda-chuva. Emprestei pro número dois em 2014."
+      },
+      "next": "usual"
+    },
+    "night": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "At night some of them go home. It doesn't help me, I'm already first.",
+        "pt-br": "De noite uns vão pra casa. Pra mim não muda nada, já tô em primeiro."
+      },
+      "next": "usual"
+    },
+    "usual": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "story.fed" }, "next": "fed" }],
+      "else": "more"
+    },
+    "end": { "type": "end" }
+  }
+}

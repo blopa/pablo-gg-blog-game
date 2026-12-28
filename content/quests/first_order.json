@@ -1,0 +1,16 @@
+{
+  "id": "first_order",
+  "title": { "en": "Serve them properly", "pt-br": "Atende direito" },
+  "description": {
+    "en": "There are four people waiting at the stalls and nobody's serving them in order. I'd do it, but I'd lose my place.",
+    "pt-br": "Tem quatro pessoas esperando nas barracas e ninguém atende na ordem. Eu ia, mas perco o lugar."
+  },
+  "giver": "first",
+  "objectives": [
+    {
+      "text": { "en": "Serve the stalls in the order they arrived", "pt-br": "Atender as barracas na ordem de chegada" },
+      "done": { "flag": "puzzle.queue.fifo" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 15 }]
+}

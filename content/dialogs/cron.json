@@ -1,0 +1,70 @@
+{
+  "id": "cron",
+  "speaker": { "en": "Cron", "pt-br": "Cron" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "flag": "spoke.cron" }, { "flag": "sky.rain" }] }, "next": "rain" },
+        { "if": { "and": [{ "flag": "spoke.cron" }, { "flag": "sky.night" }] }, "next": "night" },
+        { "if": { "flag": "story.fed" }, "next": "fed" },
+        { "if": { "flag": "spoke.cron" }, "next": "again" }
+      ],
+      "else": "hello"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "I go off when there's a new post. That's the job. Five fields and a command.",
+        "pt-br": "Eu disparo quando tem post novo. O trabalho é esse. Cinco campos e um comando."
+      },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "The newest one's always with me. If it's quiet, it's because somebody isn't writing. I'm not going to say who.",
+        "pt-br": "O mais novo tá sempre comigo. Se tá quieto é porque alguém não tá escrevendo. Não vou falar quem."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.cron" }], "next": "end" },
+    "again": { "type": "say", "text": { "en": "* * * * *", "pt-br": "* * * * *" }, "code": true, "next": "again_2" },
+    "again_2": { "type": "say", "expression": "stress", "text": { "en": "That's me on a busy day.", "pt-br": "Isso sou eu num dia cheio." }, "next": "end" },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "I tell the Feed first now, and then I shout. It carries it further than I can.",
+        "pt-br": "Agora eu aviso o Feed primeiro, e depois grito. Ele leva mais longe do que eu consigo."
+      },
+      "next": "end"
+    },
+    "rain": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Five fields, and none of them is for rain. I go off anyway.",
+        "pt-br": "Cinco campos e nenhum é pra chuva. Eu disparo do mesmo jeito."
+      },
+      "next": "usual"
+    },
+    "night": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "Night's for backups. Nobody's ever thanked me for one.",
+        "pt-br": "De noite é backup. Nunca ninguém me agradeceu por um."
+      },
+      "next": "usual"
+    },
+    "usual": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "story.fed" }, "next": "fed" }],
+      "else": "again"
+    },
+    "end": { "type": "end" }
+  }
+}

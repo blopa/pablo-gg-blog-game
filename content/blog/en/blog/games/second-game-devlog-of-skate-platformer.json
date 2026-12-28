@@ -1,0 +1,29 @@
+{
+  "url": "/en/blog/games/second-game-devlog-of-skate-platformer/",
+  "api": "/en/blog/games/second-game-devlog-of-skate-platformer.json",
+  "title": "Improving sprite sheets generation for Phaser JS game with Webpack 4 - Skate Platformer Game Devlog #02",
+  "subtitle": "Game dev updates and code snippet.",
+  "date": "2020-09-09",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled"
+  ],
+  "readingTime": 2,
+  "excerpt": "Hey guys, second post in less than a week, unbelievable. youtube: https://www.youtube.com/watch?v=XP-jFSSyH7k In the gameplay, we don't have a lot of news since…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/segundo-game-devlog-do-skate-platformer/",
+    "api": "/pt-br/blog/games/segundo-game-devlog-do-skate-platformer.json"
+  },
+  "content": "Hey guys, second post in less than a week, unbelievable.\n\n`youtube: https://www.youtube.com/watch?v=XP-jFSSyH7k`\n\nIn the gameplay, we don't have a lot of news since the last video, just some changes in the game build, which I would like to share here with you.\n\nFirst I have to get all the tileset files, sprites, and the stage files made in Tiled.\n\n```javascript\nconst stageFiles = await fs.readdir(STAGES_PATH);\nconst tilesetFiles = await fs.readdir(TILESETS_PATH);\nconst tilesetImageFiles = tilesetFiles\n    .filter((tilesetFile) => supportedImageTypes.includes(tilesetFile.split('.')[1]));\nconst spritesFolders = await fs.readdir(SPRITES_PATH);\n```\n\nIn the sprites folder there is an image for each frame of the animation:\n\n![Idle animation](../../uploads/blog/2020/09/skate-platformer-idle-sprites.png \"Idle animation\")\n\nNow I pass the path from that folder to the `WebpackFreeTexPacker` plugin with some default settings:\n\n```javascript\nconst textPackerPlugin = [];\nfor (const spritesFolder of spritesFolders) {\n    texPackerPlugin.push(\n        new WebpackFreeTexPacker(\n            path.resolve(__dirname, `${SPRITES_PATH}/${spritesFolder}`),\n            '../assets/atlases',\n            {\n                height: 32,\n                textureName: spritesFolder,\n                fixedSize: false,\n                padding: 0,\n                allowRotation: false,\n                detectIdentical: true,\n                allowTrim: true,\n                exporter: 'Phaser3',\n                removeFileExtension: true,\n                prependFolderName: false,\n            }\n        )\n    );\n}\n```\n\nAnd for each of the tilesets images I will process them using the extrude plugin:\n\n```javascript\nfor (const tilesetFile of tilesetImageFiles) {\n    await extrudeTilesetToImage(\n        tileWidth,\n        tileHeight,\n        `${TILESETS_PATH}/${tilesetFile}`,\n        `${DIST_PATH}/assets/tilesets/${tilesetFile}`,\n        {\n            margin: 0,\n            spacing: 0,\n        }\n    );\n}\n```\n\nAnd the last thing I did was to take the stage files created in Tiled and pass them to the frontend using the `webpack.DefinePlugin` plugin so that it is possible to load the stages dynamically:\n\n```javascript\nconst STAGES = JSON.stringify(\n    stageFiles\n        .filter((stage) => stage.split('.')[1] === 'json')\n        .map((stage) => stage.split('.')[0])\n);\n\nreturn {\n    ...,\n    plugins: [\n        new webpack.DefinePlugin({\n            CANVAS_RENDERER: JSON.stringify(true),\n            WEBGL_RENDERER: JSON.stringify(true),\n            IS_DEV: JSON.stringify(true),\n            VERSION: JSON.stringify(packageJson.version),\n            STAGES,\n        }),\n    ],\n    ...,\n};\n```\n\nAnd now every time I build the game I can load stages dynamically with the constant `STAGES` and all my sprites and tilesets are ready to be used.\n\nThat's what I have for you guys today, I hope you liked this video format and blog post, see you next time.\n"
+}

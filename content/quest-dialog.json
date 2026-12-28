@@ -1,0 +1,76 @@
+{
+  "speaker": { "en": "Somebody", "pt-br": "Alguém" },
+  "idle": {
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "type": "say",
+        "text": { "en": "Nothing for you today. The board might have something.", "pt-br": "Hoje não tem nada pra você. Vê se tem no quadro." },
+        "next": "end"
+      }
+    }
+  },
+  "menu": {
+    "text": { "en": "So, which one?", "pt-br": "E aí, qual vai ser?" },
+    "bye": { "en": "I've got to go", "pt-br": "Tenho que ir" },
+    "talk": { "en": "Just talking", "pt-br": "Só papo mesmo" }
+  },
+  "crier": {
+    "intro": {
+      "en": "NEW ONE! \"{title}\"! It landed this morning and something has already moved in!",
+      "pt-br": "TEM NOVO! \"{title}\"! Caiu hoje de manhã e já tem bicho morando!"
+    }
+  },
+  "quest": {
+    "start": "state",
+    "nodes": {
+      "state": {
+        "type": "branch",
+        "cases": [{ "if": { "flag": "{done_flag}" }, "next": "done" }, { "if": { "flag": "{started_flag}" }, "next": "visit" }],
+        "else": "offer"
+      },
+      "offer": { "type": "say", "expression": "chat", "text": "{intro}", "next": "ask" },
+      "ask": {
+        "type": "choice",
+        "text": { "en": "Do you want it?", "pt-br": "Você quer?" },
+        "options": [
+          { "text": { "en": "I'll do it", "pt-br": "Deixa comigo" }, "next": "accept" },
+          { "text": { "en": "Not now", "pt-br": "Agora não" }, "next": "menu" }
+        ]
+      },
+      "accept": {
+        "type": "effect",
+        "effects": [{ "type": "start_quest", "quest": "{quest}" }, { "type": "set_flag", "flag": "{pin_flag}" }],
+        "next": "accepted"
+      },
+      "accepted": {
+        "type": "say",
+        "expression": "working",
+        "text": { "en": "It's in your journal. Come back when it's done.", "pt-br": "Tá no seu diário. Volta quando terminar." },
+        "next": "menu"
+      },
+      "visit": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "{talked_flag}" }], "next": "check" },
+      "check": { "type": "branch", "cases": [{ "if": "{ready}", "next": "turn_in" }], "else": "progress" },
+      "progress": {
+        "type": "say",
+        "expression": "confused",
+        "text": { "en": "\"{title}\", right? Not yet. It's all in your journal.", "pt-br": "\"{title}\", né? Ainda não. Tá tudo no seu diário." },
+        "next": "menu"
+      },
+      "turn_in": {
+        "type": "say",
+        "expression": "alerted",
+        "text": { "en": "You did \"{title}\"! Let me see that.", "pt-br": "Você fez \"{title}\"! Deixa eu ver isso." },
+        "next": "complete"
+      },
+      "complete": { "type": "effect", "effects": [{ "type": "complete_quest", "quest": "{quest}" }], "next": "thanks" },
+      "thanks": {
+        "type": "say",
+        "expression": "love",
+        "text": { "en": "Good. That's yours, for the trouble.", "pt-br": "Boa. Isso é seu, pelo trabalho." },
+        "next": "menu"
+      },
+      "done": { "type": "say", "text": { "en": "\"{title}\" is done. I crossed it out.", "pt-br": "\"{title}\" já foi. Eu até risquei." }, "next": "menu" }
+    }
+  }
+}

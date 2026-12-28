@@ -1,0 +1,30 @@
+{
+  "url": "/pt-br/blog/games/criando-uma-monkey-bar-para-se-pendurar-com-o-phaser-js-game-devlog-19/",
+  "api": "/pt-br/blog/games/criando-uma-monkey-bar-para-se-pendurar-com-o-phaser-js-game-devlog-19.json",
+  "title": "Criando uma \"Monkey Bar\" para se pendurar com o Phaser JS - Game Devlog #19",
+  "subtitle": "Monkey Bar em Phaser: Devlog sobre como implementar.",
+  "date": "2021-06-19",
+  "category": "games",
+  "tags": [
+    "programação",
+    "jogos",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled",
+    "monkey bar"
+  ],
+  "readingTime": 2,
+  "excerpt": "Fala pessoal, o devlog de hoje será muito semelhante ao anterior, mas em vez de subir uma escada, vou para implementar uma \"Monkey Bar\" na qual o herói possa se…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/games/hanging-on-a-monkey-bar-on-phaser-js-game-devlog-19/",
+    "api": "/en/blog/games/hanging-on-a-monkey-bar-on-phaser-js-game-devlog-19.json"
+  },
+  "content": "Fala pessoal, o devlog de hoje será muito semelhante ao [anterior](/pt-br/blog/games/criando-escadas-para-platformer-com-o-phaser-js-game-devlog-18/), mas em vez de subir uma escada, vou para implementar uma \"Monkey Bar\" na qual o herói possa se pendurar.\n\n![Monkey Bar](../../uploads/blog/2021/06/monkey_bar.gif)\n\nComo sempre, criei uma nova propriedade chamada `canHang` no meu tileset, e usei a função `getOverlappingTileWithGameobjectDimensions` que implementei no último devlog para procurar um tile com essa propriedade.\n\n```javascript\n// Handle hero hanging\nif (this.isUpDown() && !this.isHeroHanging()) {\n    const tile = getOverlappingTileWithGameobjectDimensions(\n        this.body,\n        this.scene.mapData.dynamicLayers.elements,\n        'canHang'\n    );\n\n    if (tile?.properties?.canHang) {\n        this.setHeroState(HANGING);\n        return;\n    }\n}\n```\n\nAgora que tenho o código para definir o estado do herói para `HANGING`, preciso adicionar o código para lidar com movimentações para a esquerda e direita, e pular.\n\n```javascript\nif (this.isHeroHanging()) {\n    // Handle hero jump when hanging\n    if (this.isAButtonJustDown()) {\n        this.setHeroState(JUMPING_START);\n        return;\n    }\n\n    const tile = getOverlappingTileWithGameobjectDimensions(\n        this.body,\n        this.scene.mapData.dynamicLayers.elements,\n        'canHang'\n    );\n\n    if (tile?.properties?.canHang) {\n        if (tile.customCollider) {\n            const { y, height } = tile.customCollider;\n            const adjustedPosY =\n                this.body.height + y + height + 2;\n\n            if (this.y !== adjustedPosY) {\n                this.setY(adjustedPosY);\n            }\n        }\n\n        if (this.isLeftDown()) {\n            this.setHeroState(HANGING_LEFT);\n        } else if (this.isRightDown()) {\n            this.setHeroState(HANGING_RIGHT);\n        } else {\n            this.setHeroState(HANGING);\n        }\n\n        return;\n    }\n\n    this.setHeroState(IDLE);\n    return;\n}\n```\n\nO próximo passo é lidar com o movimento físico quando o herói estiver se pendurando:\n\n```javascript\n// Handle hanging movement\nlet newAccelerationX = this.body.acceleration.x;\nlet newAccelerationY = this.body.acceleration.y;\n\nif (heroState === HANGING_RIGHT) {\n    newAccelerationX = 30;\n    this.setAllowGravity(false);\n} else if (heroState === HANGING_LEFT) {\n    newAccelerationX = -30;\n    this.setAllowGravity(false);\n} else if (heroState === HANGING) {\n    newAccelerationY = 0;\n    this.setVelocityX(0);\n    this.setAccelerationX(0);\n    this.setAllowGravity(false);\n}\n\nthis.setAccelerationX(newAccelerationX);\nthis.setAccelerationY(newAccelerationY);\n```\n\nClaro, eu também preciso reiniciar a gravidade quando o herói não estiver pendurado:\n\n```javascript\n// Reset gravity when is not climbing\nif (!this.isHeroClimbing()) {\n    this.setAllowGravity(true);\n}\n```\n\nA única coisa que falta agora são as animações:\n\n```javascript\n// Handle hero hanging animation\nif (this.isHeroHanging()) {\n    this.setAnimation('hang');\n    if (heroState === HANGING) {\n        this.pauseAnimation('hang');\n    } else if (heroState === HANGING_RIGHT) {\n        this.setFlipX(false);\n    } else if (heroState === HANGING_LEFT) {\n        this.setFlipX(true);\n    }\n}\n```\n\nE por hoje é isso, até o próximo devlog!\n"
+}

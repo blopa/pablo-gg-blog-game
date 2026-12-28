@@ -1,0 +1,174 @@
+{
+  "id": "keeper",
+  "speaker": { "en": "Zenkai Zone", "pt-br": "Zenkai Zone" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "met.keeper" }, "next": "menu" }], "else": "hello" },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Zenkai Zone. If it's on the counter it's food, if it's behind the glass it's collectible. Please don't mix them up, it's happened.",
+        "pt-br": "Zenkai Zone. No balcão é comida, atrás do vidro é colecionável. Por favor não confunde, já aconteceu."
+      },
+      "next": "met"
+    },
+    "met": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "met.keeper" }], "next": "menu" },
+    "menu": {
+      "type": "choice",
+      "text": { "en": "What do you need?", "pt-br": "O que vai ser?" },
+      "options": [
+        { "text": { "en": "Something to eat", "pt-br": "Alguma coisa pra comer" }, "next": "food" },
+        { "text": { "en": "What's behind the glass", "pt-br": "O que tem atrás do vidro" }, "next": "glass" },
+        { "text": { "en": "How is business?", "pt-br": "Como tão as vendas?" }, "next": "chat" },
+        { "text": { "en": "Just looking", "pt-br": "Só olhando" }, "next": "end" }
+      ]
+    },
+    "food": {
+      "type": "choice",
+      "text": { "en": "Coins only. No points, no app.", "pt-br": "Só moeda. Sem pontos, sem app." },
+      "options": [
+        {
+          "text": { "en": "Coffee, two hearts (5)", "pt-br": "Café, dois corações (5)" },
+          "if": { "item": "coin", "atLeast": 5 },
+          "ifFalse": "disable",
+          "next": "buy_coffee"
+        },
+        {
+          "text": { "en": "Stroopwafel, three hearts (8)", "pt-br": "Stroopwafel, três corações (8)" },
+          "if": { "item": "coin", "atLeast": 8 },
+          "ifFalse": "disable",
+          "next": "buy_stroopwafel"
+        },
+        {
+          "text": { "en": "Coxinha, all of them (12)", "pt-br": "Coxinha, todos eles (12)" },
+          "if": { "item": "coin", "atLeast": 12 },
+          "ifFalse": "disable",
+          "next": "buy_coxinha"
+        },
+        { "text": { "en": "Something else", "pt-br": "Outra coisa" }, "next": "menu" }
+      ]
+    },
+    "glass": {
+      "type": "branch",
+      "cases": [{ "if": { "and": [{ "item": "poster" }, { "item": "handheld" }, { "item": "sealed_figure" }] }, "next": "empty" }],
+      "else": "shelf"
+    },
+    "shelf": {
+      "type": "choice",
+      "text": { "en": "It does nothing. It just looks good at home.", "pt-br": "Não serve pra nada. Só fica bonito em casa." },
+      "options": [
+        {
+          "text": { "en": "Poster, slightly rolled (40)", "pt-br": "Pôster, meio enrolado (40)" },
+          "if": { "and": [{ "item": "coin", "atLeast": 40 }, { "not": { "item": "poster" } }] },
+          "next": "buy_poster"
+        },
+        {
+          "text": { "en": "Figure, sealed (60)", "pt-br": "Boneco, lacrado (60)" },
+          "if": { "and": [{ "item": "coin", "atLeast": 60 }, { "not": { "item": "sealed_figure" } }] },
+          "next": "buy_sealed_figure"
+        },
+        {
+          "text": { "en": "Handheld, works if you hold it right (90)", "pt-br": "Portátil, funciona se segurar direito (90)" },
+          "if": { "and": [{ "item": "coin", "atLeast": 90 }, { "not": { "item": "handheld" } }] },
+          "next": "buy_handheld"
+        },
+        { "text": { "en": "What does it cost?", "pt-br": "Quanto custa?" }, "next": "cost" },
+        { "text": { "en": "Something else", "pt-br": "Outra coisa" }, "next": "menu" }
+      ]
+    },
+    "cost": {
+      "type": "say",
+      "text": {
+        "en": "40 for the poster, 60 for the figure, 90 for the handheld. If you can't see it in the list, you either own it or can't pay for it.",
+        "pt-br": "40 o pôster, 60 o boneco, 90 o portátil. Se não aparece na lista, ou você já tem ou não dá pra pagar."
+      },
+      "next": "shelf"
+    },
+    "empty": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Nothing left. You bought the glass empty, and I don't know if I should thank you or call someone.",
+        "pt-br": "Não sobrou nada. Você esvaziou a vitrine, e eu não sei se agradeço ou se ligo pra alguém."
+      },
+      "next": "menu"
+    },
+    "kept": {
+      "type": "say",
+      "expression": "working",
+      "text": { "en": "It goes on your shelf at home. Not in the sun.", "pt-br": "Isso vai na tua estante em casa. Longe do sol." },
+      "next": "glass"
+    },
+    "ate": {
+      "type": "say",
+      "expression": "working",
+      "text": { "en": "Keep it in the bag and use it when it hurts.", "pt-br": "Guarda na mochila e usa quando doer." },
+      "next": "food"
+    },
+    "chat": {
+      "type": "branch",
+      "cases": [
+        { "if": { "flag": "sky.rain" }, "next": "chat_rain" },
+        { "if": { "flag": "story.fed" }, "next": "chat_fed" },
+        { "if": { "pages": 8 }, "next": "chat_more" }
+      ],
+      "else": "chat_1"
+    },
+    "chat_1": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Slow. The goblins come in, ask what everything costs, and leave.",
+        "pt-br": "Devagar. Os goblins entram, perguntam o preço de tudo e vão embora."
+      },
+      "next": "menu"
+    },
+    "chat_more": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Better. Somebody read a post about a figure and wanted the figure. I didn't know that worked.",
+        "pt-br": "Melhorou. Alguém leu um post sobre um boneco e quis o boneco. Eu não sabia que isso funcionava."
+      },
+      "next": "menu"
+    },
+    "chat_fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "There's a small purple thing that comes in every morning and reads the price tags out loud. The customers like it.",
+        "pt-br": "Tem um bichinho roxo que entra toda manhã e lê os preços em voz alta. Os clientes gostam."
+      },
+      "next": "menu"
+    },
+    "buy_coffee": { "type": "effect", "effects": [{ "type": "take_item", "item": "coin", "count": 5 }, { "type": "give_item", "item": "coffee" }], "next": "ate" },
+    "buy_stroopwafel": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "coin", "count": 8 }, { "type": "give_item", "item": "stroopwafel" }],
+      "next": "ate"
+    },
+    "buy_coxinha": { "type": "effect", "effects": [{ "type": "take_item", "item": "coin", "count": 12 }, { "type": "give_item", "item": "coxinha" }], "next": "ate" },
+    "buy_sealed_figure": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "coin", "count": 60 }, { "type": "give_item", "item": "sealed_figure" }],
+      "next": "kept"
+    },
+    "buy_handheld": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "coin", "count": 90 }, { "type": "give_item", "item": "handheld" }],
+      "next": "kept"
+    },
+    "buy_poster": { "type": "effect", "effects": [{ "type": "take_item", "item": "coin", "count": 40 }, { "type": "give_item", "item": "poster" }], "next": "kept" },
+    "chat_rain": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "It's raining, so everybody's in here looking. Nobody's buying. You're dripping on the floor.",
+        "pt-br": "Tá chovendo, então entra todo mundo pra olhar. Comprar, ninguém. Você tá pingando no chão."
+      },
+      "next": "menu"
+    },
+    "end": { "type": "end" }
+  }
+}

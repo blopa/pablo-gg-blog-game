@@ -1,0 +1,16 @@
+{
+  "id": "digger_memes",
+  "title": { "en": "Wake the memes", "pt-br": "Acordar os memes" },
+  "description": {
+    "en": "The four at the top died in the wrong order, on paper. Touch them in the right one so I can close the book.",
+    "pt-br": "Os quatro lá de cima morreram na ordem errada, no papel. Encosta neles na certa pra eu poder fechar o livro."
+  },
+  "giver": "digger",
+  "objectives": [
+    {
+      "text": { "en": "Wake the memes in the order they died", "pt-br": "Acordar os memes na ordem em que morreram" },
+      "done": { "flag": "puzzle.cemetery.memes" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 15 }]
+}

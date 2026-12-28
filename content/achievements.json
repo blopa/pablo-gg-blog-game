@@ -1,0 +1,246 @@
+{
+  "list": [
+    {
+      "id": "page_1",
+      "name": { "en": "Hello world", "pt-br": "Olá mundo" },
+      "description": { "en": "Bring the first page home.", "pt-br": "Trazer a primeira página pra casa." },
+      "icon": "ui/letter.png",
+      "done": { "pages": 1 }
+    },
+    {
+      "id": "page_10",
+      "name": { "en": "Page two", "pt-br": "Página dois" },
+      "description": { "en": "Bring ten pages home. The blog has pagination again.", "pt-br": "Trazer dez páginas pra casa. O blog tem paginação de novo." },
+      "icon": "ui/letter.png",
+      "done": { "pages": 10 }
+    },
+    {
+      "id": "page_25",
+      "name": { "en": "Archivist", "pt-br": "Arquivista" },
+      "description": { "en": "Bring 25 pages home. Every shelf is full.", "pt-br": "Trazer 25 páginas pra casa. Todas as estantes cheias." },
+      "icon": "ui/letter.png",
+      "done": { "pages": 25 }
+    },
+    {
+      "id": "page_50",
+      "name": { "en": "I wrote all this?", "pt-br": "Fui eu que escrevi isso tudo?" },
+      "description": { "en": "Bring 50 pages home.", "pt-br": "Trazer 50 páginas pra casa." },
+      "icon": "ui/letter.png",
+      "done": { "pages": 50 }
+    },
+    {
+      "id": "page_100",
+      "name": { "en": "Three digits", "pt-br": "Três dígitos" },
+      "description": { "en": "Bring 100 pages home.", "pt-br": "Trazer 100 páginas pra casa." },
+      "icon": "ui/trophy.png",
+      "done": { "pages": 100 }
+    },
+    {
+      "id": "reader",
+      "name": { "en": "Somebody reads this", "pt-br": "Alguém lê isso" },
+      "description": { "en": "Read ten posts to the end.", "pt-br": "Ler dez posts até o fim." },
+      "icon": "ui/letter.png",
+      "done": { "counter": "stat.read", "atLeast": 10 }
+    },
+    {
+      "id": "one_of_each",
+      "name": { "en": "A bit of everything", "pt-br": "Um pouco de tudo" },
+      "description": { "en": "Bring home a page from every region.", "pt-br": "Trazer uma página de cada região." },
+      "icon": "ui/search.png",
+      "done": {
+        "and": [
+          { "pages": 1, "in": "general" },
+          { "pages": 1, "in": "games" },
+          { "pages": 1, "in": "coding" },
+          { "pages": 1, "in": "tips" },
+          { "pages": 1, "in": "events" },
+          { "pages": 1, "in": "funny" },
+          { "pages": 1, "in": "collectibles" },
+          { "pages": 1, "in": "gadgets" }
+        ]
+      }
+    },
+    {
+      "id": "crawler",
+      "name": { "en": "Disallow: /", "pt-br": "Disallow: /" },
+      "description": { "en": "Get the Crawler out of The Stack.", "pt-br": "Tirar o Crawler da Pilha." },
+      "icon": "ui/dash_boots.png",
+      "done": { "flag": "arena.lair_stack.boss" }
+    },
+    {
+      "id": "paywall",
+      "name": { "en": "Reader mode", "pt-br": "Modo leitura" },
+      "description": { "en": "Take down the Paywall.", "pt-br": "Derrubar o Paywall." },
+      "icon": "ui/marker.png",
+      "done": { "flag": "arena.lair_queue.boss" }
+    },
+    {
+      "id": "popup",
+      "name": { "en": "Found the X", "pt-br": "Achei o X" },
+      "description": { "en": "Close the Pop-Up.", "pt-br": "Fechar o Pop-Up." },
+      "icon": "ui/paper_plane.png",
+      "done": { "flag": "arena.lair_shortcut.boss" }
+    },
+    {
+      "id": "feed",
+      "name": { "en": "Three subscribers", "pt-br": "Três assinantes" },
+      "description": { "en": "Calm the Feed down.", "pt-br": "Acalmar o Feed." },
+      "icon": "ui/heart_whole.png",
+      "done": { "flag": "arena.endless_scroll.boss" }
+    },
+    {
+      "id": "the_end",
+      "name": { "en": "Twice a week", "pt-br": "Duas vezes por semana" },
+      "description": { "en": "Take the last page upstairs.", "pt-br": "Levar a última página lá pra cima." },
+      "icon": "ui/trophy.png",
+      "done": { "flag": "quest.main_9_feed.done" }
+    },
+    {
+      "id": "tools",
+      "name": { "en": "Toolbox", "pt-br": "Caixa de ferramentas" },
+      "description": { "en": "Get the axe, the pickaxe and the shovel.", "pt-br": "Conseguir o machado, a picareta e a pá." },
+      "icon": "ui/pickaxe.png",
+      "done": { "and": [{ "item": "axe" }, { "item": "pickaxe" }, { "item": "shovel" }] }
+    },
+    {
+      "id": "trade",
+      "name": { "en": "Number 14", "pt-br": "Número 14" },
+      "description": { "en": "Trade the parcel all the way to the pond.", "pt-br": "Trocar a encomenda até chegar no lago." },
+      "icon": "ui/fingerboard.png",
+      "done": { "flag": "quest.trade.done" }
+    },
+    {
+      "id": "puzzle_1",
+      "name": { "en": "Read the manual", "pt-br": "Li o manual" },
+      "description": { "en": "Solve a puzzle.", "pt-br": "Resolver um quebra-cabeça." },
+      "icon": "ui/key.png",
+      "done": { "counter": "stat.puzzles", "atLeast": 1 }
+    },
+    {
+      "id": "puzzle_25",
+      "name": { "en": "Shrine person", "pt-br": "Pessoa dos santuários" },
+      "description": { "en": "Solve 25 puzzles.", "pt-br": "Resolver 25 quebra-cabeças." },
+      "icon": "ui/key.png",
+      "done": { "counter": "stat.puzzles", "atLeast": 25 }
+    },
+    {
+      "id": "puzzle_world",
+      "name": { "en": "Under the open sky", "pt-br": "A céu aberto" },
+      "description": { "en": "Solve the puzzle of every region.", "pt-br": "Resolver o quebra-cabeça de cada região." },
+      "icon": "ui/key.png",
+      "done": {
+        "and": [
+          { "flag": "puzzle.backlog.frames" },
+          { "flag": "puzzle.stack.lifo" },
+          { "flag": "puzzle.shortcut.packing" },
+          { "flag": "puzzle.queue.fifo" },
+          { "flag": "puzzle.bay.harbour" },
+          { "flag": "puzzle.cemetery.memes" },
+          { "flag": "puzzle.drawer.adapter" }
+        ]
+      }
+    },
+    {
+      "id": "beaten_50",
+      "name": { "en": "Moderation", "pt-br": "Moderação" },
+      "description": { "en": "Beat 50 of whatever moved in.", "pt-br": "Derrotar 50 do que quer que tenha se mudado pra lá." },
+      "icon": "ui/sword.png",
+      "done": { "counter": "stat.defeated", "atLeast": 50 }
+    },
+    {
+      "id": "beaten_500",
+      "name": { "en": "Community manager", "pt-br": "Gerente de comunidade" },
+      "description": { "en": "Beat 500 of them.", "pt-br": "Derrotar 500 deles." },
+      "icon": "ui/sword.png",
+      "done": { "counter": "stat.defeated", "atLeast": 500 }
+    },
+    {
+      "id": "untouched_1",
+      "name": { "en": "Not a scratch", "pt-br": "Nem um arranhão" },
+      "description": { "en": "Win a fight without being hit.", "pt-br": "Ganhar uma briga sem levar nenhuma." },
+      "icon": "ui/heart.png",
+      "done": { "counter": "stat.untouched", "atLeast": 1 }
+    },
+    {
+      "id": "untouched_10",
+      "name": { "en": "It was not luck", "pt-br": "Não foi sorte" },
+      "description": { "en": "Win ten fights without being hit.", "pt-br": "Ganhar dez brigas sem levar nenhuma." },
+      "icon": "ui/heart.png",
+      "done": { "counter": "stat.untouched", "atLeast": 10 }
+    },
+    {
+      "id": "returned_10",
+      "name": { "en": "Return to sender", "pt-br": "Devolver ao remetente" },
+      "description": { "en": "Hit ten things back at whoever threw them.", "pt-br": "Rebater dez coisas em quem jogou." },
+      "icon": "ui/cancel.png",
+      "done": { "counter": "stat.returned", "atLeast": 10 }
+    },
+    {
+      "id": "broken_100",
+      "name": { "en": "Somebody else's pots", "pt-br": "Os potes dos outros" },
+      "description": { "en": "Break 100 things that were not mine.", "pt-br": "Quebrar 100 coisas que não eram minhas." },
+      "icon": "ui/parcel.png",
+      "done": { "counter": "stat.broken", "atLeast": 100 }
+    },
+    {
+      "id": "rich",
+      "name": { "en": "Bootstrapped", "pt-br": "Sem investidor" },
+      "description": { "en": "Hold 150 coins at once.", "pt-br": "Ter 150 moedas ao mesmo tempo." },
+      "icon": "ui/coin.png",
+      "done": { "item": "coin", "atLeast": 150 }
+    },
+    {
+      "id": "collector",
+      "name": { "en": "Empty glass", "pt-br": "Vitrine vazia" },
+      "description": { "en": "Buy everything behind the glass at Zenkai Zone.", "pt-br": "Comprar tudo que tá atrás do vidro na Zenkai Zone." },
+      "icon": "ui/sealed_figure.png",
+      "done": { "and": [{ "item": "poster" }, { "item": "sealed_figure" }, { "item": "handheld" }] }
+    },
+    {
+      "id": "coxinhas",
+      "name": { "en": "€13,50", "pt-br": "€13,50" },
+      "description": { "en": "Carry three coxinhas at once.", "pt-br": "Carregar três coxinhas ao mesmo tempo." },
+      "icon": "ui/coxinha.png",
+      "done": { "item": "coxinha", "atLeast": 3 }
+    },
+    {
+      "id": "fell_1",
+      "name": { "en": "500", "pt-br": "500" },
+      "description": { "en": "Fall for the first time.", "pt-br": "Cair pela primeira vez." },
+      "icon": "ui/skull.png",
+      "done": { "counter": "stat.fell", "atLeast": 1 },
+      "hidden": true
+    },
+    {
+      "id": "fell_25",
+      "name": { "en": "Uptime: 96%", "pt-br": "Uptime: 96%" },
+      "description": { "en": "Fall 25 times and come back 25 times.", "pt-br": "Cair 25 vezes e voltar 25 vezes." },
+      "icon": "ui/skull.png",
+      "done": { "counter": "stat.fell", "atLeast": 25 },
+      "hidden": true
+    },
+    {
+      "id": "slimes_50",
+      "name": { "en": "Lawn care", "pt-br": "Cuidando do gramado" },
+      "description": { "en": "Beat 50 slimes.", "pt-br": "Derrotar 50 slimes." },
+      "icon": "ui/water.png",
+      "done": { "counter": "defeated.slime", "atLeast": 50 },
+      "hidden": true
+    }
+  ],
+  "generated": {
+    "category": {
+      "name": { "en": "{category}, complete", "pt-br": "{category}, completo" },
+      "description": {
+        "en": "Bring home every page about this, all {count} of them. A new post makes it one more.",
+        "pt-br": "Trazer todas as páginas desse assunto, as {count}. Post novo, uma a mais."
+      },
+      "icon": "ui/trophy.png"
+    },
+    "year": {
+      "name": { "en": "Everything from {year}", "pt-br": "Tudo de {year}" },
+      "description": { "en": "Bring home every page written that year, all {count} of them.", "pt-br": "Trazer todas as páginas escritas nesse ano, as {count}." },
+      "icon": "ui/stopwatch.png"
+    }
+  }
+}

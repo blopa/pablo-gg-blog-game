@@ -1,0 +1,11 @@
+{
+  "id": "main_7_popup",
+  "story": true,
+  "title": { "en": "Before you go", "pt-br": "Antes de você ir" },
+  "description": {
+    "en": "One of the pages came back asking about cookies. The thing that does that lives in The Shortcut, behind a door with an X on it.",
+    "pt-br": "Uma das páginas voltou perguntando de cookies. O bicho que faz isso mora no Atalho, atrás de uma porta com um X."
+  },
+  "objectives": [{ "text": { "en": "Close the Pop-Up in The Shortcut", "pt-br": "Fechar o Pop-Up no Atalho" }, "done": { "flag": "arena.lair_shortcut.boss" } }],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 45 }]
+}

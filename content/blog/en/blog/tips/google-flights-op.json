@@ -1,0 +1,24 @@
+{
+  "url": "/en/blog/tips/google-flights-op/",
+  "api": "/en/blog/tips/google-flights-op.json",
+  "title": "Google Flights OP",
+  "subtitle": "Google Flights: Find cheap flights you didn't know about.",
+  "date": "2015-05-31",
+  "category": "tips",
+  "tags": [
+    "tips",
+    "awesome",
+    "google flights",
+    "tickets",
+    "general",
+    "trips"
+  ],
+  "readingTime": 1,
+  "excerpt": "Google Flights being awesome Well, recently I found out that Google had created the wonderful Google Flights, which is a search engine for flights from various…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/tips/google-flights-e-foda/",
+    "api": "/pt-br/blog/tips/google-flights-e-foda.json"
+  },
+  "content": "![Google Flights being awesome](../../uploads/blog/2015/05/dica-amiga.jpg)\n\nWell, recently I found out that Google had created the wonderful Google Flights, which is a search engine for flights from various airlines, like how Skyscanner does. The most amazing thing is that this site has been around for years, and I only discovered it this week, despite having traveled a lot and always looking for cheap tickets, I had never heard about Google Flights.\n\nAnd the cool thing is that if you are planning a trip and have a way to lower the price of your ticket by changing a few days on the way and / or return, Google Flights suggests this to you. It's fast, useful and doesn't charge fees, well, what else can I say? Since then I'm sure I'll only use Google Flights for all my searches, so here's the tip for you :)\n"
+}

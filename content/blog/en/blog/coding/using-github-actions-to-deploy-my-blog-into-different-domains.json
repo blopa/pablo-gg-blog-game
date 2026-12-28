@@ -1,0 +1,24 @@
+{
+  "url": "/en/blog/coding/using-github-actions-to-deploy-my-blog-into-different-domains/",
+  "api": "/en/blog/coding/using-github-actions-to-deploy-my-blog-into-different-domains.json",
+  "title": "Using GitHub Actions to deploy my blog into different domains",
+  "subtitle": "Deploy blog to GitHub Pages easily with Actions.",
+  "date": "2021-05-15",
+  "category": "coding",
+  "tags": [
+    "github actions",
+    "gatsby",
+    "javascript",
+    "deploy",
+    "reactjs",
+    "automation"
+  ],
+  "readingTime": 1,
+  "excerpt": "Today I decided to deploy my blog to my GitHub Pages address, blopa.github.io, in addition to my normal pablo.gg deploy, but how can I do that? First I created…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/coding/usando-o-github-actions-para-fazer-o-deploy-do-meu-blog-em-dois-dominios-diferentes/",
+    "api": "/pt-br/blog/coding/usando-o-github-actions-para-fazer-o-deploy-do-meu-blog-em-dois-dominios-diferentes.json"
+  },
+  "content": "Today I decided to deploy my blog to my GitHub Pages address, [blopa.github.io](https://blopa.github.io/), in addition to my normal [pablo.gg](https://pablo.gg/) deploy, but how can I do that?\n\nFirst I created a repo called `username.github.io`, where `username` is your GitHub username:\n\n![Photo from the GitHu Pages website](../../uploads/blog/2021/05/username-github-io.jpg)\n\nNow on the repo where my source files are I need to add a new GitHub Actions file, let's call it `deploy-to-github.io.yml`:\n\n```yaml\nname: deploy-to-github.io.yml\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v2.3.4\n        with:\n          persist-credentials: false\n\n      - name: Install and Build 🚧\n        run: |\n          npm cache clean --force\n          npm install\n          npm run clean\n          npm run build\n          rm -rf CNAME\n\n      - name: Deploy 🚀\n        uses: JamesIves/github-pages-deploy-action@4.1.3\n        with:\n          token: ${{ secrets.ACCESS_TOKEN }}\n          repository-name: blopa/blopa.github.io\n          branch: gh-pages\n          folder: public\n          clean: true\n          single-commit: true\n```\n\nThis will build and deploy my code into another GitHub repo called `blopa/pablo.gg`. For this to work I needed to [create a personal access token](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token) and then [add it to my repo secrets](https://docs.github.com/en/actions/reference/encrypted-secrets) as `ACCESS_TOKEN`.\n\nSince I also deploy my regular build to another GitHub repo, this is my GitHub Action file for that:\n\n```yaml\nname: deploy-to-gg.yml\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v2.3.4\n        with:\n          persist-credentials: false\n\n      - name: Install and Build 🚧\n        run: |\n          npm cache clean --force\n          npm install\n          npm run clean\n          npm run build\n\n      - name: Deploy 🚀\n        uses: JamesIves/github-pages-deploy-action@4.1.3\n        with:\n          token: ${{ secrets.ACCESS_TOKEN }}\n          repository-name: blopa/pablo.gg\n          branch: gh-pages\n          folder: public\n          clean: true\n          single-commit: true\n```\n\nThat's it! Now whenever I push to the `main` branch in my source repo, it will deploy my website to [github.com/blopa/pablo.gg](https://github.com/blopa/pablo.gg) and [github.com/blopa/blopa.github.io](https://github.com/blopa/blopa.github.io) in the `gh-pages` branch.\n"
+}

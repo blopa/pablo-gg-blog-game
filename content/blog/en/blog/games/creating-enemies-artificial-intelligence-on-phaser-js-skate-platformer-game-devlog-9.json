@@ -1,0 +1,31 @@
+{
+  "url": "/en/blog/games/creating-enemies-artificial-intelligence-on-phaser-js-skate-platformer-game-devlog-9/",
+  "api": "/en/blog/games/creating-enemies-artificial-intelligence-on-phaser-js-skate-platformer-game-devlog-9.json",
+  "title": "Creating enemies artificial intelligence on Phaser JS - Skate Platformer Game Devlog #09",
+  "subtitle": "Game AI: Mixins and ES7 Bind Operator usage.",
+  "date": "2020-10-30",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled",
+    "ai",
+    "artificial intelligence"
+  ],
+  "readingTime": 2,
+  "excerpt": "Hey guys! For today's game devlog I'm going to show more details of the enemies AI that I implemented. youtube: https://www.youtube.com/watch?v=9vocKXNKNjk I de…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/criando-inteligencia-artificial-ai-dos-inimigos-no-phaser-js-skate-platformer-game-devlog-9/",
+    "api": "/pt-br/blog/games/criando-inteligencia-artificial-ai-dos-inimigos-no-phaser-js-skate-platformer-game-devlog-9.json"
+  },
+  "content": "Hey guys! For today's game devlog I'm going to show more details of the enemies AI that I implemented.\n\n`youtube: https://www.youtube.com/watch?v=9vocKXNKNjk`\n\nI decided to create some mixin functions for the artificial intelligence logic, which means I need to call the function binding it to the class that it's calling it, and for that, I'm using the [ES7 bind operator](https://github.com/tc39/proposal-bind-operator) so I can call the function like `this::someExternalFunction()`. Another way to do that would be by running `Object.assign(this, { someExternalFunction })` inside the constructor, and then call the function as if it was a class method, like `this.someExternalFunction()`, then you don't need to bind it.\n\n```javascript\nupdate(time, delta) {\n    this::platformWalkingBehavior();\n}\n```\n\nFor the logic inside `platformWalkingBehavior`, I did it in the simplest way possible, but I still need to improve it for efficiency when many enemies are on the screen. First I check if the enemy has a collidable ground tile in front of it, if it does, it means it can continue walking. Then I also check if there's any collidable tile right in front of the enemy, if it does, it means the enemy must turn and walk in the other direction. Check the code below:\n\n```javascript\nfunction platformWalkingBehavior() {\n    // checks if the next ground tile is collidable\n    const nextGroundTile = isNextGroundTileCollidable(\n        this,\n        this.touchingDownObject.layer.tilemapLayer,\n        this.body.velocity.x > 0 ? 'right' : 'left'\n    );\n\n    // checks if the next tile is collidable\n    const nextTile = isNextTileCollidable(\n        this,\n        this.touchingDownObject.layer.tilemapLayer,\n        this.body.velocity.x > 0 ? 'right' : 'left'\n    );\n\n    if (!nextGroundTile || nextTile) {\n        this.body.setVelocityX(\n            -this.body.velocity.x\n        );\n    }\n}\nconst isNextGroundTileCollidable = (\n    gameObject,\n    dynamicLayer,\n    direction = FACING_RIGHT\n) => {\n    const { width } = gameObject.getBounds();\n    const { x, y } = gameObject;\n    const posX = direction === FACING_RIGHT ? x + width : x - 0.5;\n    const tile = dynamicLayer.getTileAtWorldXY(posX, y + 0.5);\n    return tile?.properties?.collideUp;\n};\n\nconst isNextTileCollidable = (\n    gameObject,\n    dynamicLayer,\n    direction = FACING_RIGHT\n) => {\n    const { width, height } = gameObject.getBounds();\n    const { x, y } = gameObject;\n    const posX = direction === FACING_RIGHT ? x + width : x - 0.5;\n    const tile = dynamicLayer.getTileAtWorldXY(posX, y - 0.5);\n    if (direction === FACING_RIGHT) {\n        return tile?.properties?.collideLeft;\n    }\n\n    return tile?.properties?.collideRight;\n};\n```\n\nAnd this is what it looks like in the game:\n\n![Enemy walking on the platform](../../uploads/blog/2020/10/enemy-walking-on-platform.gif)\n\nThat's all for today, don't forget to like my video and subscribe to my channel.\n"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "buurvrouw",
+  "speaker": { "en": "Buurvrouw", "pt-br": "Buurvrouw" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "flag": "quest.trade.started" }, { "flag": "sky.rain" }] }, "next": "rain" },
+        { "if": { "and": [{ "flag": "quest.trade.started" }, { "flag": "sky.night" }] }, "next": "night" },
+        { "if": { "flag": "quest.trade.done" }, "next": "over" },
+        { "if": { "flag": "quest.trade.started" }, "next": "well" },
+        { "if": { "flag": "sky.night" }, "next": "hello_night" }
+      ],
+      "else": "hello"
+    },
+    "hello_night": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "Goedenavond. You put your bike on the wrong side.", "pt-br": "Goedenavond. Você botou a bicicleta do lado errado." },
+      "next": "hello_2"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "Goedemorgen. You put your bike on the wrong side.", "pt-br": "Goedemorgen. Você botou a bicicleta do lado errado." },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "I take in the parcels for the whole street. It isn't a job, I'm just always home.",
+        "pt-br": "Eu recebo as encomendas da rua inteira. Não é trabalho, é que eu tô sempre em casa."
+      },
+      "next": "hello_3"
+    },
+    "hello_3": {
+      "type": "say",
+      "text": {
+        "en": "This one's for number 14, and there is no number 14. I've had it since 2019 and I've dusted it every week.",
+        "pt-br": "Essa aqui é do número 14, e não existe número 14. Tá comigo desde 2019, e eu tiro o pó toda semana."
+      },
+      "next": "q"
+    },
+    "q": {
+      "type": "choice",
+      "text": { "en": "You go everywhere. Give it to somebody who'd want it.", "pt-br": "Você anda por tudo que é canto. Dá pra alguém que queira." },
+      "options": [
+        { "text": { "en": "Take the parcel", "pt-br": "Levar a encomenda" }, "next": "yes" },
+        { "text": { "en": "My hands are full", "pt-br": "Tô com as mãos cheias" }, "next": "end" }
+      ]
+    },
+    "yes": { "type": "effect", "effects": [{ "type": "start_quest", "quest": "trade" }, { "type": "give_item", "item": "parcel" }], "next": "go" },
+    "go": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "Don't open it. Whoever gets it can decide. And don't come back empty-handed, people here will notice.",
+        "pt-br": "Não abre. Quem ganhar decide. E não volta de mão abanando, que o pessoal daqui repara."
+      },
+      "next": "end"
+    },
+    "well": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Still walking around with other people's things? Good. That's how you meet the neighbours.",
+        "pt-br": "Ainda andando com as coisas dos outros? Ótimo. É assim que se conhece a vizinhança."
+      },
+      "next": "well_2"
+    },
+    "well_2": {
+      "type": "say",
+      "text": { "en": "Look in your journal if you forget who wanted what. I do.", "pt-br": "Olha no diário se esquecer quem queria o quê. Eu olho." },
+      "next": "end"
+    },
+    "over": {
+      "type": "say",
+      "expression": "confused",
+      "text": { "en": "There's a duck in the pond. Nobody asked the municipality.", "pt-br": "Tem um pato no lago. Ninguém pediu pra prefeitura." },
+      "next": "over_2"
+    },
+    "over_2": { "type": "say", "expression": "love", "text": { "en": "Leave it. It looks nice.", "pt-br": "Deixa. Ficou bonito." }, "next": "end" },
+    "rain": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "It's water. You're not made of sugar.",
+        "pt-br": "É água. Você não é de açúcar."
+      },
+      "next": "usual"
+    },
+    "night": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Curtains open, light on. I've got nothing to hide, and from here I can see your whole kitchen.",
+        "pt-br": "Cortina aberta, luz acesa. Eu não tenho nada a esconder, e daqui dá pra ver a sua cozinha inteira."
+      },
+      "next": "usual"
+    },
+    "usual": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "quest.trade.done" }, "next": "over" }],
+      "else": "well"
+    },
+    "end": { "type": "end" }
+  }
+}

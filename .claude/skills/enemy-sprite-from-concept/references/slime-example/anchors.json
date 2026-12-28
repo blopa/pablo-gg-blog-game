@@ -1,0 +1,24 @@
+{
+  "background": { "rule": "green", "ratio": 1.2, "min": 50 },
+  "blank": [
+    [0, 0, 238, 19],
+    [0, 0, 44, 118]
+  ],
+  "anchors": [
+    ["#1e061c", "#181425", "outline and eyes"],
+    ["#0c56ac", "#124e89", "shade"],
+    ["#30559c", "#124e89", "shade (purple hurt tint)"],
+    ["#264665", "#124e89", "shade (death puddle)"],
+    ["#32749b", "#124e89", "shade (death puddle)"],
+    ["#1e98d6", "#0099db", "body"],
+    ["#1682ca", "#0099db", "body"],
+    ["#7b6c95", "#0099db", "body (purple hurt tint)"],
+    ["#aa5a6e", "#0099db", "body (red hurt tint)"],
+    ["#4ba4d2", "#0099db", "body (death puddle)"],
+    ["#7cccf4", "#2ce8f5", "highlight"],
+    ["#68bfdd", "#2ce8f5", "highlight"],
+    ["#c09db5", "#2ce8f5", "highlight (hurt tint)"],
+    ["#d6dadd", "#c0cbdc", "landing dust"],
+    ["#f5ec9d", "#fee761", "attack sparks"]
+  ]
+}

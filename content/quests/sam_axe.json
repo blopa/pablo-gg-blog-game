@@ -1,0 +1,11 @@
+{
+  "id": "sam_axe",
+  "title": { "en": "Two for the pile", "pt-br": "Dois pra pilha" },
+  "description": {
+    "en": "I've got an axe I was saving for a crafting game. It's yours if you bring two pages about games. I won't read them, I just like having them.",
+    "pt-br": "Eu tenho um machado que tava guardando pra um jogo de craft. É seu se você trouxer duas páginas de jogo. Não vou ler, só gosto de ter."
+  },
+  "giver": "sam",
+  "objectives": [{ "text": { "en": "Bring home two pages about games", "pt-br": "Trazer pra casa duas páginas de jogos" }, "done": { "pages": 2, "in": "games" } }],
+  "reward": [{ "type": "give_item", "item": "axe" }]
+}

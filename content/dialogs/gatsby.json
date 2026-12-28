@@ -1,0 +1,577 @@
+{
+  "id": "gatsby",
+  "speaker": { "en": "Gatsby", "pt-br": "Gatsby" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "story.gatsby" }, "next": "check" }], "else": "hello" },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "You're late. So's the cart.", "pt-br": "Você tá atrasado. A carroça também." },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "I packed it with my own hands. Every post, every comment, both languages. It left the old place at nine and it's a four minute walk.",
+        "pt-br": "Empacotei com as minhas mãos. Cada post, cada comentário, as duas línguas. Saiu da casa antiga às nove, e são quatro minutos a pé."
+      },
+      "next": "hello_3"
+    },
+    "hello_3": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "expression": "confused",
+      "text": { "en": "How do you lose a cart in four minutes?", "pt-br": "Como é que se perde uma carroça em quatro minutos?" },
+      "next": "hello_4"
+    },
+    "hello_4": {
+      "type": "say",
+      "text": {
+        "en": "The wind got the pages. And a page nobody's reading doesn't just lie there, it grows. There's a whole wood out there now that's about Metroid.",
+        "pt-br": "O vento levou as páginas. E página que ninguém tá lendo não fica quieta, ela cresce. Tem um bosque inteiro lá fora agora que é sobre Metroid."
+      },
+      "next": "hello_5"
+    },
+    "hello_5": {
+      "type": "say",
+      "text": {
+        "en": "Things move in, too. Goblins, mostly. They like a place with a good opening paragraph.",
+        "pt-br": "E entra bicho. Goblin, quase sempre. Eles gostam de um lugar com um bom primeiro parágrafo."
+      },
+      "next": "hello_6"
+    },
+    "hello_6": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "Take the paper whirl on the square. It lets you out where one of them landed. The page is at the far end. Read it, and it comes home.",
+        "pt-br": "Pega o redemoinho de papel da praça. Ele te larga onde uma delas caiu. A página fica lá no fundo. Você lê, e ela volta pra casa."
+      },
+      "next": "hello_7"
+    },
+    "hello_7": {
+      "type": "say",
+      "text": {
+        "en": "Bring me one. I've got two walls of empty shelves and I'm starting to take it personally.",
+        "pt-br": "Me traz uma. Eu tenho duas paredes de estante vazia e já tô levando pro lado pessoal."
+      },
+      "next": "met"
+    },
+    "met": {
+      "type": "effect",
+      "effects": [{ "type": "start_quest", "quest": "main_1_cart" }, { "type": "set_flag", "flag": "story.gatsby" }],
+      "next": "check"
+    },
+    "check": {
+      "type": "branch",
+      "cases": [
+        { "if": { "not": { "flag": "quest.main_1_cart.done" } }, "next": "act_1" },
+        { "if": { "not": { "flag": "quest.main_2_teeth.done" } }, "next": "act_2" },
+        { "if": { "not": { "flag": "quest.main_3_crawler.done" } }, "next": "act_3" },
+        { "if": { "not": { "flag": "quest.main_4_gap.done" } }, "next": "act_4" },
+        { "if": { "not": { "flag": "quest.main_5_paywall.done" } }, "next": "act_5" },
+        { "if": { "not": { "flag": "quest.main_6_cookies.done" } }, "next": "act_6" },
+        { "if": { "not": { "flag": "quest.main_7_popup.done" } }, "next": "act_7" },
+        { "if": { "not": { "flag": "quest.main_8_address.done" } }, "next": "act_8" },
+        { "if": { "not": { "flag": "quest.main_9_feed.done" } }, "next": "act_9" }
+      ],
+      "else": "after"
+    },
+    "act_1": { "type": "branch", "cases": [{ "if": { "pages": 1 }, "next": "turn_1" }], "else": "wait_1" },
+    "turn_1": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "That's one. Put it on the second shelf. No, leave it crooked, it was always crooked.",
+        "pt-br": "Essa é a primeira. Bota na segunda prateleira. Não, deixa torta, ela sempre foi torta."
+      },
+      "next": "turn_1_2"
+    },
+    "turn_1_2": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "Look at the corner, though. That isn't water. Something's been chewing on it.",
+        "pt-br": "Mas olha o canto. Isso não é água. Alguma coisa andou mastigando."
+      },
+      "next": "turn_1_3"
+    },
+    "turn_1_3": {
+      "type": "say",
+      "text": {
+        "en": "Get me to three. I can't compare one bite to nothing.",
+        "pt-br": "Me traz até completar três. Não dá pra comparar uma mordida com nada."
+      },
+      "next": "pay_1"
+    },
+    "pay_1": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_1_cart" },
+        { "type": "complete_quest", "quest": "main_1_cart" },
+        { "type": "start_quest", "quest": "main_2_teeth" }
+      ],
+      "next": "check"
+    },
+    "wait_1": {
+      "type": "say",
+      "text": {
+        "en": "One page. The whirl on the square, then all the way to the end of whatever's grown there.",
+        "pt-br": "Uma página. O redemoinho da praça, e depois até o fim do que tiver crescido lá."
+      },
+      "next": "menu"
+    },
+    "act_2": { "type": "branch", "cases": [{ "if": { "pages": 3 }, "next": "turn_2" }], "else": "wait_2" },
+    "turn_2": {
+      "type": "say",
+      "expression": "confused",
+      "text": {
+        "en": "Same teeth on all three. Small ones, thousands of them, and they go down the page from top to bottom and never skip a line.",
+        "pt-br": "Os mesmos dentes nas três. Pequenos, milhares, e descem a página de cima até embaixo sem pular uma linha."
+      },
+      "next": "turn_2_2"
+    },
+    "turn_2_2": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "That's a crawler. It reads everything, all night, and it doesn't even like it.",
+        "pt-br": "É um crawler. Lê tudo, a noite inteira, e nem gosta."
+      },
+      "next": "turn_2_3"
+    },
+    "turn_2_3": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "It sleeps in The Stack. East road, then the northeast corner. There were rocks in the way, so I had them moved. You owe somebody €4,50.",
+        "pt-br": "Ele dorme na Pilha. Estrada do leste, depois o canto nordeste. Tinha umas pedras na frente, mandei tirar. Você tá devendo €4,50 pra alguém."
+      },
+      "next": "pay_2"
+    },
+    "pay_2": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_2_teeth" },
+        { "type": "complete_quest", "quest": "main_2_teeth" },
+        { "type": "set_flag", "flag": "lair.stack" },
+        { "type": "start_quest", "quest": "main_3_crawler" }
+      ],
+      "next": "check"
+    },
+    "wait_2": {
+      "type": "say",
+      "text": { "en": "Three. Any three. I'm not picky, I'm an archive.", "pt-br": "Três. Quaisquer três. Eu não escolho, eu arquivo." },
+      "next": "menu"
+    },
+    "act_3": { "type": "branch", "cases": [{ "if": { "flag": "arena.lair_stack.boss" }, "next": "turn_3" }], "else": "wait_3" },
+    "turn_3": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "Did it say who it works for?", "pt-br": "Ele falou pra quem trabalha?" },
+      "next": "turn_3_2"
+    },
+    "turn_3_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "It said it was only for the index.", "pt-br": "Falou que era só pro índice." },
+      "next": "turn_3_3"
+    },
+    "turn_3_3": {
+      "type": "say",
+      "expression": "confused",
+      "text": {
+        "en": "They all say that. A crawler doesn't eat what it finds, it carries it to somebody.",
+        "pt-br": "Todos falam isso. Crawler não come o que acha, ele leva pra alguém."
+      },
+      "next": "turn_3_4"
+    },
+    "turn_3_4": {
+      "type": "say",
+      "text": {
+        "en": "Keep them coming. With eight on the shelf I can read what isn't there.",
+        "pt-br": "Continua trazendo. Com oito na estante eu consigo ler o que não tá lá."
+      },
+      "next": "pay_3"
+    },
+    "pay_3": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_3_crawler" },
+        { "type": "complete_quest", "quest": "main_3_crawler" },
+        { "type": "start_quest", "quest": "main_4_gap" }
+      ],
+      "next": "check"
+    },
+    "wait_3": {
+      "type": "say",
+      "text": {
+        "en": "The Crawler's in The Stack. East road, northeast corner, where the rocks used to be.",
+        "pt-br": "O Crawler tá na Pilha. Estrada do leste, canto nordeste, onde ficavam as pedras."
+      },
+      "next": "menu"
+    },
+    "act_4": { "type": "branch", "cases": [{ "if": { "pages": 8 }, "next": "turn_4" }], "else": "wait_4" },
+    "turn_4": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "I put the eight next to each other. The beginnings are fine. The endings are gone, all of them, and there's a stamp in the gap: CONTINUE READING.",
+        "pt-br": "Botei as oito lado a lado. O começo tá inteiro. O final sumiu, de todas, e tem um carimbo no buraco: CONTINUAR LENDO."
+      },
+      "next": "turn_4_2"
+    },
+    "turn_4_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "expression": "attack",
+      "text": { "en": "Somebody cut off the endings and is selling them.", "pt-br": "Alguém cortou os finais e tá vendendo." },
+      "next": "turn_4_3"
+    },
+    "turn_4_3": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "The Paywall. It stands in The Queue, on the west road, behind the members' door. I know the doorman, so you're a member. Don't get used to it.",
+        "pt-br": "O Paywall. Fica na Fila, na estrada do oeste, atrás da porta dos sócios. Conheço o porteiro, então agora você é sócio. Não se acostuma."
+      },
+      "next": "pay_4"
+    },
+    "pay_4": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_4_gap" },
+        { "type": "complete_quest", "quest": "main_4_gap" },
+        { "type": "set_flag", "flag": "lair.queue" },
+        { "type": "start_quest", "quest": "main_5_paywall" }
+      ],
+      "next": "check"
+    },
+    "wait_4": {
+      "type": "say",
+      "text": {
+        "en": "Eight. Every region has its own whirl, and its own board, and the boards pay.",
+        "pt-br": "Oito. Cada região tem o seu redemoinho e o seu quadro, e os quadros pagam."
+      },
+      "next": "menu"
+    },
+    "act_5": { "type": "branch", "cases": [{ "if": { "flag": "arena.lair_queue.boss" }, "next": "turn_5" }], "else": "wait_5" },
+    "turn_5": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "It only keeps 30%. It said the rest goes downstairs.", "pt-br": "Ele só fica com 30%. Falou que o resto vai lá pra baixo." },
+      "next": "turn_5_2"
+    },
+    "turn_5_2": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "Downstairs. It said downstairs?", "pt-br": "Lá pra baixo. Ele falou lá pra baixo?" },
+      "next": "turn_5_3"
+    },
+    "turn_5_3": {
+      "type": "say",
+      "text": {
+        "en": "There's a lot of downstairs around here. It could be any downstairs.",
+        "pt-br": "Tem muito lá pra baixo por aqui. Pode ser qualquer lá pra baixo."
+      },
+      "next": "turn_5_4"
+    },
+    "turn_5_4": {
+      "type": "say",
+      "text": { "en": "Get me to 14. And mind the step on your way out. It goes down.", "pt-br": "Chega em 14. E cuidado com o degrau na saída. Ele desce." },
+      "next": "pay_5"
+    },
+    "pay_5": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_5_paywall" },
+        { "type": "complete_quest", "quest": "main_5_paywall" },
+        { "type": "start_quest", "quest": "main_6_cookies" }
+      ],
+      "next": "check"
+    },
+    "wait_5": {
+      "type": "say",
+      "text": {
+        "en": "The Queue. West road, then the members' door, behind the one who's been first in line since 2012.",
+        "pt-br": "A Fila. Estrada do oeste, depois a porta dos sócios, atrás de quem é o primeiro da fila desde 2012."
+      },
+      "next": "menu"
+    },
+    "act_6": { "type": "branch", "cases": [{ "if": { "pages": 14 }, "next": "turn_6" }], "else": "wait_6" },
+    "turn_6": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "14. The last one came in and asked if I accept cookies. I said no. It asked again, bigger.",
+        "pt-br": "14. A última chegou e perguntou se eu aceito cookies. Falei que não. Ela perguntou de novo, maior."
+      },
+      "next": "turn_6_2"
+    },
+    "turn_6_2": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "There's a Pop-Up in The Shortcut, south of here. It lives behind a door with an X on it, and it moves the X.",
+        "pt-br": "Tem um Pop-Up no Atalho, ao sul daqui. Mora atrás de uma porta com um X, e fica mudando o X de lugar."
+      },
+      "next": "turn_6_3"
+    },
+    "turn_6_3": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "I got somebody to hold the X still. Go while they've got it.",
+        "pt-br": "Arrumei alguém pra segurar o X parado. Vai enquanto tão segurando."
+      },
+      "next": "pay_6"
+    },
+    "pay_6": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_6_cookies" },
+        { "type": "complete_quest", "quest": "main_6_cookies" },
+        { "type": "set_flag", "flag": "lair.shortcut" },
+        { "type": "start_quest", "quest": "main_7_popup" }
+      ],
+      "next": "check"
+    },
+    "wait_6": {
+      "type": "say",
+      "text": {
+        "en": "14 pages. Don't count them on the way, it makes the walk longer.",
+        "pt-br": "14 páginas. Não fica contando no caminho, que demora mais."
+      },
+      "next": "menu"
+    },
+    "act_7": { "type": "branch", "cases": [{ "if": { "flag": "arena.lair_shortcut.boss" }, "next": "turn_7" }], "else": "wait_7" },
+    "turn_7": {
+      "type": "say",
+      "expression": "confused",
+      "text": { "en": "That's three of them. And not one was the one doing the eating.", "pt-br": "Já são três. E nenhum era quem tava comendo." },
+      "next": "turn_7_2"
+    },
+    "turn_7_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "They all deliver to the same address. I saw the envelopes.", "pt-br": "Todos entregam no mesmo endereço. Eu vi os envelopes." },
+      "next": "turn_7_3"
+    },
+    "turn_7_3": { "type": "say", "expression": "stress", "text": { "en": "Did you read the address?", "pt-br": "Você leu o endereço?" }, "next": "turn_7_4" },
+    "turn_7_4": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "expression": "alerted",
+      "text": { "en": "It was your handwriting.", "pt-br": "Era a tua letra." },
+      "next": "turn_7_5"
+    },
+    "turn_7_5": {
+      "type": "say",
+      "text": { "en": "Get me to 20. Then sit down, and bring something to eat.", "pt-br": "Chega em 20. Aí você senta, e traz alguma coisa pra comer." },
+      "next": "pay_7"
+    },
+    "pay_7": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_7_popup" },
+        { "type": "complete_quest", "quest": "main_7_popup" },
+        { "type": "start_quest", "quest": "main_8_address" }
+      ],
+      "next": "check"
+    },
+    "wait_7": {
+      "type": "say",
+      "text": {
+        "en": "The Shortcut. South road, a door with an X, more or less in the middle. It's not a shortcut to anything.",
+        "pt-br": "O Atalho. Estrada do sul, uma porta com um X, mais ou menos no meio. Não é atalho pra nada."
+      },
+      "next": "menu"
+    },
+    "act_8": { "type": "branch", "cases": [{ "if": { "pages": 20 }, "next": "turn_8" }], "else": "wait_8" },
+    "turn_8": {
+      "type": "say",
+      "expression": "stress",
+      "text": { "en": "20. Ok. The address is here. It's the cellar.", "pt-br": "20. Ok. O endereço é aqui. É o porão." },
+      "next": "turn_8_2"
+    },
+    "turn_8_2": {
+      "type": "say",
+      "text": {
+        "en": "There's a feed down there. RSS. It's older than me. You'd write something, it'd carry it out to everybody who'd asked for it. That was the whole job.",
+        "pt-br": "Tem um feed lá embaixo. RSS. É mais velho que eu. Você escrevia alguma coisa, ele levava pra todo mundo que tinha pedido. O trabalho era só esse."
+      },
+      "next": "turn_8_3"
+    },
+    "turn_8_3": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "It had three subscribers. Two of them were you.", "pt-br": "Tinha três assinantes. Dois eram você." },
+      "next": "turn_8_4"
+    },
+    "turn_8_4": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "In 2013 the Reader closed, and nobody came to pick anything up any more. When I moved in I could hear it. I didn't turn it off. I put some boxes against the door.",
+        "pt-br": "Em 2013 o Reader fechou, e ninguém mais veio buscar nada. Quando eu me mudei pra cá dava pra ouvir. Eu não desliguei. Botei umas caixas na frente da porta."
+      },
+      "next": "turn_8_5"
+    },
+    "turn_8_5": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "So it got hungry, and it went and learned from the others. The boxes are gone now. I'd come with you, but I don't think it wants to see me.",
+        "pt-br": "Aí ele ficou com fome, e foi aprender com os outros. Já tirei as caixas. Eu ia com você, mas acho que ele não quer me ver."
+      },
+      "next": "pay_8"
+    },
+    "pay_8": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_8_address" },
+        { "type": "complete_quest", "quest": "main_8_address" },
+        { "type": "set_flag", "flag": "lair.feed" },
+        { "type": "start_quest", "quest": "main_9_feed" }
+      ],
+      "next": "check"
+    },
+    "wait_8": {
+      "type": "say",
+      "text": {
+        "en": "20. I know what I'm going to say, I just want it to be quiet when I say it.",
+        "pt-br": "20. Eu já sei o que vou falar, só quero que esteja quieto quando eu falar."
+      },
+      "next": "menu"
+    },
+    "act_9": {
+      "type": "branch",
+      "cases": [{ "if": { "and": [{ "flag": "arena.endless_scroll.boss" }, { "flag": "story.last_page" }] }, "next": "turn_9" }],
+      "else": "wait_9"
+    },
+    "turn_9": { "type": "say", "expression": "alerted", "text": { "en": "It's quiet down there.", "pt-br": "Tá quieto lá embaixo." }, "next": "turn_9_2" },
+    "turn_9_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "It's small again. It asked if there was a new one.", "pt-br": "Ele tá pequeno de novo. Perguntou se tinha post novo." },
+      "next": "turn_9_3"
+    },
+    "turn_9_3": { "type": "say", "expression": "chat", "text": { "en": "And what did you say?", "pt-br": "E você falou o quê?" }, "next": "turn_9_4" },
+    "turn_9_4": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "I've got an empty page here with today's date on it.", "pt-br": "Eu tenho uma página vazia aqui com a data de hoje." },
+      "next": "turn_9_5"
+    },
+    "turn_9_5": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "Then I'll go down twice a week, and you write. It's at the old address, blog/rss.xml. Somebody might still have it saved.",
+        "pt-br": "Então eu desço duas vezes por semana, e você escreve. Tá no endereço de sempre, blog/rss.xml. Alguém ainda deve ter salvo."
+      },
+      "next": "turn_9_6"
+    },
+    "turn_9_6": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Look, it's come up the stairs by itself. Don't pet it, it'll follow everybody.",
+        "pt-br": "Olha, subiu a escada sozinho. Não faz carinho, senão ele segue todo mundo."
+      },
+      "next": "pay_9"
+    },
+    "pay_9": {
+      "type": "effect",
+      "effects": [
+        { "type": "start_quest", "quest": "main_9_feed" },
+        { "type": "complete_quest", "quest": "main_9_feed" },
+        { "type": "set_flag", "flag": "story.fed" }
+      ],
+      "next": "menu"
+    },
+    "wait_9": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "The cellar's right behind me. Have a coffee before. Take two.",
+        "pt-br": "O porão é aqui atrás de mim. Toma um café antes. Leva dois."
+      },
+      "next": "menu"
+    },
+    "after": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "The rest are still out there. No hurry. The thing that was eating them is asleep on my foot.",
+        "pt-br": "O resto ainda tá por aí. Sem pressa. O bicho que comia elas tá dormindo em cima do meu pé."
+      },
+      "next": "menu"
+    },
+    "menu": {
+      "type": "choice",
+      "text": { "en": "Anything else?", "pt-br": "Mais alguma coisa?" },
+      "options": [
+        { "text": { "en": "How do I find the pages?", "pt-br": "Como eu acho as páginas?" }, "next": "how" },
+        { "text": { "en": "Which way is what?", "pt-br": "O que fica pra onde?" }, "next": "where" },
+        { "text": { "en": "What if I write a new one?", "pt-br": "E se eu escrever um novo?" }, "next": "new" },
+        { "text": { "en": "That's all", "pt-br": "Só isso" }, "next": "end" }
+      ]
+    },
+    "how": {
+      "type": "say",
+      "text": {
+        "en": "The big whirl in every region lists what landed around there. The small ones go straight to one, the newest that's still lost.",
+        "pt-br": "O redemoinho grande de cada região lista o que caiu por ali. Os pequenos vão direto pra uma, a mais nova que ainda tá perdida."
+      },
+      "next": "how_2"
+    },
+    "how_2": {
+      "type": "say",
+      "text": {
+        "en": "The boards and the people pay you for a page. It's the same page either way, but one way you get coins.",
+        "pt-br": "Os quadros e as pessoas te pagam por uma página. É a mesma página de qualquer jeito, mas de um jeito você ganha moeda."
+      },
+      "next": "how_3"
+    },
+    "how_3": {
+      "type": "say",
+      "text": {
+        "en": "Every five pages you can take one more hit. I read that somewhere in here.",
+        "pt-br": "A cada cinco páginas você aguenta mais uma pancada. Li isso em algum lugar aqui."
+      },
+      "next": "menu"
+    },
+    "where": {
+      "type": "say",
+      "text": {
+        "en": "North is The Backlog, that's games. East is The Stack, that's code. South is The Shortcut, for tips. West is The Queue, that's events.",
+        "pt-br": "Norte é o Backlog, que é jogo. Leste é a Pilha, que é código. Sul é o Atalho, que é dica. Oeste é a Fila, que é evento."
+      },
+      "next": "where_2"
+    },
+    "where_2": {
+      "type": "say",
+      "text": {
+        "en": "Behind those: the Joke Cemetery up northwest, Sealed Bay down southwest, and The Drawer in the southeast. Don't open The Drawer.",
+        "pt-br": "Atrás dessas: o Cemitério de Piadas no noroeste, a Baía Lacrada no sudoeste, e a Gaveta no sudeste. Não abre a Gaveta."
+      },
+      "next": "menu"
+    },
+    "new": {
+      "type": "say",
+      "text": {
+        "en": "Then it lands somewhere too. New post, new place, new thing living in it. Cron will be shouting about it before you've closed the editor.",
+        "pt-br": "Aí ele cai em algum lugar também. Post novo, lugar novo, bicho novo morando nele. Cron já vai tá gritando antes de você fechar o editor."
+      },
+      "next": "new_2"
+    },
+    "new_2": {
+      "type": "say",
+      "text": { "en": "I didn't design it. I just do the shelves.", "pt-br": "Não fui eu que projetei. Eu só cuido das estantes." },
+      "next": "menu"
+    },
+    "end": { "type": "end" }
+  }
+}

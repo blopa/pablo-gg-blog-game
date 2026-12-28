@@ -1,0 +1,111 @@
+{
+  "id": "digger",
+  "speaker": { "en": "Gravedigger", "pt-br": "Coveiro" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "lanyard" }, { "not": { "flag": "trade.digger" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.digger" } }, "next": "hello" },
+        { "if": { "flag": "sky.rain" }, "next": "rain" },
+        { "if": { "flag": "sky.night" }, "next": "night" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "Another one. What did it die of?", "pt-br": "Mais uma. Morreu de quê?" },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "I'm looking for posts.", "pt-br": "Eu tô procurando uns posts." },
+      "next": "hello_3"
+    },
+    "hello_3": {
+      "type": "say",
+      "text": {
+        "en": "Same thing. Some of these get up again if somebody reads them. It ruins the paperwork.",
+        "pt-br": "Dá na mesma. Algumas levantam de novo se alguém ler. Acaba com a minha papelada."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.digger" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "I don't bury the bad ones. The bad ones never die, they get forwarded.",
+        "pt-br": "As ruins eu não enterro. As ruins não morrem, são encaminhadas."
+      },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": { "en": "Quiet week. Somebody's reading them again.", "pt-br": "Semana parada. Alguém voltou a ler." },
+      "next": "end"
+    },
+    "swap": {
+      "type": "request_item",
+      "expression": "alerted",
+      "text": { "en": "You've got something dead in that bag. Let me see it.", "pt-br": "Tem coisa morta nessa mochila. Deixa eu ver." },
+      "item": "lanyard",
+      "onRight": "swap_do",
+      "onWrong": "swap_wrong",
+      "onCancel": "end"
+    },
+    "swap_wrong": {
+      "type": "say",
+      "text": { "en": "That one's still breathing. I only take things that are over.", "pt-br": "Essa ainda tá respirando. Eu só pego o que já acabou." },
+      "next": "end"
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "give_item", "item": "rubber_chicken" }, { "type": "set_flag", "flag": "trade.digger" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "working",
+      "text": { "en": "I'll put it next to the forum. They knew each other.", "pt-br": "Vou botar do lado do fórum. Eles se conheciam." },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "This was buried with a clown. The joke's gone, but the chicken is in perfect condition.",
+        "pt-br": "Isso foi enterrado com um palhaço. A piada já foi, mas a galinha tá em perfeito estado."
+      },
+      "next": "end"
+    },
+    "rain": {
+      "type": "say",
+      "expression": "working",
+      "text": {
+        "en": "Good. The ground's soft, I'm already two jokes ahead.",
+        "pt-br": "Ótimo. A terra fica macia, já adiantei duas piadas."
+      },
+      "next": "usual"
+    },
+    "night": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "People get scared here at night. They read the same jokes by day and nothing happened.",
+        "pt-br": "De noite o pessoal tem medo daqui. De dia leram as mesmas piadas e não aconteceu nada."
+      },
+      "next": "usual"
+    },
+    "usual": {
+      "type": "branch",
+      "cases": [{ "if": { "flag": "story.fed" }, "next": "fed" }],
+      "else": "more"
+    },
+    "end": { "type": "end" }
+  }
+}

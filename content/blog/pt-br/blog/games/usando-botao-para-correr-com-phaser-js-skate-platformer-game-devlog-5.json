@@ -1,0 +1,29 @@
+{
+  "url": "/pt-br/blog/games/usando-botao-para-correr-com-phaser-js-skate-platformer-game-devlog-5/",
+  "api": "/pt-br/blog/games/usando-botao-para-correr-com-phaser-js-skate-platformer-game-devlog-5.json",
+  "title": "Usando botão para correr com Phaser JS - Skate Platformer Game Devlog #05",
+  "subtitle": "Skate e código: Movimentação do herói explicada.",
+  "date": "2020-09-26",
+  "category": "games",
+  "tags": [
+    "programação",
+    "jogos",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled"
+  ],
+  "readingTime": 1,
+  "excerpt": "Fala pessoal, no Game Devlog dessa semana vou mostrar como eu fiz para implementar a movimentação do hero em cima do skate, que é ativada quando você aperta o b…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/games/using-a-button-to-run-with-phaser-js-skate-platformer-game-devlog-5/",
+    "api": "/en/blog/games/using-a-button-to-run-with-phaser-js-skate-platformer-game-devlog-5.json"
+  },
+  "content": "Fala pessoal, no Game Devlog dessa semana vou mostrar como eu fiz para implementar a movimentação do hero em cima do skate, que é ativada quando você aperta o botão direcional duas vezes rapidamente, uma ótima idéia dada pelo Ítalo!\n\n`youtube: https://www.youtube.com/watch?v=irbx0e1zDVM`\n\nE abaixo o código que cuida da lógica do estado de corrida do hero.\n\n```javascript\n// Handle hero running\nif (!isJumping) {\n    if (this.runTimer <= 0) {\n        if (pressedRight || pressedLeft) {\n            this.pressedRunRight = pressedRight;\n            this.pressedRunLeft = pressedLeft;\n            this.runTimer = 1;\n        }\n    } else if (this.runTimer <= 10) {\n        if (this.pressedRunRight && isRightDown && pressedRight) {\n            this.setHeroState(RUNNING_RIGHT_START);\n            this.scene.time.delayedCall(\n                this.startRunDuration,\n                () => {\n                    this.setHeroState(RUNNING_RIGHT);\n                }\n            );\n        } else if (this.pressedRunLeft && isLeftDown && pressedLeft) {\n            this.setHeroState(RUNNING_LEFT_START);\n            this.scene.time.delayedCall(\n                this.startRunDuration,\n                () => {\n                    this.setHeroState(RUNNING_LEFT);\n                }\n            );\n        }\n    } else {\n        this.runTimer = 0;\n        this.pressedRunRight = false;\n        this.pressedRunLeft = false;\n    }\n\n    if (this.runTimer > 0) {\n        this.runTimer += 1;\n    }\n}\n\nconst isRunning = this.isHeroRunning();\n```\n"
+}

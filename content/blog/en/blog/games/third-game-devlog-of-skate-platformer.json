@@ -1,0 +1,29 @@
+{
+  "url": "/en/blog/games/third-game-devlog-of-skate-platformer/",
+  "api": "/en/blog/games/third-game-devlog-of-skate-platformer.json",
+  "title": "Creating precise custom colliders for Arcade Physics on Phaser JS - Skate Platformer Game Devlog #03",
+  "subtitle": "Skate platformer: Hero animation and custom collision helper.",
+  "date": "2020-09-17",
+  "category": "games",
+  "tags": [
+    "coding",
+    "games",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "game devlog",
+    "gamedev",
+    "skate platformer",
+    "super ollie vs pebble corp",
+    "webpack",
+    "tiled"
+  ],
+  "readingTime": 1,
+  "excerpt": "Hey guys, another game devlog of skate platformer, this time I added the hero's movement animation and created a helper function to create custom collisions str…",
+  "translation": {
+    "locale": "pt-br",
+    "url": "/pt-br/blog/games/terceiro-game-devlog-do-skate-platformer/",
+    "api": "/pt-br/blog/games/terceiro-game-devlog-do-skate-platformer.json"
+  },
+  "content": "Hey guys, another game devlog of skate platformer, this time I added the hero's movement animation and created a helper function to create custom collisions straight from Tiled.\n\n`youtube: https://www.youtube.com/watch?v=J-0qjYATwiQ`\n\nThe most interesting part of this week's changes is the helper function to create the collisions, as in the video you couldn't see the full function properly since it's quite big, I'll make it available for you to see it below.\n\n```javascript\nconst getTilesetCustomColliders = (scene, tilesetLayer) => {\n    const customColliders = [];\n    tilesetLayer.tilemap.layer.data.forEach((tiles) => {\n        tiles.forEach((tile) => {\n            const { index } = tile;\n            const tilesetCustomColliders = tilesetLayer.tileset[0].tileData[index - 1];\n            // check if we have a tileset on that position\n            // and if it has custom colliders\n            if (index !== -1 && tilesetCustomColliders) {\n                const { objectgroup } = tilesetCustomColliders;\n                const { objects } = objectgroup;\n                objects.forEach((objectData) => {\n                    const { height, width, x, y } = objectData;\n                    const properties = tilesetLayer.tileset[0].tileProperties[index - 1];\n                    const {\n                        collidesLeft,\n                        collidesRight,\n                        collidesUp,\n                        collidesDown,\n                    } = properties;\n\n                    // if the custom collider is the same size as the tile\n                    // then we enable the normal tile collider from Phaser\n                    if (height === TILESET_HEIGHT && width === TILESET_WIDTH) {\n                        tile.setCollision(collidesLeft, collidesRight, collidesUp, collidesDown);\n                        return;\n                    }\n\n                    const customCollider = new GameObjects.Rectangle(\n                        scene,\n                        (tile.x * TILESET_WIDTH) + x,\n                        (tile.y * TILESET_HEIGHT) + y,\n                        width,\n                        height\n                    ).setOrigin(0, 0);\n\n                    if (IS_DEV) {\n                        customCollider.setFillStyle(0x741B47);\n                    }\n\n                    scene.physics.add.existing(customCollider);\n                    customCollider.body.setAllowGravity(false);\n                    customCollider.body.setImmovable(true);\n                    if (properties) {\n                        customCollider.body.checkCollision = {\n                            ...customCollider.body.checkCollision,\n                            left: collidesLeft,\n                            right: collidesRight,\n                            up: collidesUp,\n                            down: collidesDown,\n                        };\n                    }\n\n                    customColliders.push(customCollider);\n                });\n            }\n        });\n    });\n\n    return new GameGroup({\n        scene,\n        children: customColliders,\n        name: tilesetLayer.tileset[0].name,\n    });\n};\n```\n\nThe `GameGroup` class is a class that creates a Phaser Game Group with some custom properties that I need.\n"
+}

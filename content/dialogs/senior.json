@@ -1,0 +1,78 @@
+{
+  "id": "senior",
+  "speaker": { "en": "Senior", "pt-br": "Senior" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "lunch_box" }, { "not": { "flag": "trade.senior" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.senior" } }, "next": "hello" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "Careful. That beam's holding up the login page, and I don't know which one.",
+        "pt-br": "Cuidado. Essa viga segura a página de login, e eu não sei qual delas."
+      },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "I've been down here since PHP 5. They hire people to replace me and the people leave.",
+        "pt-br": "Tô aqui embaixo desde o PHP 5. Contratam gente pra me substituir e a gente que vai embora é a contratada."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.senior" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "working",
+      "text": { "en": "It isn't legacy. It's load-bearing.", "pt-br": "Não é legado. É estrutural." },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "Somebody gave the feed a scraper's job back. Same pipes, no teeth. I'd have approved that.",
+        "pt-br": "Devolveram o emprego do feed. O mesmo cano, sem os dentes. Isso eu aprovava."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "Is that rice and beans? I haven't had lunch since the refactor.", "pt-br": "Isso é arroz com feijão? Eu não almoço desde o refactor." },
+      "options": [
+        { "text": { "en": "Give the lunch box", "pt-br": "Dar a marmita" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "lunch_box" }, { "type": "give_item", "item": "rubber_duck" }, { "type": "set_flag", "flag": "trade.senior" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": { "en": "Tell Dona Cida the box is coming back. I know the rules.", "pt-br": "Fala pra Dona Cida que o pote vai voltar. Eu conheço as regras." },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "text": {
+        "en": "Take my duck. I explained a bug to it for 11 years and yesterday it looked bored.",
+        "pt-br": "Leva o meu pato. Expliquei bug pra ele por 11 anos e ontem ele fez cara de tédio."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

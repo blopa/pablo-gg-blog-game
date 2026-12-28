@@ -1,0 +1,22 @@
+{
+  "id": "paywall_out",
+  "speaker": { "en": "The Paywall", "pt-br": "O Paywall" },
+  "start": "a",
+  "nodes": {
+    "a": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "Cancel any time, I said. Nobody ever asked me where the button is.",
+        "pt-br": "Cancele quando quiser, eu falei. Ninguém nunca me perguntou onde fica o botão."
+      },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "text": { "en": "I only keep 30%. The rest goes downstairs.", "pt-br": "Eu só fico com 30%. O resto vai lá pra baixo." },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

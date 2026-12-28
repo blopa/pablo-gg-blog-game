@@ -1,0 +1,23 @@
+import path from "node:path";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: { "@": path.resolve(import.meta.dirname) },
+  },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./tests/setup.ts"],
+    include: ["tests/**/*.test.{ts,tsx}"],
+    restoreMocks: true,
+    // Some build a whole game on disk, or start a script.
+    testTimeout: 30000,
+    coverage: {
+      provider: "v8",
+      include: ["lib/**", "components/**", "app/**", "scripts/**"],
+    },
+  },
+});

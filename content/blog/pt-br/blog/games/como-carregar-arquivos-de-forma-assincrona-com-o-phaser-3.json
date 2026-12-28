@@ -1,0 +1,26 @@
+{
+  "url": "/pt-br/blog/games/como-carregar-arquivos-de-forma-assincrona-com-o-phaser-3/",
+  "api": "/pt-br/blog/games/como-carregar-arquivos-de-forma-assincrona-com-o-phaser-3.json",
+  "title": "Como carregar arquivos de forma assíncrona com o Phaser 3",
+  "subtitle": "Carregamento assíncrono de assets no Phaser 3.",
+  "date": "2021-11-18",
+  "category": "games",
+  "tags": [
+    "programação",
+    "jogos",
+    "javascript",
+    "phaser",
+    "phaser 3",
+    "assincrono",
+    "rexrainbow",
+    "phaser loader"
+  ],
+  "readingTime": 1,
+  "excerpt": "No Phaser 3, é possível pré-carregar os assets do jogo na função preload, para eles estarem prontos para uso quando a função create iniciar. Mas e se você preci…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/games/how-to-load-assets-asynchronously-with-phaser-3/",
+    "api": "/en/blog/games/how-to-load-assets-asynchronously-with-phaser-3.json"
+  },
+  "content": "No Phaser 3, é possível pré-carregar os assets do jogo na função `preload`, para eles estarem prontos para uso quando a função `create` iniciar. Mas e se você precisar esperar por um request de uma API antes de carregar um asset?\n\nInfelizmente, não é possível fazer com que a função `preload` seja `async` para forçá-la a esperar por funções assincronias, mas existem maneiras de contornar isso.\n\n## Usando o Rex Await Loader Plugin\n[rexrainbow](https://github.com/rexrainbow) é um grande desenvolvedor que traz muito para a comunidade Phaser, como um site [cheio de exemplos de Phaser](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/) e um monte de ótimos [plugins para o Phaser](https://github.com/rexrainbow/phaser4-rex-plugins).\n\nO [Rex Await Loader Plugin](https://rexrainbow.github.io/phaser3-rex-notes/docs/site/awaitloader/) pode ser carregado no contexto global do jogo, basta adiciona-lo no atributo `plugins` na configuração do Phaser.\n\n```javascript\nimport AwaitLoaderPlugin from 'phaser3-rex-plugins/plugins/awaitloader-plugin.js';\n\nconst game = new Phaser.Game({\n    ...config,\n    plugins: {\n        global: [\n            {\n                key: 'rexAwaitLoader',\n                plugin: AwaitLoaderPlugin,\n                start: true,\n            },\n        ],\n    },\n});\n```\n\nEntão na função `preload` da game scene:\n\n```javascript\npreload() {\n    this.load.image('image', 'path/to/image.png');\n    this.load.rexAwait((successCallback, failureCallback) => {\n        fetch('localhost', {\n            method: 'GET'\n        }).then(() => {\n            // do stuff then call the success callback\n            successCallback();\n        });\n    });\n    this.load.image('image2', 'path/to/image2.png');\n}\n```\n\n## Usando o Phaser Loader\nPara evitar o carregamento de plugins externos, também existe a opção de usar o Phaser Loader nativo, conforme [descrito pelo usuário yannick](https://phaser.discourse.group/t/loading-audio/1306/4) no [Discourse do Phaser](https://phaser.discourse.group).\n\n```javascript\npreload() {\n    const asyncLoader = (loaderPlugin) => new Promise((resolve, reject) => {\n        loaderPlugin.on('filecomplete', resolve).on('loaderror', reject);\n        loaderPlugin.start();\n    });\n\n    const doStuff = async () => {\n        await asyncLoader(this.load.image('image2', 'path/to/image2.png'));\n    };\n\n    this.load.image('image', 'path/to/image.png');\n    doStuff();\n    this.load.image('image3', 'path/to/image3.png');\n}\n```\n\nE é isso, caso esse post tenha sido de alguma forma útil para você, não esqueça de deixar um comentário.\n"
+}

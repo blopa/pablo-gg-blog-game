@@ -1,0 +1,24 @@
+{
+  "url": "/pt-br/blog/coding/usando-o-github-actions-para-fazer-o-deploy-do-meu-blog-em-dois-dominios-diferentes/",
+  "api": "/pt-br/blog/coding/usando-o-github-actions-para-fazer-o-deploy-do-meu-blog-em-dois-dominios-diferentes.json",
+  "title": "Usando o GitHub Actions para fazer o deploy do meu blog em domínios diferentes",
+  "subtitle": "Blog em dois lugares: GitHub Pages e mais!",
+  "date": "2021-05-15",
+  "category": "coding",
+  "tags": [
+    "github actions",
+    "gatsby",
+    "javascript",
+    "deploy",
+    "reactjs",
+    "automação"
+  ],
+  "readingTime": 1,
+  "excerpt": "Hoje eu decidi fazer o deploy do meu blog no meu endereço do GitHub Pages, blopa.github.io, além do meu deploy normal no pablo.gg, mas como fazer isso? Primeiro…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/coding/using-github-actions-to-deploy-my-blog-into-different-domains/",
+    "api": "/en/blog/coding/using-github-actions-to-deploy-my-blog-into-different-domains.json"
+  },
+  "content": "Hoje eu decidi fazer o deploy do meu blog no meu endereço do GitHub Pages, [blopa.github.io](https://blopa.github.io/), além do meu deploy normal no [pablo.gg](https://pablo.gg/), mas como fazer isso?\n\nPrimeiro eu criei um repositório chamado `username.github.io`, onde `username` é o seu nome de usuário GitHub:\n\n![Imagem do site do GitHub Pages](../../uploads/blog/2021/05/username-github-io.jpg)\n\nAgora, no repositório onde estão os meus arquivos fonte, eu preciso adicionar um novo arquivo do GitHub Actions, vamos chamá-lo de `deploy-to-github.io.yml`:\n\n```yaml\nname: deploy-to-github.io.yml\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v2.3.4\n        with:\n          persist-credentials: false\n\n      - name: Install and Build 🚧\n        run: |\n          npm cache clean --force\n          npm install\n          npm run clean\n          npm run build\n          rm -rf CNAME\n\n      - name: Deploy 🚀\n        uses: JamesIves/github-pages-deploy-action@4.1.3\n        with:\n          token: ${{ secrets.ACCESS_TOKEN }}\n          repository-name: blopa/blopa.github.io\n          branch: gh-pages\n          folder: public\n          clean: true\n          single-commit: true\n```\n\nIsso irá buildar e fazer o deploy do meu código em outro repositório do GitHub chamado `blopa/pablo.gg`. Para que isso funcione, eu preciso [criar um token de acesso pessoal](https://docs.github.com/pt/github/authenticating-to-github/creating-a-personal-access-token) e então [adicioná-lo nos secrets do repositório](https://docs.github.com/pt/actions/reference/encrypted-secrets) com o nome `ACCESS_TOKEN`.\n\nComo eu também faço o deploy normal do meu blog em outro repositório, este é meu arquivo do GitHub Actions para isso:\n\n```yaml\nname: deploy-to-gg.yml\non:\n  workflow_dispatch:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v2.3.4\n        with:\n          persist-credentials: false\n\n      - name: Install and Build 🚧\n        run: |\n          npm cache clean --force\n          npm install\n          npm run clean\n          npm run build\n\n      - name: Deploy 🚀\n        uses: JamesIves/github-pages-deploy-action@4.1.3\n        with:\n          token: ${{ secrets.ACCESS_TOKEN }}\n          repository-name: blopa/pablo.gg\n          branch: gh-pages\n          folder: public\n          clean: true\n          single-commit: true\n```\n\nPronto! Agora, sempre que eu atualizar o branch `main` no meu repositório, ele fará o deploy do meu blog nos meus repositórios [github.com/blopa/pablo.gg](https://github.com/blopa/pablo.gg) e [github.com/blopa/blopa.github.io](https://github.com/blopa/blopa.github.io) no branch `gh-pages`.\n"
+}

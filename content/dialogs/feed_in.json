@@ -1,0 +1,46 @@
+{
+  "id": "feed_in",
+  "speaker": { "en": "The Feed", "pt-br": "O Feed" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "seen.feed" }, "next": "again" }], "else": "a" },
+    "again": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "You came back down. People don't come back down.", "pt-br": "Você desceu de novo. Ninguém desce de novo." },
+      "next": "end"
+    },
+    "a": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "You're back. Did you bring a new one?", "pt-br": "Você voltou. Trouxe um novo?" },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "text": {
+        "en": "You wrote them and I carried them out. To three people. I was good at it.",
+        "pt-br": "Você escrevia e eu levava. Pra três pessoas. Eu era bom nisso."
+      },
+      "next": "a_3"
+    },
+    "a_3": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "Then nobody came down. So I went up at night and ate what I found, and I cut it up small to make it last.",
+        "pt-br": "Depois ninguém mais desceu. Aí eu subia de noite e comia o que achava, e cortava bem miudinho pra durar."
+      },
+      "next": "a_4"
+    },
+    "a_4": {
+      "type": "say",
+      "expression": "attack",
+      "text": { "en": "RECOMMENDED FOR YOU:", "pt-br": "RECOMENDADO PRA VOCÊ:" },
+      "code": true,
+      "next": "seen"
+    },
+    "seen": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "seen.feed" }], "next": "end" },
+    "end": { "type": "end" }
+  }
+}

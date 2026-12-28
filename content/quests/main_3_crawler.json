@@ -1,0 +1,16 @@
+{
+  "id": "main_3_crawler",
+  "story": true,
+  "title": { "en": "40,000 requests a night", "pt-br": "40.000 requests por noite" },
+  "description": {
+    "en": "The bites are a crawler's. It reads everything, all night, and carries it off to somebody. It sleeps in The Stack, in the northeast corner.",
+    "pt-br": "As mordidas são de um crawler. Ele lê tudo, a noite inteira, e leva pra alguém. Dorme na Pilha, no canto nordeste."
+  },
+  "objectives": [
+    {
+      "text": { "en": "Get the Crawler out of its hole in The Stack", "pt-br": "Tirar o Crawler do buraco dele na Pilha" },
+      "done": { "flag": "arena.lair_stack.boss" }
+    }
+  ],
+  "reward": [{ "type": "give_item", "item": "coin", "count": 25 }]
+}

@@ -1,0 +1,15 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "margin": 0,
+ "spacing": 0,
+ "name": "forest",
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 720,
+ "columns": 20,
+ "image": "../../assets/tilesets/spr_tileset_sunnysideworld_forest_32px.png",
+ "imagewidth": 320,
+ "imageheight": 576
+}

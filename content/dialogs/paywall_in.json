@@ -1,0 +1,31 @@
+{
+  "id": "paywall_in",
+  "speaker": { "en": "The Paywall", "pt-br": "O Paywall" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "seen.paywall" }, "next": "again" }], "else": "a" },
+    "again": {
+      "type": "say",
+      "expression": "chat",
+      "text": {
+        "en": "Welcome back! Your free trial has started again, so has your bill.",
+        "pt-br": "Bem-vindo de volta! Seu teste grátis recomeçou, e a sua fatura também."
+      },
+      "next": "end"
+    },
+    "a": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "You've read three of your three free articles this month.", "pt-br": "Você já leu três dos seus três artigos grátis deste mês." },
+      "next": "a_2"
+    },
+    "a_2": {
+      "type": "say",
+      "expression": "attack",
+      "text": { "en": "To keep hitting me, choose a plan.", "pt-br": "Pra continuar me batendo, escolha um plano." },
+      "next": "seen"
+    },
+    "seen": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "seen.paywall" }], "next": "end" },
+    "end": { "type": "end" }
+  }
+}

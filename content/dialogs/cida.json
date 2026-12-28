@@ -1,0 +1,79 @@
+{
+  "id": "cida",
+  "speaker": { "en": "Dona Cida", "pt-br": "Dona Cida" },
+  "start": "start",
+  "nodes": {
+    "start": {
+      "type": "branch",
+      "cases": [
+        { "if": { "and": [{ "item": "rubber_chicken" }, { "not": { "flag": "trade.cida" } }] }, "next": "swap" },
+        { "if": { "not": { "flag": "spoke.cida" } }, "next": "hello" },
+        { "if": { "flag": "story.fed" }, "next": "fed" }
+      ],
+      "else": "more"
+    },
+    "hello": {
+      "type": "say",
+      "expression": "chat",
+      "text": { "en": "You walked? There's a bus, meu filho. It stops right here.", "pt-br": "Você veio a pé? Tem ônibus, meu filho. Para aqui na porta." },
+      "next": "hello_2"
+    },
+    "hello_2": {
+      "type": "say",
+      "text": {
+        "en": "People come to me for the quick way. I tell them, there's no quick way, there's the way, and there's doing it twice.",
+        "pt-br": "O pessoal vem aqui atrás do jeito rápido. Eu falo, não tem jeito rápido, tem o jeito, e tem fazer duas vezes."
+      },
+      "next": "said"
+    },
+    "said": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "spoke.cida" }], "next": "end" },
+    "more": {
+      "type": "say",
+      "expression": "stress",
+      "text": {
+        "en": "My hen's sad. She's been alone since the other one went to live on a bigger farm. That's what I told her.",
+        "pt-br": "Minha galinha tá triste. Tá sozinha desde que a outra foi morar numa fazenda maior. Foi o que eu falei pra ela."
+      },
+      "next": "end"
+    },
+    "fed": {
+      "type": "say",
+      "expression": "love",
+      "text": {
+        "en": "That little purple one came by. I gave it cornmeal. It read me the whole packet.",
+        "pt-br": "Aquele roxinho passou aqui. Dei fubá pra ele. Ele leu o pacote inteiro pra mim."
+      },
+      "next": "end"
+    },
+    "swap": {
+      "type": "choice",
+      "expression": "alerted",
+      "text": { "en": "What a pretty hen. Is she yours?", "pt-br": "Que galinha bonita. É sua?" },
+      "options": [
+        { "text": { "en": "Give the rubber chicken", "pt-br": "Dar a galinha de borracha" }, "next": "swap_do" },
+        { "text": { "en": "Not yet", "pt-br": "Ainda não" }, "next": "end" }
+      ]
+    },
+    "swap_do": {
+      "type": "effect",
+      "effects": [{ "type": "take_item", "item": "rubber_chicken" }, { "type": "give_item", "item": "lunch_box" }, { "type": "set_flag", "flag": "trade.cida" }],
+      "next": "swapped"
+    },
+    "swapped": {
+      "type": "say",
+      "expression": "love",
+      "text": { "en": "She doesn't eat, she doesn't complain. My hen loves her already.", "pt-br": "Não come, não reclama. A minha já adorou." },
+      "next": "swapped_2"
+    },
+    "swapped_2": {
+      "type": "say",
+      "expression": "alerted",
+      "text": {
+        "en": "Take this, it's rice and beans. The box comes back washed. The BOX comes BACK.",
+        "pt-br": "Leva isso, é arroz com feijão. O pote volta lavado. O POTE VOLTA."
+      },
+      "next": "end"
+    },
+    "end": { "type": "end" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "url": "/pt-br/blog/coding/como-criar-um-link-para-download-de-um-json-apenas-com-html/",
+  "api": "/pt-br/blog/coding/como-criar-um-link-para-download-de-um-json-apenas-com-html.json",
+  "title": "Como criar um link para download de um JSON apenas com HTML",
+  "subtitle": "JSON para download sem JavaScript, dentro de um PDF.",
+  "date": "2021-05-09",
+  "category": "coding",
+  "tags": [
+    "json",
+    "html",
+    "download",
+    "base64",
+    "resume builder"
+  ],
+  "readingTime": 2,
+  "excerpt": "Essa semana eu estava trabalhando no meu projeto Resume Builder e eu queria poder criar um botão que fizesse o download de um JSON sem usar JavaScript. A única…",
+  "translation": {
+    "locale": "en",
+    "url": "/en/blog/coding/how-to-create-a-json-download-link-using-html-only/",
+    "api": "/en/blog/coding/how-to-create-a-json-download-link-using-html-only.json"
+  },
+  "content": "Essa semana eu estava trabalhando no meu projeto [Resume Builder](https://github.com/blopa/Resume-Builder) e eu queria poder criar um botão que fizesse o download de um JSON sem usar JavaScript.\n\nA única maneira que eu sabia fazer isso era usando `URL.createObjectURL` em um arquivo `blob`, mas isso não funcionaria para mim, porque este link estaria dentro de um arquivo PDF.\n\nEntão eu fiz a primeira coisa que qualquer millennial faria, pesquisei no Stack Overflow, mas não consegui encontrar nada... como isso é possível? Bom, de qualquer maneira, depois de algumas tentativas, consegui fazer o que eu queria usando Base 64.\n\nDigamos que eu queira criar um botão de download que baixará JSON `{foo: 'bar'}`, primeiro precisamos convertê-lo para uma string em Base 64, podemos fazer isso com a função `btoa` do JavaScript:\n\n```javascript\nconst json = { foo: 'bar' };\nconst jsonString = JSON.stringify(json);\nconst base64Json = btoa(jsonString); // eyJmb28iOiJiYXIifQ==\n```\n\nOk, agora que sei qual é o valor Base 64 para o objeto `{foo: 'bar'}`, posso criar um elemento `anchor` da seguinte maneira:\n\n```html\n<a href=\"data:application/json;base64,eyJmb28iOiJiYXIifQ==\" download=\"object.json\">download</a>\n```\n\nE isso é tudo. No meu caso, eu só precisava que o código fosse servido como HTML e, como estou usando Gatsby, o código real que eu fiz foi um elemento React que será pre-renderizado usando SSR para o meu arquivo PDF:\n\n```javascript\nconst DownloadJsonLink = ({\n    children,\n    json = {},\n    name = 'object.json',\n}) => {\n    const href = useMemo(\n        () => {\n            if (typeof window !== 'undefined') {\n                const base64Data = btoa(unescape(encodeURIComponent(JSON.stringify(json))));\n                return `data:application/json;base64,${base64Data}`;\n            }\n\n            return '#';\n        },\n        [json]\n    );\n\n    return (\n        <a\n            href={href}\n            download={name}\n            target=\"_blank\"\n        >\n            {children}\n        </a>\n    );\n};\n\nexport default DownloadJsonLink;\n```\n\nEu sabia que era possível fazer isso para baixar uma imagem, mas nunca tinha tentado para outros tipos de arquivos.\n\nIncrível ainda aprender coisas de HTML mesmo depois de muitos anos de experiência e espero que mais alguém aprenda algo novo com esse post, até a próxima pessoal.\n"
+}

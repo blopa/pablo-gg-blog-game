@@ -1,0 +1,13 @@
+{
+  "url": "/en/blog/coding/weird-date/",
+  "api": "/en/blog/coding/weird-date.json",
+  "title": "Weird Date",
+  "subtitle": "x",
+  "date": "2023-09-14",
+  "category": "coding",
+  "tags": [],
+  "readingTime": 1,
+  "excerpt": "Filename date is YYYY-DD-MM, frontmatter is the source of truth.",
+  "translation": null,
+  "content": "\nFilename date is YYYY-DD-MM, frontmatter is the source of truth.\n"
+}

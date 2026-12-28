@@ -1,0 +1,34 @@
+[
+  {
+    "category": "coding",
+    "label": "Programação"
+  },
+  {
+    "category": "collectibles",
+    "label": "Colecionáveis"
+  },
+  {
+    "category": "events",
+    "label": "Eventos"
+  },
+  {
+    "category": "funny",
+    "label": "Engraçado"
+  },
+  {
+    "category": "gadgets",
+    "label": "Eletrónicos"
+  },
+  {
+    "category": "games",
+    "label": "Jogos"
+  },
+  {
+    "category": "general",
+    "label": "Geral"
+  },
+  {
+    "category": "tips",
+    "label": "Dicas"
+  }
+]

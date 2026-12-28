@@ -1,0 +1,32 @@
+{
+  "id": "popup_in",
+  "speaker": { "en": "The Pop-Up", "pt-br": "O Pop-Up" },
+  "start": "start",
+  "nodes": {
+    "start": { "type": "branch", "cases": [{ "if": { "flag": "seen.popup" }, "next": "again" }], "else": "a" },
+    "again": {
+      "type": "say",
+      "expression": "alerted",
+      "text": { "en": "WAIT! You were just here!", "pt-br": "ESPERA! Você tava aqui agorinha!" },
+      "next": "end"
+    },
+    "a": { "type": "say", "expression": "alerted", "text": { "en": "WAIT! Before you go.", "pt-br": "ESPERA! Antes de você ir." }, "next": "a_2" },
+    "a_2": {
+      "type": "say",
+      "speaker": { "en": "Pablo", "pt-br": "Pablo" },
+      "text": { "en": "I just got here.", "pt-br": "Eu acabei de chegar." },
+      "next": "a_3"
+    },
+    "a_3": {
+      "type": "say",
+      "expression": "attack",
+      "text": {
+        "en": "How likely are you to recommend me to a friend, from one to ten? There is no one.",
+        "pt-br": "De um a dez, qual a chance de você me indicar pra um amigo? Não tem a opção um."
+      },
+      "next": "seen"
+    },
+    "seen": { "type": "effect", "effects": [{ "type": "set_flag", "flag": "seen.popup" }], "next": "end" },
+    "end": { "type": "end" }
+  }
+}
