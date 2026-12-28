@@ -59,9 +59,10 @@ describe("content/credits.json", () => {
     expect(JSON.stringify(credits)).not.toMatch(/example scene|cena de exemplo|island|ilha/);
   });
 
-  it("states no license for the pack it has not read, and credits the tools", () => {
+  it("states the terms of the art pack, links to its page, and credits the tools", () => {
     const pack = credits.find((entry) => entry.name === "Sunnyside World")!;
-    expect(pack.license?.en).toMatch(/itch\.io page/);
+    expect(pack.license?.en).toMatch(/No reselling, no AI training/);
+    expect(pack.url).toBe("https://danieldiggle.itch.io/sunnyside");
     expect(credits.map((entry) => entry.name)).toEqual(expect.arrayContaining(["Phaser", "Tiled"]));
   });
 });

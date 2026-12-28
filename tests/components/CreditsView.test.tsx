@@ -24,7 +24,7 @@ describe("CreditsView", () => {
     const pack = screen.getByRole("menuitem", { name: /Sunnyside World/ });
     expect(pack).toHaveTextContent("Pixel art by Daniel Diggle");
     expect(pack).toHaveTextContent("the hero, goblins and skeletons everybody else here was drawn to match");
-    expect(pack).toHaveTextContent("License: See the itch.io page");
+    expect(pack).toHaveTextContent("License: Free to use and modify in projects. No reselling, no AI training.");
     expect(pack).toHaveTextContent("Opens in a new tab");
     // A credit with no license shows none.
     expect(screen.getByRole("menuitem", { name: /Tiled/ })).not.toHaveTextContent("License");
@@ -43,7 +43,7 @@ describe("CreditsView", () => {
     render(<CreditsView credits={ui.credits} lang="pt-br" labels={pt} onClose={() => {}} />);
     const pack = screen.getByRole("menuitem", { name: /Sunnyside World/ });
     expect(pack).toHaveTextContent("o herói, os goblins e os esqueletos");
-    expect(pack).toHaveTextContent("Licença: Veja a página no itch.io");
+    expect(pack).toHaveTextContent("Licença: Livre pra usar e modificar em projetos. Proibido revender ou treinar IA.");
     expect(pack).toHaveTextContent("Abre em uma nova aba");
   });
 

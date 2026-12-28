@@ -110,8 +110,9 @@ Unit tests live in `tests/`, mirroring the source tree, and run with `npm test`.
 ## Credits and license
 
 The code is [MIT](LICENSE). **The license does not cover the art.** The base of it is the
-[Sunnyside World](https://danieldiggle.itch.io/sunnyside) pack by Daniel Diggle, which has its own terms: get it from the
-itch.io page if you want to use it, not from here. The bosses, the champions, the villagers and the pages were drawn for this
+[Sunnyside World](https://danieldiggle.itch.io/sunnyside) pack by Daniel Diggle, which has its own license: it can be
+used and modified in free and commercial projects, but not repackaged and resold, nor used to train AI. If you want to use it,
+get it from its page, not from here. The bosses, the champions, the villagers and the pages were drawn for this
 game in the pack's palette. Sources are in [content/assets/CREDITS.md](content/assets/CREDITS.md) and in the in-game Credits
 screen (`content/credits.json`). The posts in `content/blog` are mine, and are not under the MIT license either. Built with
 [Phaser](https://phaser.io) (MIT).

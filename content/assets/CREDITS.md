@@ -8,10 +8,21 @@ The hero, the goblin and the skeleton (`characters/human`, `goblin`, `skeleton`)
 `props.png`), most of the interface (`ui/`), the effects (`vfx/`) and the animals (`animals/`) in this folder come from
 the Sunnyside World pack.
 
-> **TODO (Pablo): confirm the license.** The pack's zips contain no license file, so this repo states none: the
-> game's credits say "see the itch.io page". Read the license on the itch.io page and check that publishing the
-> raw art files in a public repo is allowed. Then write the license here, in
-> `content/credits.json` and in the "Credits and license" part of `README.md`.
+The license on its itch.io page ("V1", read on 2026-12-28):
+
+> This asset pack can be used in free and commercial projects. You can modify the assets as you need.
+>
+> Credit is not necessary, but always appreciated.
+>
+> You can redistribute the assets as part of tutorials or educational courses as long as a link to the Sunnyside World
+> itch.io page is included: https://danieldiggle.itch.io/sunnyside.
+>
+> You may not repackage and resell the assets, no matter how much they are modified - this includes as NFT's.
+>
+> You may not use these assets to train AI.
+
+So the art is here as part of this free game, and is not under the repo's MIT license. If you want to use it, get the pack from
+its page.
 
 ## The slime
 
